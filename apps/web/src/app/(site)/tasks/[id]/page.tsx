@@ -11,6 +11,7 @@ import { currentActor } from '@/server/actor';
 import { getContainer } from '@/server/container';
 import { buttonVariants } from '@/components/ui/button';
 import { RequestTask } from '../request';
+import { SaveTask } from '../save';
 import { TaskSize } from '../task-size';
 
 export const dynamic = 'force-dynamic';
@@ -40,6 +41,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
     currentActor(),
     getFormatter(),
   ]);
+  const saved = await getContainer().services.contributors.isSaved(actor, task.id);
   const g = task.guidance;
   const name = (id: string) => CURRENT_STANDARD.indicators.find((i) => i.id === id)?.name ?? id;
   const chip = 'rounded-control bg-secondary px-1.5 py-0.5 text-xs text-ink-2';
@@ -105,6 +107,11 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
                   </Link>
                 )}
               </div>
+              {actor.kind === 'user' && (
+                <div className="mt-3">
+                  <SaveTask taskId={task.id} saved={saved} />
+                </div>
+              )}
             </section>
 
             <dl className="mt-6 divide-y divide-border border-t border-border">

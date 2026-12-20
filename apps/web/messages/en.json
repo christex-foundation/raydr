@@ -1540,6 +1540,8 @@
     "empty": "No open tasks match these filters.",
     "size": "Size {n}/5",
     "indicator": "Indicator {n}",
+    "save": "Save for later",
+    "saved": "Saved",
     "signInToHelp": "Sign in to help",
     "signInLead": "Want one of these? Sign in, then ask the team.",
     "request": "I’d like to work on this",

@@ -59,6 +59,19 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
       return !!projectId && uow.read.contributors.isFollowing(actor.userId, projectId);
     },
 
+    /** Save a public task for later, or take it off the list (#110). */
+    async saveTask(actor: Actor, taskId: string, on: boolean) {
+      const by = userId(actor);
+      return uow.run(async (r) => {
+        if (on && !(await r.contributors.publicTask(taskId))) throw new NotFoundError('task.not_found');
+        await (on ? r.contributors.saveTask(by, taskId) : r.contributors.unsaveTask(by, taskId));
+        return { saved: on };
+      });
+    },
+    async isSaved(actor: Actor, taskId: string) {
+      return actor.kind === 'user' && uow.read.contributors.isSaved(actor.userId, taskId);
+    },
+
     async getMine(actor: Actor) {
       const id = userId(actor);
       const [profile, skills, githubUserId, contributions, assignments] = await Promise.all([

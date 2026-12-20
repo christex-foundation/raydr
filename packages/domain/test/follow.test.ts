@@ -102,4 +102,21 @@ describe('following a project (#109)', () => {
     await deliver();
     expect(await heard(fan.userId)).toHaveLength(2);
   });
+
+  it('saves public tasks only, and unsaves (#110)', async () => {
+    const people = createContributorService({ uow: h.uow, clock: h.clock });
+    const tasks = createTaskService({ uow: h.uow, clock: h.clock });
+    const { id: projectId } = await h.prisma.project.findUniqueOrThrow({ where: { slug: 'followed' } });
+    const open = await tasks.create(owner, projectId, { title: 'Write the FAQ' });
+    const hidden = await tasks.create(owner, projectId, { title: 'Payroll', isPrivate: true });
+
+    await expect(people.saveTask(fan, hidden.id, true)).rejects.toMatchObject({ code: 'task.not_found' });
+    expect(await people.isSaved(fan, open.id)).toBe(false);
+    await people.saveTask(fan, open.id, true);
+    await people.saveTask(fan, open.id, true);
+    expect(await people.isSaved(fan, open.id)).toBe(true);
+    expect(await people.isSaved(owner, open.id)).toBe(false);
+    await people.saveTask(fan, open.id, false);
+    expect(await people.isSaved(fan, open.id)).toBe(false);
+  });
 });
