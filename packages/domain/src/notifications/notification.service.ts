@@ -69,7 +69,7 @@ export type Notice = {
   key: string;
 };
 
-const OWNER = 'You’re getting this because you own or maintain this project on Raydr.';
+const OWNER = 'You’re getting this because you own or help run this company on Raydr.';
 const SECURITY = 'We always send security notices, so you hear about every change to your account.';
 const MODERATION = 'We always send moderation notices, so you can respond to them.';
 /** Per type: the button, why it arrived, and Dit's mood (happy only for good news). */
@@ -78,7 +78,7 @@ const EMAIL_COPY: Record<
   { action: string; reason: string; mood?: (title: string) => DitMood }
 > = {
   'project.decision': {
-    action: 'Open your project',
+    action: 'Open your company',
     reason: OWNER,
     mood: (t) => (t.endsWith('accepted into Raydr') ? 'happy' : 'idle'),
   },
@@ -93,7 +93,7 @@ const EMAIL_COPY: Record<
   'task.review_requested': { action: 'Review the work', reason: OWNER },
   'contribution.verified': {
     action: 'See your record',
-    reason: 'You’re getting this because you contributed to this project.',
+    reason: 'You’re getting this because you contributed to this company.',
     mood: () => 'happy',
   },
   'org.verification': {
@@ -113,7 +113,7 @@ const EMAIL_COPY: Record<
   },
   'profile.share': {
     action: 'Set up your profile',
-    reason: 'You’re getting this once, because a project you own was just accepted into Raydr.',
+    reason: 'You’re getting this once, because a company you own was just accepted into Raydr.',
     mood: () => 'happy',
   },
   'moderation.action': { action: 'See the details', reason: MODERATION },
@@ -240,7 +240,7 @@ export function createNotificationService({
       case PROJECT_APPROVED:
         return {
           title: `${name} was accepted into Raydr`,
-          body: `We’re running its first assessment now, and it’ll be on your dashboard in a few minutes. Being accepted into Raydr isn’t DPG recognition or certification.`,
+          body: `We’re running its first checks now, and they’ll be on your dashboard in a few minutes. Being accepted into Raydr isn’t DPG recognition or certification.`,
         };
       case PROJECT_CHANGES_REQUESTED:
         return {
@@ -297,8 +297,8 @@ export function createNotificationService({
         userIds: [project.ownerUserId],
         title: `Share ${project.name} from your Raydr profile`,
         body: profile
-          ? 'Your public profile doesn’t list your projects yet. Tick “Projects I own”, then share one link that shows everything you run on Raydr.'
-          : 'Set up a public profile to get one link that shows the projects you run on Raydr. You choose what it shows, and your email never appears.',
+          ? 'Your public profile doesn’t list your companies yet. Tick “Companies I own”, then share one link that shows everything you run on Raydr.'
+          : 'Set up a public profile to get one link that shows the companies you run on Raydr. You choose what it shows, and your email never appears.',
         link: '/workspace/profile',
         key: `profile.share:${project.ownerUserId}:${projectId}`,
       });
@@ -344,7 +344,7 @@ export function createNotificationService({
     async handle(event: string, aggregateId: string, p: Payload) {
       const projectId = p.projectId as string | undefined;
       const team = projectId ? await maintainers(projectId) : null;
-      const name = team?.project?.name ?? 'Your project';
+      const name = team?.project?.name ?? 'Your company';
       const taskLink = projectId ? `/workspace/projects/${projectId}/roadmap` : '/workspace';
       switch (event) {
         case 'assessment.updated': {
@@ -357,7 +357,7 @@ export function createNotificationService({
           };
           const link = `/workspace/projects/${aggregateId}`;
           const owners = await maintainers(aggregateId);
-          const pname = owners.project?.name ?? 'Your project';
+          const pname = owners.project?.name ?? 'Your company';
           let created = 0;
           if (
             readiness !== null &&

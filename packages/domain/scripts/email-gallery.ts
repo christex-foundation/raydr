@@ -130,7 +130,7 @@ const list: M[] = [
     'Owners and maintainers',
     'project.decision',
     `${P} was accepted into Raydr`,
-    'We’re running its first assessment now, and it’ll be on your dashboard in a few minutes. Being accepted into Raydr isn’t DPG recognition or certification.',
+    'We’re running its first checks now, and they’ll be on your dashboard in a few minutes. Being accepted into Raydr isn’t DPG recognition or certification.',
     '/workspace/projects/1',
   ),
   n(

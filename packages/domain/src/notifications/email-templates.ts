@@ -31,13 +31,13 @@ export const projectInviteEmail = (
       preheader: `Join as a ${role.toLowerCase()}. The link expires in 7 days.`,
       heading: `Join the ${projectName} team`,
       paragraphs: [
-        `${inviter ?? 'Someone on the project'} invited you to join ${projectName} on Raydr as a ${role.toLowerCase()}. If you don’t have a Raydr account yet, accepting sets one up with this email address.`,
+        `${inviter ?? 'Someone on the team'} invited you to join ${projectName} on Raydr as a ${role.toLowerCase()}. If you don’t have a Raydr account yet, accepting sets one up with this email address.`,
       ],
       action: { label: 'Accept the invitation', url: `${appUrl}/invitations/${token}` },
       showLink: true,
       note: 'The link expires in 7 days. If you weren’t expecting this, you can ignore it.',
       mood: 'happy',
-      footer: { reason: 'You’re getting this because someone on the project invited this address.' },
+      footer: { reason: 'You’re getting this because someone on the team invited this address.' },
     },
     appUrl,
   );
