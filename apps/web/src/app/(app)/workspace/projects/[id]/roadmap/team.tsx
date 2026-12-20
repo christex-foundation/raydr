@@ -46,6 +46,9 @@ type Req = {
   who: string;
   handle: string | null;
   submissionUrl: string | null;
+  /** The assignee asks for more time (#118). */
+  askedWeeks: number | null;
+  askedNote: string | null;
 };
 
 /** `privateRepo`: the project's private repository, which the team must invite an approved contributor to (#179). */
@@ -75,6 +78,45 @@ export function Requests({ items, privateRepo }: { items: Req[]; privateRepo?: s
               </>
             )}
           </span>
+          {a.askedWeeks && (
+            <span className="flex w-full flex-wrap items-center justify-between gap-2">
+              <span>
+                {t('asksMoreTime', { n: a.askedWeeks })}
+                {a.askedNote && <> · “{a.askedNote}”</>}
+              </span>
+              <span className="flex gap-1">
+                <Button
+                  size="xs"
+                  disabled={busy}
+                  onClick={() =>
+                    run(() =>
+                      api(`/api/v1/assignments/${a.id}/more-time/decision`, {
+                        method: 'POST',
+                        body: { approve: true },
+                      }),
+                    )
+                  }
+                >
+                  {t('giveTime')}
+                </Button>
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  disabled={busy}
+                  onClick={() =>
+                    run(() =>
+                      api(`/api/v1/assignments/${a.id}/more-time/decision`, {
+                        method: 'POST',
+                        body: { approve: false },
+                      }),
+                    )
+                  }
+                >
+                  {t('decline')}
+                </Button>
+              </span>
+            </span>
+          )}
           {a.status === 'REQUESTED' && (
             <span className="flex gap-1">
               <Button

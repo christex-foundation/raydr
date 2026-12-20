@@ -237,6 +237,8 @@ export default async function RoadmapPage({
               who: a.person.name ?? (a.person.handle ? `@${a.person.handle}` : t('someone')),
               handle: a.person.handle,
               submissionUrl: a.submissionUrl,
+              askedWeeks: a.extensionWeeks,
+              askedNote: a.extensionNote,
             }))}
           />
         )}

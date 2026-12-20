@@ -1,5 +1,5 @@
 import { ANONYMOUS, avatarKey } from '@pipeline/domain';
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
 import { ShareLink } from '@/components/share-link';
 import { requireUser } from '@/server/actor';
 import { getContainer } from '@/server/container';
@@ -9,6 +9,7 @@ import { Claim, Contributions, MyWork, ProfileForm } from './forms';
 export default async function ProfilePage() {
   const actor = await requireUser('/workspace/profile');
   const t = await getTranslations('Profile');
+  const format = await getFormatter();
   const s = getContainer().services;
   const [mine, sdgs, me] = await Promise.all([
     s.contributors.getMine(actor),
@@ -29,6 +30,11 @@ export default async function ProfilePage() {
         taskState: titles[a.taskId]?.state ?? '',
         prs: titles[a.taskId]?.githubPrNumbers.length ?? 0,
         checkIn: mine.checkInDue.includes(a.id),
+        asked: a.extensionWeeks,
+        until:
+          a.extendedUntil && a.extendedUntil > new Date()
+            ? format.dateTime(a.extendedUntil, { day: 'numeric', month: 'long' })
+            : null,
       }))}
     />
   );

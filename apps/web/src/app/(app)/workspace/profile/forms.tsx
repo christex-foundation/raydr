@@ -507,7 +507,66 @@ type Assignment = {
   prs: number;
   /** A week without progress: show the check-in answer (#114). */
   checkIn: boolean;
+  /** Weeks asked for and still waiting on the team (#118). */
+  asked: number | null;
+  /** The more time the team gave, formatted, while it lasts. */
+  until: string | null;
 };
+
+const ACTIVE = ['ASSIGNED', 'IN_PROGRESS', 'CHANGES_REQUESTED'];
+
+function MoreTime({ id }: { id: string }) {
+  const t = useTranslations('Profile');
+  const { run, busy, error } = useAction();
+  const [open, setOpen] = useState(false);
+  const [weeks, setWeeks] = useState(1);
+  const [note, setNote] = useState('');
+  if (!open)
+    return (
+      <Button variant="ghost" onClick={() => setOpen(true)}>
+        {t('moreTime')}
+      </Button>
+    );
+  return (
+    <form
+      className="flex w-full flex-wrap items-center gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void run(() => api(`/api/v1/assignments/${id}/more-time`, { method: 'POST', body: { weeks, note } }));
+      }}
+    >
+      <select
+        aria-label={t('moreTimeWeeks')}
+        value={weeks}
+        onChange={(e) => setWeeks(Number(e.target.value))}
+        className="field w-auto"
+      >
+        {[1, 2, 4].map((n) => (
+          <option key={n} value={n}>
+            {t('weeks', { n })}
+          </option>
+        ))}
+      </select>
+      <input
+        required
+        minLength={3}
+        maxLength={500}
+        placeholder={t('moreTimeNote')}
+        aria-label={t('moreTimeNote')}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        className="field min-w-0 flex-1"
+      />
+      <Button type="submit" disabled={busy || note.trim().length < 3}>
+        {t('moreTimeSend')}
+      </Button>
+      <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
+        {t('cancel')}
+      </Button>
+      <FormError code={error} />
+    </form>
+  );
+}
 
 function Submit({ taskId }: { taskId: string }) {
   const t = useTranslations('Profile');
@@ -595,6 +654,16 @@ export function MyWork({ assignments }: { assignments: Assignment[] }) {
                     <Submit taskId={a.taskId} />
                   )}
                 {a.prs > 0 && <span className="text-muted-foreground">{t('prsLinked', { n: a.prs })}</span>}
+                {a.status === 'APPROVED' && ACTIVE.includes(a.taskState) && (
+                  <span className="text-muted-foreground">
+                    {a.asked
+                      ? t('moreTimeAsked', { n: a.asked })
+                      : a.until && t('moreTimeUntil', { date: a.until })}
+                  </span>
+                )}
+                {a.status === 'APPROVED' && ACTIVE.includes(a.taskState) && !a.asked && (
+                  <MoreTime id={a.id} />
+                )}
                 <Button
                   variant="ghost"
                   className="ml-auto"
