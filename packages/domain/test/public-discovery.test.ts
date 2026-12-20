@@ -78,6 +78,7 @@ describe('public discovery (leak tests)', () => {
       'approvedAt',
       'assessment',
       'category',
+      'checking',
       'dpg',
       'dpgRegistryStatus',
       'intendedUsers',

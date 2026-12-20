@@ -1,5 +1,5 @@
 import { CURRENT_STANDARD } from '@pipeline/dpg-standard';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations as metaT } from 'next-intl/server';
 import { pageMeta, siteUrl } from '@/lib/seo';
@@ -57,6 +57,15 @@ export default async function ProjectProfile({ params }: { params: Promise<{ slu
   )
     .map((key) => ({ key, items: top.filter((i) => i.status === key) }))
     .filter((g) => g.items.length > 0);
+  // What is missing and what would fix it, per indicator (#90), merged across its rules.
+  const findingsOf = (id: string) => {
+    const fs = p.assessment?.findings.filter((f) => f.indicator === id) ?? [];
+    return {
+      gaps: [...new Set(fs.flatMap((f) => f.gaps))],
+      actions: [...new Set(fs.flatMap((f) => f.actions))],
+    };
+  };
+  const hasFindings = top.some((i) => i.status !== 'MET' && findingsOf(i.indicator).gaps.length > 0);
   const section = 'border-t border-border pt-10';
   const source = (p.links as { source?: string } | null)?.source;
   return (
@@ -119,34 +128,100 @@ export default async function ProjectProfile({ params }: { params: Promise<{ slu
                   </p>
                 )}
               </div>
+              {/* A check is queued or running (#91): say so, so a visitor knows these results are about to change. */}
+              {p.checking && (
+                <p role="status" className="mt-3 flex items-center gap-2.5 text-sm text-ink-2">
+                  <span
+                    aria-hidden
+                    className="size-2 shrink-0 rounded-full bg-signal motion-safe:animate-pulse"
+                  />
+                  {p.assessment ? t('checkingNow') : t('checkingFirst')}
+                </p>
+              )}
+              {hasFindings && (
+                <p className={`${p.checking ? 'mt-1' : 'mt-3'} max-w-[65ch] text-sm text-muted-foreground`}>
+                  {t('findingsHint')}
+                </p>
+              )}
               {p.assessment ? (
-                <div className="mt-6 gap-x-10 sm:columns-2">
-                  {groups.map((g) => (
-                    <div key={g.key} className="mb-8 min-w-0 break-inside-avoid">
-                      <h3 className="flex max-w-none items-center justify-between gap-3 border-b border-foreground pb-2 font-sans text-base">
-                        <StatusBadge status={g.key} />
-                        <span className="font-display text-sm text-muted-foreground" data-num>
-                          {g.items.length}
-                        </span>
-                      </h3>
-                      <ol className="divide-y divide-border">
-                        {g.items.map((i) => (
-                          <li key={i.indicator} className="flex gap-3 py-2.5 text-sm">
-                            <span
-                              className="w-4 shrink-0 text-right font-display text-muted-foreground"
-                              data-num
-                            >
-                              {i.indicator}
-                            </span>
-                            <span className="min-w-0">{name(i.indicator)}</span>
-                          </li>
+                // Fixed columns, not CSS columns: opening a check must never move groups between columns.
+                <div className="mt-6 grid items-start gap-x-10 gap-y-8 sm:grid-cols-2">
+                  {[
+                    groups.filter((g) => g.key === 'MET' || g.key === 'NOT_APPLICABLE'),
+                    groups.filter((g) => g.key !== 'MET' && g.key !== 'NOT_APPLICABLE'),
+                  ]
+                    .filter((col) => col.length > 0)
+                    .map((col, n) => (
+                      <div key={n} className="grid gap-8">
+                        {col.map((g) => (
+                          <div key={g.key} className="min-w-0">
+                            <h3 className="flex max-w-none items-center justify-between gap-3 border-b border-foreground pb-2 font-sans text-base">
+                              <StatusBadge status={g.key} />
+                              <span className="font-display text-sm text-muted-foreground" data-num>
+                                {g.items.length}
+                              </span>
+                            </h3>
+                            <ol className="divide-y divide-border">
+                              {g.items.map((i) => {
+                                const f = g.key === 'MET' ? null : findingsOf(i.indicator);
+                                const num = (
+                                  <span
+                                    className="w-4 shrink-0 text-right font-display text-muted-foreground"
+                                    data-num
+                                  >
+                                    {i.indicator}
+                                  </span>
+                                );
+                                if (!f || (!f.gaps.length && !f.actions.length))
+                                  return (
+                                    <li
+                                      key={i.indicator}
+                                      className="flex min-h-11 items-center gap-3 py-2.5 text-sm"
+                                    >
+                                      {num}
+                                      <span className="min-w-0">{name(i.indicator)}</span>
+                                    </li>
+                                  );
+                                const list = (label: string, items: string[]) =>
+                                  items.length > 0 && (
+                                    <div>
+                                      <p className="text-xs font-semibold text-muted-foreground">{label}</p>
+                                      <ul className="mt-1.5 list-disc space-y-1 pl-4 text-ink-2 marker:text-muted-foreground">
+                                        {items.map((x) => (
+                                          <li key={x}>{x}</li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  );
+                                return (
+                                  <li key={i.indicator}>
+                                    <details className="faq group/f">
+                                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 py-2.5 text-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
+                                        {num}
+                                        <span className="min-w-0 flex-1 underline decoration-muted-foreground/50 decoration-dotted underline-offset-4 group-open/f:font-medium group-open/f:text-foreground group-open/f:no-underline">
+                                          {name(i.indicator)}
+                                        </span>
+                                        <ChevronDown
+                                          aria-hidden
+                                          className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open/f:rotate-180"
+                                        />
+                                      </summary>
+                                      <div className="mb-3 ml-2 space-y-3 border-l border-border pt-1 pb-1 pl-[1.25rem] text-sm">
+                                        {list(t('findingsMissing'), f.gaps)}
+                                        {list(t('findingsFix'), f.actions)}
+                                      </div>
+                                    </details>
+                                  </li>
+                                );
+                              })}
+                            </ol>
+                          </div>
                         ))}
-                      </ol>
-                    </div>
-                  ))}
+                      </div>
+                    ))}
                 </div>
               ) : (
-                <p className="mt-4 text-muted-foreground">{t('notAssessed')}</p>
+                !p.checking && <p className="mt-4 text-muted-foreground">{t('notAssessed')}</p>
               )}
             </section>
           )}
