@@ -176,6 +176,17 @@ export function createContributionService({ uow, clock }: { uow: UnitOfWork; clo
       });
     },
 
+    /** The contributor answers a check-in (#114): it counts as progress, so the check-ins start over. */
+    async stillOnIt(actor: Actor, taskId: string) {
+      return uow.run(async (r) => {
+        const { task, by } = await assignee(r, actor, taskId);
+        if (!['ASSIGNED', 'IN_PROGRESS', 'CHANGES_REQUESTED'].includes(task.state))
+          throw new PreconditionFailedError('task.not_in_progress');
+        await r.tasks.addEvent({ taskId: task.id, actorUserId: by, kind: 'checkin' });
+        return { ok: true };
+      });
+    },
+
     /** Hand in work for review: a merged PR linked to the task, or a link to a non-code deliverable. */
     async submit(actor: Actor, taskId: string, s: { url?: string; note?: string }) {
       return uow.run(async (r) => {

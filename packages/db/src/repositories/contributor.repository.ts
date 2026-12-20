@@ -119,6 +119,54 @@ export function createContributorRepository(db: DbClient) {
         orderBy: { createdAt: 'desc' },
         take: 100,
       }),
+    /**
+     * Approved claims on tasks still being worked, each with its last progress: the approval, a submission, or a
+     * task event by the contributor or by GitHub (actor null), whichever is latest (#114).
+     * shortcut: reads the last 50 events per task and at most 2000 claims; move to one SQL query past that.
+     */
+    activeClaims: async (userId?: string) => {
+      const claims = await db.taskAssignment.findMany({
+        where: { status: 'APPROVED', ...(userId ? { userId } : {}) },
+        take: 2000,
+      });
+      const tasks = await db.task.findMany({
+        where: {
+          id: { in: claims.map((a) => a.taskId) },
+          state: { in: ['ASSIGNED', 'IN_PROGRESS', 'CHANGES_REQUESTED'] },
+        },
+        select: {
+          id: true,
+          title: true,
+          projectId: true,
+          project: { select: { name: true } },
+          events: {
+            select: { createdAt: true, actorUserId: true },
+            orderBy: { createdAt: 'desc' },
+            take: 50,
+          },
+        },
+      });
+      const byId = new Map(tasks.map((t) => [t.id, t]));
+      return claims.flatMap((a) => {
+        const t = byId.get(a.taskId);
+        if (!t) return [];
+        const event = t.events.find((e) => e.actorUserId === a.userId || e.actorUserId === null);
+        const times = [a.decidedAt ?? a.createdAt, a.submittedAt, event?.createdAt]
+          .filter((d): d is Date => !!d)
+          .map((d) => d.getTime());
+        return [
+          {
+            assignmentId: a.id,
+            userId: a.userId,
+            taskId: t.id,
+            title: t.title,
+            projectId: t.projectId,
+            projectName: t.project.name,
+            lastProgress: new Date(Math.max(...times)),
+          },
+        ];
+      });
+    },
     setAssignmentStatus: (
       id: string,
       from: string[],

@@ -25,6 +25,8 @@ export const NOTIFICATION_TYPES = {
   'task.assignment_requested': { email: 'IMMEDIATE', essential: false },
   'task.assignment': { email: 'IMMEDIATE', essential: false },
   'task.review_requested': { email: 'IMMEDIATE', essential: false },
+  'task.checkin': { email: 'IMMEDIATE', essential: false },
+  'task.stalled': { email: 'IMMEDIATE', essential: false },
   'contribution.verified': { email: 'IMMEDIATE', essential: false },
   'org.verification': { email: 'IMMEDIATE', essential: false },
   'milestone.verification': { email: 'IMMEDIATE', essential: false },
@@ -92,6 +94,11 @@ const EMAIL_COPY: Record<
     mood: (t) => (t.startsWith('You can start') ? 'happy' : 'idle'),
   },
   'task.review_requested': { action: 'Review the work', reason: OWNER },
+  'task.checkin': {
+    action: 'Open my work',
+    reason: 'You’re getting this because you’re working on this task.',
+  },
+  'task.stalled': { action: 'Open the roadmap', reason: OWNER },
   'contribution.verified': {
     action: 'See your record',
     reason: 'You’re getting this because you contributed to this company.',
@@ -376,6 +383,53 @@ export function createNotificationService({
                 : `Next up: add a milestone to ${p.roadmap.title}.`,
             link: `/workspace/projects/${p.id}/roadmap`,
             key: `project-quiet:${p.id}:${p.lastActivity.toISOString().slice(0, 10)}:${step}`,
+          })
+        ).created;
+      }
+      return { created };
+    },
+
+    /**
+     * Check in with a contributor after 7 days with no progress on a claimed task, again at 14 (when the team
+     * hears too), then stop (#114). Keyed to the last progress, so any progress starts a fresh count. It never
+     * takes the task away.
+     */
+    async checkInClaims() {
+      const today = startOfDay(clock.now()).getTime();
+      let created = 0;
+      for (const c of await uow.read.contributors.activeClaims()) {
+        const quiet = Math.floor((today - startOfDay(c.lastProgress).getTime()) / 86400_000);
+        // Quiet long before this shipped: don't start nagging on deploy.
+        if (quiet < 7 || quiet > 21) continue;
+        const step = quiet >= 14 ? 'second' : 'first';
+        const since = c.lastProgress.toISOString().slice(0, 10);
+        const weeks = Math.floor(quiet / 7);
+        const span = weeks === 1 ? 'a week' : `${weeks} weeks`;
+        created += (
+          await notify({
+            type: 'task.checkin',
+            userIds: [c.userId],
+            title: `How is “${c.title}” going?`,
+            body:
+              `It’s been ${span} since the last update on your ${c.projectName} task. ` +
+              'If you’re still on it, tap “I’m still on it” in your work list so the team knows. ' +
+              'If you’re stuck or short on time, you can hand it back there too. The task stays yours until you do.',
+            link: '/workspace/profile',
+            key: `claim-checkin:${c.assignmentId}:${since}:${step}`,
+          })
+        ).created;
+        if (step !== 'second') continue;
+        const team = await maintainers(c.projectId);
+        created += (
+          await notify({
+            type: 'task.stalled',
+            userIds: team.ids.filter((id) => id !== c.userId),
+            title: `No update on “${c.title}” for 2 weeks`,
+            body:
+              'Raydr has checked in with the contributor twice. The task is still theirs: ' +
+              'if you need it moving, reach out to them.',
+            link: `/workspace/projects/${c.projectId}/roadmap`,
+            key: `claim-stalled:${c.assignmentId}:${since}`,
           })
         ).created;
       }

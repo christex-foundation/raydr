@@ -109,6 +109,11 @@ const remind = () => {
     .nudgeQuiet()
     .then((r) => logger.info(r, 'quiet nudges sent'))
     .catch((err: unknown) => logger.error({ err }, 'quiet nudges failed'));
+  // Check-ins on claimed tasks with no progress (#114), keyed the same way.
+  void c.services.notifications
+    .checkInClaims()
+    .then((r) => logger.info(r, 'claim check-ins sent'))
+    .catch((err: unknown) => logger.error({ err }, 'claim check-ins failed'));
 };
 const firstReminder = setTimeout(remind, 60_000);
 const reminders = setInterval(remind, RECONCILE_MS);
