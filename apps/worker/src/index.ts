@@ -114,6 +114,11 @@ const remind = () => {
     .checkInClaims()
     .then((r) => logger.info(r, 'claim check-ins sent'))
     .catch((err: unknown) => logger.error({ err }, 'claim check-ins failed'));
+  // Overdue answers to contributors (#115), keyed the same way.
+  void c.services.notifications
+    .remindOverdue()
+    .then((r) => logger.info(r, 'overdue reminders sent'))
+    .catch((err: unknown) => logger.error({ err }, 'overdue reminders failed'));
 };
 const firstReminder = setTimeout(remind, 60_000);
 const reminders = setInterval(remind, RECONCILE_MS);

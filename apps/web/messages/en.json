@@ -1741,6 +1741,8 @@
       "task_review_requested": "Work ready for review",
       "task_checkin": "Check-ins on tasks I’m working on",
       "task_stalled": "When a claimed task on my company stalls",
+      "task_overdue": "When a task request or review on my company is overdue",
+      "task_escalated": "Overdue answers to contributors, passed on to admins",
       "contribution_verified": "My contribution was verified",
       "moderation_action": "Moderation decisions about my content",
       "security_event": "Sign-ins, signed-out sessions and role changes",

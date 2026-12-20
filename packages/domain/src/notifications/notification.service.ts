@@ -27,6 +27,8 @@ export const NOTIFICATION_TYPES = {
   'task.review_requested': { email: 'IMMEDIATE', essential: false },
   'task.checkin': { email: 'IMMEDIATE', essential: false },
   'task.stalled': { email: 'IMMEDIATE', essential: false },
+  'task.overdue': { email: 'IMMEDIATE', essential: false },
+  'task.escalated': { email: 'IMMEDIATE', essential: false },
   'contribution.verified': { email: 'IMMEDIATE', essential: false },
   'org.verification': { email: 'IMMEDIATE', essential: false },
   'milestone.verification': { email: 'IMMEDIATE', essential: false },
@@ -38,6 +40,18 @@ export const NOTIFICATION_TYPES = {
   'security.event': { email: 'IMMEDIATE', essential: true },
 } as const satisfies Record<string, { email: Frequency; essential: boolean }>;
 export type NotificationType = keyof typeof NOTIFICATION_TYPES;
+
+/** Targets for answering contributors (#115), in working days: a task request, and a first review. */
+export const ANSWER_TARGET = { request: 2, review: 5 } as const;
+/** Weekdays (UTC) after `from`'s day, up to and including `to`'s day. */
+export function workingDaysBetween(from: Date, to: Date) {
+  let n = 0;
+  for (let d = startOfDay(from).getTime() + 86400_000; d <= startOfDay(to).getTime(); d += 86400_000) {
+    const day = new Date(d).getUTCDay();
+    if (day !== 0 && day !== 6) n++;
+  }
+  return n;
+}
 export const isNotificationType = (t: string): t is NotificationType => t in NOTIFICATION_TYPES;
 
 /** Queue a security notice for a user (call inside the unit of work that made the change). */
@@ -99,6 +113,11 @@ const EMAIL_COPY: Record<
     reason: 'You’re getting this because you’re working on this task.',
   },
   'task.stalled': { action: 'Open the roadmap', reason: OWNER },
+  'task.overdue': { action: 'Open the roadmap', reason: OWNER },
+  'task.escalated': {
+    action: 'Open the admin console',
+    reason: 'You’re getting this because you’re a Raydr admin.',
+  },
   'contribution.verified': {
     action: 'See your record',
     reason: 'You’re getting this because you contributed to this company.',
@@ -436,6 +455,85 @@ export function createNotificationService({
       return { created };
     },
 
+    /**
+     * Remind a company team when a contributor is still waiting past the target (#115): the team once it's
+     * missed, the owner 3 working days later, then Raydr admins (and the contributor hears it was passed on)
+     * 7 more working days later. Each step is keyed, so reruns send nothing new. At most 3 of these per person
+     * per run; the rest wait for the next run.
+     */
+    async remindOverdue() {
+      const now = clock.now();
+      const sent = new Map<string, number>();
+      const capped = (ids: (string | null | undefined)[]) =>
+        [...new Set(ids.filter((id): id is string => !!id))].filter((id) => (sent.get(id) ?? 0) < 3);
+      const send = async (n: Notice) => {
+        const ids = capped(n.userIds);
+        if (!ids.length) return 0;
+        const { created } = await notify({ ...n, userIds: ids });
+        for (const id of ids) sent.set(id, (sent.get(id) ?? 0) + 1);
+        return created;
+      };
+      let admins: string[] | null = null;
+      let created = 0;
+      for (const w of await uow.read.contributors.awaitingTeam()) {
+        const target = ANSWER_TARGET[w.kind];
+        const days = workingDaysBetween(w.since, now);
+        // Long overdue before this shipped: leave it to the admin list (#117) rather than nag on deploy.
+        if (days <= target || days > target + 15) continue;
+        const step = days >= target + 11 ? 'admins' : days >= target + 4 ? 'owner' : 'team';
+        const key = `overdue:${w.kind}:${w.assignmentId}:${w.since.toISOString().slice(0, 10)}:${step}`;
+        const what =
+          w.kind === 'request'
+            ? `A request to work on “${w.title}” has waited ${days} working days for an answer`
+            : `Work on “${w.title}” has waited ${days} working days for a first review`;
+        const ask =
+          w.kind === 'request'
+            ? 'Accept or decline it so they know where they stand.'
+            : 'Accept it or ask for changes, so they know where they stand.';
+        const link = `/workspace/projects/${w.projectId}/roadmap`;
+        if (step === 'team') {
+          const team = await maintainers(w.projectId);
+          created += await send({
+            type: 'task.overdue',
+            userIds: team.ids,
+            title: what,
+            body: ask,
+            link,
+            key,
+          });
+        } else if (step === 'owner') {
+          const team = await maintainers(w.projectId);
+          created += await send({
+            type: 'task.overdue',
+            userIds: (team.project?.members ?? []).filter((m) => m.role === 'OWNER').map((m) => m.userId),
+            title: what,
+            body: `Your team was reminded ${days - target - 1} working days ago and it’s still waiting. ${ask}`,
+            link,
+            key,
+          });
+        } else {
+          admins ??= await uow.read.platformAdmins.activeAdminIds();
+          created += await send({
+            type: 'task.escalated',
+            userIds: admins,
+            title: `${w.projectName}: ${what.charAt(0).toLowerCase()}${what.slice(1)}`,
+            body: 'The team and the owner were both reminded and haven’t answered yet.',
+            link: '/admin',
+            key,
+          });
+          created += await send({
+            type: 'task.assignment',
+            userIds: [w.userId],
+            title: `We’ve reminded the ${w.projectName} team about your ${w.kind === 'request' ? 'request' : 'work'}`,
+            body: 'It’s taking longer than it should. The team, the owner and Raydr’s admins have all been reminded.',
+            link: '/workspace/profile',
+            key: `${key}:contributor`,
+          });
+        }
+      }
+      return { created };
+    },
+
     /** Domain events → notifications (worker). Keys are derived from the event so retries never duplicate. */
     async handle(event: string, aggregateId: string, p: Payload) {
       const projectId = p.projectId as string | undefined;
@@ -757,12 +855,18 @@ export function createNotificationService({
       const byType = new Map(rows.map((p) => [p.type, p]));
       return {
         suppressed: user?.email ? await uow.read.notifications.suppression(user.email) : null,
-        types: Object.entries(NOTIFICATION_TYPES).map(([type, d]) => ({
-          type,
-          essential: d.essential,
-          inApp: d.essential || (byType.get(type)?.inApp ?? true),
-          email: d.essential ? 'IMMEDIATE' : (byType.get(type)?.email ?? d.email),
-        })),
+        types: Object.entries(NOTIFICATION_TYPES)
+          // Only Raydr admins get escalations, so only they see the switch.
+          .filter(
+            ([type]) =>
+              type !== 'task.escalated' || (actor.kind === 'user' && actor.platformRoles.includes('ADMIN')),
+          )
+          .map(([type, d]) => ({
+            type,
+            essential: d.essential,
+            inApp: d.essential || (byType.get(type)?.inApp ?? true),
+            email: d.essential ? 'IMMEDIATE' : (byType.get(type)?.email ?? d.email),
+          })),
       };
     },
     async setPreference(actor: Actor, type: string, p: { inApp?: boolean; email?: Frequency }) {
