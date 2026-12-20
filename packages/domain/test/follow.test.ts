@@ -119,4 +119,22 @@ describe('following a project (#109)', () => {
     await people.saveTask(fan, open.id, false);
     expect(await people.isSaved(fan, open.id)).toBe(false);
   });
+
+  it('lists what someone follows and saved, while still public (#111)', async () => {
+    const people = createContributorService({ uow: h.uow, clock: h.clock });
+    const tasks = createTaskService({ uow: h.uow, clock: h.clock });
+    const { id: projectId } = await h.prisma.project.findUniqueOrThrow({ where: { slug: 'followed' } });
+    const t = await tasks.create(owner, projectId, { title: 'Draw the logo' });
+    await people.follow(fan, 'followed', true);
+    await people.saveTask(fan, t.id, true);
+    expect(await people.following(fan)).toMatchObject({
+      projects: [{ slug: 'followed', name: 'Followed' }],
+      tasks: [{ id: t.id, title: 'Draw the logo', project: { slug: 'followed' } }],
+    });
+    expect(await people.following(owner)).toMatchObject({ tasks: [] });
+    // A company that stops being public drops off the lists, and so do its tasks.
+    await h.prisma.project.update({ where: { id: projectId }, data: { visibility: 'UNLISTED' } });
+    expect(await people.following(fan)).toEqual({ projects: [], tasks: [] });
+    await h.prisma.project.update({ where: { id: projectId }, data: { visibility: 'PUBLIC' } });
+  });
 });
