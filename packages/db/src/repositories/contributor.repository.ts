@@ -237,6 +237,28 @@ export function createContributorRepository(db: DbClient) {
       (await db.projectFollow.findMany({ where: { projectId }, select: { userId: true }, take: 5000 })).map(
         (f) => f.userId,
       ),
+    /** What someone follows and saved (#111), while still public; newest first. */
+    myFollows: (userId: string) =>
+      db.projectFollow.findMany({
+        where: { userId, project: PUBLIC_PROJECT },
+        select: { project: { select: { slug: true, name: true, summary: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 200,
+      }),
+    mySaved: (userId: string) =>
+      db.savedTask.findMany({
+        where: {
+          userId,
+          task: { isPrivate: false, duplicateOfId: null, project: PUBLIC_PROJECT },
+        },
+        select: {
+          task: {
+            select: { id: true, title: true, state: true, project: { select: { slug: true, name: true } } },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 200,
+      }),
     // ── saved tasks (#110)
     saveTask: (userId: string, taskId: string) =>
       db.savedTask.createMany({ data: [{ userId, taskId }], skipDuplicates: true }),

@@ -61,6 +61,7 @@ const PAGES: Record<'public' | keyof Fixture['sessions'], string[]> = {
   owner: [
     '/workspace',
     '/workspace/profile',
+    '/workspace/following',
     '/workspace/projects/new',
     '/workspace/orgs/new',
     `/workspace/projects/${fx.projectId}`,

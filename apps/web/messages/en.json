@@ -865,7 +865,8 @@
     "shareProjectsAction": "Finish profile",
     "accountGroup": "Account",
     "settings": "Settings",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "following": "Following and saved"
   },
   "Project": {
     "changesRequested": "A reviewer asked for changes",
@@ -3436,5 +3437,17 @@
     },
     "days": "{n, plural, one {# day} other {# days}}",
     "workingDays": "{n, plural, one {# working day} other {# working days}}"
+  },
+  "Following": {
+    "title": "Following and saved",
+    "help": "Companies you follow and tasks you saved for later. You hear about new tasks and milestones from the companies you follow.",
+    "saved": "Saved tasks",
+    "noSaved": "No saved tasks yet. On a task’s page, choose Save for later.",
+    "findTasks": "Find open tasks",
+    "unsave": "Remove",
+    "companies": "Companies you follow",
+    "noCompanies": "You don’t follow any company yet. Choose Follow on a company’s page.",
+    "explore": "Explore companies",
+    "unfollow": "Unfollow"
   }
 }

@@ -68,6 +68,15 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
         return { saved: on };
       });
     },
+    /** The companies someone follows and the tasks they saved (#111). */
+    async following(actor: Actor) {
+      const by = userId(actor);
+      const [follows, saved] = await Promise.all([
+        uow.read.contributors.myFollows(by),
+        uow.read.contributors.mySaved(by),
+      ]);
+      return { projects: follows.map((f) => f.project), tasks: saved.map((x) => x.task) };
+    },
     async isSaved(actor: Actor, taskId: string) {
       return actor.kind === 'user' && uow.read.contributors.isSaved(actor.userId, taskId);
     },
