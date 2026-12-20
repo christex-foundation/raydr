@@ -24,7 +24,7 @@ test('creating a first draft introduces setup once and allows replay', async ({ 
   const popover = page.locator('.driver-popover');
   const replay = page.getByRole('button', { name: 'Show me around' });
   await openDraft();
-  await expect(popover).toContainText('Your project workspace', { timeout: 90_000 });
+  await expect(popover).toContainText('Your company workspace', { timeout: 90_000 });
   await expect(page.locator('.driver-active-element')).toHaveAttribute('data-project-tour', 'navigation');
   await popover.getByRole('button', { name: 'Next' }).click();
   await expect(popover).toContainText('nine Digital Public Goods indicators');
@@ -39,7 +39,7 @@ test('creating a first draft introduces setup once and allows replay', async ({ 
   await expect(replay).toHaveAttribute('data-tour-suppressed', 'true', { timeout: 90_000 });
   await expect(popover).toBeHidden();
   await replay.click();
-  await expect(popover).toContainText('Your project workspace', { timeout: 15_000 });
+  await expect(popover).toContainText('Your company workspace', { timeout: 15_000 });
   await page.keyboard.press('Escape');
   await expect(popover).toBeHidden();
 
