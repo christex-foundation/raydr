@@ -1217,6 +1217,11 @@ model TaskAssignment {
   submissionUrl  String?
   submissionNote String?
   submittedAt    DateTime?
+  /// Asking for more time (#118): the weeks asked and a note, waiting for the team. Cleared when they answer.
+  extensionWeeks Int?
+  extensionNote  String?
+  /// The team gave more time: check-ins wait until this date.
+  extendedUntil  DateTime?
   createdAt      DateTime         @default(now())
 
   @@index([taskId, status])

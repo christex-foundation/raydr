@@ -26,6 +26,8 @@ export const NOTIFICATION_TYPES = {
   'task.assignment': { email: 'IMMEDIATE', essential: false },
   'task.review_requested': { email: 'IMMEDIATE', essential: false },
   'task.checkin': { email: 'IMMEDIATE', essential: false },
+  'task.extension_requested': { email: 'IMMEDIATE', essential: false },
+  'task.extension': { email: 'IMMEDIATE', essential: false },
   'task.stalled': { email: 'IMMEDIATE', essential: false },
   'task.overdue': { email: 'IMMEDIATE', essential: false },
   'task.escalated': { email: 'IMMEDIATE', essential: false },
@@ -113,6 +115,11 @@ const EMAIL_COPY: Record<
     reason: 'You’re getting this because you’re working on this task.',
   },
   'task.stalled': { action: 'Open the roadmap', reason: OWNER },
+  'task.extension_requested': { action: 'Answer on the roadmap', reason: OWNER },
+  'task.extension': {
+    action: 'Open my work',
+    reason: 'You’re getting this because you asked for more time on this task.',
+  },
   'task.overdue': { action: 'Open the roadmap', reason: OWNER },
   'task.escalated': {
     action: 'Open the admin console',
@@ -602,6 +609,28 @@ export function createNotificationService({
               : `Your request to work on a ${name} task was declined`,
             link: '/workspace/profile',
             key: `assign-dec:${aggregateId}`,
+          });
+        case 'task.extension_requested':
+          return notify({
+            type: 'task.extension_requested',
+            userIds: team?.ids ?? [],
+            title: `A contributor on ${name} asks for ${p.weeks === 1 ? '1 more week' : `${p.weeks} more weeks`}`,
+            body: `Their note: “${p.note as string}”. Accept or decline it on the roadmap.`,
+            link: taskLink,
+            key: `ext-req:${aggregateId}:${p.at as string}`,
+          });
+        case 'task.extension_decided':
+          return notify({
+            type: 'task.extension',
+            userIds: [p.userId as string],
+            title: p.approved
+              ? `You have until ${p.until as string} for your ${name} task`
+              : `The ${name} team couldn’t give more time on your task`,
+            body: p.approved
+              ? 'Raydr won’t check in on it before then.'
+              : 'The task is still yours. If you can’t finish it, you can hand it back from your work list.',
+            link: '/workspace/profile',
+            key: `ext-dec:${aggregateId}:${p.at as string}`,
           });
         case 'task.review_requested':
           return notify({

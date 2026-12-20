@@ -19,6 +19,8 @@ import { taskStateMachine, type TaskState } from '../tasks/state';
 export const ASSIGNMENT_REQUESTED = 'task.assignment_requested';
 export const ASSIGNMENT_DECIDED = 'task.assignment_decided';
 export const REVIEW_REQUESTED = 'task.review_requested';
+export const EXTENSION_REQUESTED = 'task.extension_requested';
+export const EXTENSION_DECIDED = 'task.extension_decided';
 export type CorrectionProposal =
   | { action: 'revoke' | 'restore' | 'hide' | 'show' }
   | {
@@ -184,6 +186,82 @@ export function createContributionService({ uow, clock }: { uow: UnitOfWork; clo
           throw new PreconditionFailedError('task.not_in_progress');
         await r.tasks.addEvent({ taskId: task.id, actorUserId: by, kind: 'checkin' });
         return { ok: true };
+      });
+    },
+
+    /** The contributor asks the team for more time, with a short note (#118). Asking counts as progress. */
+    async askForTime(actor: Actor, assignmentId: string, weeks: number, note: string, meta?: RequestMeta) {
+      const by = userId(actor);
+      return uow.run(async (r) => {
+        const a = await r.contributors.findAssignment(assignmentId);
+        if (!a || a.userId !== by) throw new NotFoundError('assignment.not_found');
+        const task = await r.tasks.find(a.taskId);
+        if (!task || !['ASSIGNED', 'IN_PROGRESS', 'CHANGES_REQUESTED'].includes(task.state))
+          throw new PreconditionFailedError('task.not_in_progress');
+        if ((await r.contributors.askExtension(a.id, weeks, note)).count !== 1)
+          throw new ConflictError('extension.already_asked');
+        await r.tasks.addEvent({ taskId: task.id, actorUserId: by, kind: 'extension_requested', note });
+        await audit(r, actor, 'assignment.extension_request', 'task', task.id, meta, { assignmentId, weeks });
+        await r.outbox.add({
+          type: EXTENSION_REQUESTED,
+          aggregateId: a.id,
+          dedupeKey: `${EXTENSION_REQUESTED}:${a.id}:${clock.now().toISOString()}`,
+          payload: {
+            taskId: task.id,
+            projectId: task.projectId,
+            userId: by,
+            weeks,
+            note,
+            at: clock.now().toISOString(),
+          },
+        });
+        return { ok: true };
+      });
+    },
+
+    /** Maintainer: give the time asked for, or say no. The claim stands either way. */
+    async answerTime(actor: Actor, assignmentId: string, approve: boolean, meta?: RequestMeta) {
+      const by = userId(actor);
+      return uow.run(async (r) => {
+        const a = await r.contributors.findAssignment(assignmentId);
+        if (!a) throw new NotFoundError('assignment.not_found');
+        const task = await loadTask(r, actor, a.taskId, 'task.manage');
+        const weeks = a.extensionWeeks;
+        const until = approve && weeks ? new Date(clock.now().getTime() + weeks * 7 * 86400_000) : null;
+        if (!weeks || (await r.contributors.answerExtension(a.id, until)).count !== 1)
+          throw new ConflictError('extension.already_answered');
+        await r.tasks.addEvent({
+          taskId: task.id,
+          actorUserId: by,
+          kind: approve ? 'extension_given' : 'extension_declined',
+        });
+        await audit(
+          r,
+          actor,
+          approve ? 'assignment.extension_give' : 'assignment.extension_decline',
+          'task',
+          task.id,
+          meta,
+          {
+            assignmentId,
+            weeks,
+          },
+        );
+        await r.outbox.add({
+          type: EXTENSION_DECIDED,
+          aggregateId: a.id,
+          dedupeKey: `${EXTENSION_DECIDED}:${a.id}:${clock.now().toISOString()}`,
+          payload: {
+            taskId: task.id,
+            projectId: task.projectId,
+            userId: a.userId,
+            approved: approve,
+            until:
+              until?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }) ?? null,
+            at: clock.now().toISOString(),
+          },
+        });
+        return { extendedUntil: until };
       });
     },
 
