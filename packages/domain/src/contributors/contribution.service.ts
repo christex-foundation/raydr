@@ -13,6 +13,8 @@ import {
 } from '../shared/errors';
 import { enforceLimit } from '../shared/rate-limit';
 import { auditActor, auditMeta, type RequestMeta } from '../shared/request-meta';
+import { ANSWER_TARGET, workingDaysBetween } from '../notifications/notification.service';
+import { startOfDay } from '../roadmaps/repeat';
 import { assertTransition } from '../shared/state-machine';
 import { taskStateMachine, type TaskState } from '../tasks/state';
 
@@ -303,6 +305,45 @@ export function createContributionService({ uow, clock }: { uow: UnitOfWork; clo
           person: people.get(a.userId) ?? { handle: null, name: null },
         })),
         corrections,
+      };
+    },
+
+    /**
+     * Admin list of work going stale (#117): claimed tasks with no progress for 14+ days (the team was told),
+     * contributors waiting past the answer target, and approved companies quiet for 30+ days. Longest first.
+     */
+    async stuckWork(actor: Actor) {
+      authorize(actor, 'admin.stuck.view', { now: clock.now() });
+      const now = clock.now();
+      const days = (d: Date) => Math.floor((startOfDay(now).getTime() - startOfDay(d).getTime()) / 86400_000);
+      const [claims, waits, companies] = await Promise.all([
+        uow.read.contributors.activeClaims(),
+        uow.read.contributors.awaitingTeam(),
+        uow.read.roadmaps.quietCandidates(),
+      ]);
+      const people = await uow.read.contributors.handles([
+        ...new Set([...claims, ...waits].map((x) => x.userId)),
+      ]);
+      const who = (id: string) => people.get(id) ?? { handle: null, name: null };
+      const longest = <T extends { days: number }>(xs: T[]) => xs.sort((a, b) => b.days - a.days);
+      return {
+        tasks: longest(
+          claims
+            .map((c) => ({ ...c, days: days(c.lastProgress), person: who(c.userId) }))
+            .filter((c) => c.days >= 14),
+        ),
+        waits: longest(
+          waits
+            .map((w) => ({ ...w, days: workingDaysBetween(w.since, now), person: who(w.userId) }))
+            .filter((w) => w.days > ANSWER_TARGET[w.kind]),
+        ),
+        quiet: longest(
+          companies.flatMap((p) =>
+            p.lastActivity && days(p.lastActivity) >= 30
+              ? [{ id: p.id, name: p.name, days: days(p.lastActivity) }]
+              : [],
+          ),
+        ),
       };
     },
 

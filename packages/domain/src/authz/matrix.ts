@@ -56,4 +56,6 @@ export const PERMISSION_MATRIX: Record<Capability, Record<Persona, Cell>> = {
   'privacy.handle': /*               */ row('deny', 'deny', 'deny', 'deny', 'stepup'),
   // The owner directory shows email addresses, so it needs the same fresh step-up as other personal data.
   'admin.owners.view': /*            */ row('deny', 'deny', 'deny', 'deny', 'stepup'),
+  // Stuck tasks, overdue answers and quiet companies (#117): names and titles only, no personal data.
+  'admin.stuck.view': /*             */ row('deny', 'deny', 'deny', 'deny', 'allow'),
 };
