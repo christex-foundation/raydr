@@ -144,4 +144,55 @@ describe('check-ins on claimed tasks (#114)', () => {
       extendedUntil,
     });
   });
+
+  it('lists stuck tasks, overdue answers and quiet companies for admins only (#117)', async () => {
+    const { id: projectId } = await h.prisma.project.create({
+      data: {
+        slug: 'stuck',
+        name: 'Stuck Co',
+        state: 'APPROVED',
+        approvedAt: h.clock.now(),
+        ownerUserId: owner.userId,
+        members: { create: { userId: owner.userId, role: 'OWNER' } },
+      },
+    });
+    const tasks = createTaskService({ uow: h.uow, clock: h.clock });
+    const work = createContributionService({ uow: h.uow, clock: h.clock });
+    const claimed = await tasks.create(owner, projectId, { title: 'Claimed and stuck' });
+    const a = await work.requestAssignment(dev, claimed.id, undefined);
+    await work.decideAssignment(owner, a.id, true);
+    await tasks
+      .create(owner, projectId, { title: 'Asked for' })
+      .then((x) => work.requestAssignment(dev, x.id, undefined));
+    await h.prisma.taskEvent.updateMany({
+      where: { task: { projectId } },
+      data: { createdAt: h.clock.now() },
+    });
+    const ids = (await h.prisma.task.findMany({ where: { projectId }, select: { id: true } })).map(
+      (x) => x.id,
+    );
+    await h.prisma.taskAssignment.updateMany({
+      where: { taskId: { in: ids } },
+      data: { createdAt: h.clock.now() },
+    });
+
+    const admin = { ...owner, platformRoles: ['ADMIN'] } as Actor;
+    await expect(work.stuckWork(dev)).rejects.toMatchObject({ kind: 'FORBIDDEN' });
+    const mine = async () => {
+      const r = await work.stuckWork(admin);
+      return {
+        tasks: r.tasks.filter((x) => x.projectId === projectId).map((x) => x.title),
+        waits: r.waits.filter((x) => x.projectId === projectId).map((x) => `${x.kind}:${x.title}`),
+        quiet: r.quiet.some((p) => p.id === projectId),
+      };
+    };
+    expect(await mine()).toEqual({ tasks: [], waits: [], quiet: false });
+
+    h.advance(31 * DAY);
+    expect(await mine()).toEqual({
+      tasks: ['Claimed and stuck'],
+      waits: ['request:Asked for'],
+      quiet: true,
+    });
+  });
 });

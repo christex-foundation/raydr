@@ -11,6 +11,7 @@ import {
   ScrollText,
   ServerCog,
   ShieldCheck,
+  Timer,
   UsersRound,
 } from 'lucide-react';
 import { notFound, redirect } from 'next/navigation';
@@ -71,6 +72,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         { href: '/admin/milestones', label: t('milestones'), icon: <Flag aria-hidden /> },
         { href: '/admin/owners', label: t('owners'), icon: <UsersRound aria-hidden /> },
         { href: '/admin/recognition', label: t('recognition'), icon: <BadgeCheck aria-hidden /> },
+        { href: '/admin/stuck', label: t('stuck'), icon: <Timer aria-hidden /> },
       ],
     },
     {

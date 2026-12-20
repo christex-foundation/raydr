@@ -29,5 +29,6 @@ export const CAPABILITIES = [
   'registry.verify',
   'privacy.handle',
   'admin.owners.view',
+  'admin.stuck.view',
 ] as const;
 export type Capability = (typeof CAPABILITIES)[number];

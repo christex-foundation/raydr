@@ -95,6 +95,7 @@ const PAGES: Record<'public' | keyof Fixture['sessions'], string[]> = {
     '/admin/verifications',
     '/admin/privacy',
     '/admin/owners',
+    '/admin/stuck',
   ],
 };
 
