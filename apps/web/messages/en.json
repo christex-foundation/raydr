@@ -2745,7 +2745,8 @@
     "agents": "AI agents",
     "owners": "Owners",
     "playbook": "Playbook",
-    "milestones": "Milestones"
+    "milestones": "Milestones",
+    "stuck": "Stuck work"
   },
   "AdminHome": {
     "title": "Overview",
@@ -3411,5 +3412,22 @@
     "offHelp": "Raydr only checks the basics any product needs, like documentation, privacy and good practice. If you turn this on, it also checks the DPG Standard, shows a score on your public page and helps you draft the application.",
     "turnOn": "Yes, we plan to apply",
     "turnOff": "We’re not applying"
+  },
+  "AdminStuck": {
+    "lede": "Work that has gone quiet: tasks with no progress for two weeks, contributors still waiting for a team’s answer, and companies with no activity for 30 days. Raydr has already reminded the people involved.",
+    "tasks": "Tasks with no progress",
+    "tasksEmpty": "No claimed task has gone two weeks without progress.",
+    "waits": "Contributors waiting for an answer",
+    "waitsEmpty": "No contributor is waiting past the answer time.",
+    "quiet": "Quiet companies",
+    "quietEmpty": "Every approved company has had activity in the last 30 days.",
+    "quietSub": "No team activity",
+    "someone": "Someone",
+    "kind": {
+      "request": "{who} asked to work on it",
+      "review": "{who} sent work for review"
+    },
+    "days": "{n, plural, one {# day} other {# days}}",
+    "workingDays": "{n, plural, one {# working day} other {# working days}}"
   }
 }
