@@ -1,4 +1,5 @@
 import type { Repositories, TaskEditable, TaskFilter, UnitOfWork } from '@pipeline/db';
+import { followerNews } from '../contributors/follow-news';
 import { CURRENT_STANDARD, type StandardVersion } from '@pipeline/dpg-standard';
 import { inScope } from '../assessment/engine';
 import { authorize } from '../authz/guard';
@@ -149,6 +150,7 @@ export function createTaskService({ uow, clock, standard = CURRENT_STANDARD }: D
         await r.tasks.addEvent({ taskId: task.id, actorUserId: by, kind: 'created', toState: 'OPEN' });
         // Once the owner has opted in, a task on the roadmap goes to GitHub without a second click.
         if (!isPrivate && (await publishingOn(r, projectId))) await queuePublish(r, task.id, by, meta);
+        if (!isPrivate) await followerNews(r, clock.now(), { projectId, kind: 'tasks', title: fields.title });
         await audit(r, actor, 'task.create', task.id, meta, { projectId });
         return task;
       });
@@ -249,6 +251,9 @@ export function createTaskService({ uow, clock, standard = CURRENT_STANDARD }: D
             correlationId: meta?.correlationId,
             payload: { projectId: task.projectId, ruleIds: task.indicators.map((i) => i.ruleId) },
           });
+        // A suggested task the team approves is new open work for followers; reopening one is not.
+        if (to === 'OPEN' && task.state === 'PROPOSED' && !task.isPrivate)
+          await followerNews(r, clock.now(), { projectId: task.projectId, kind: 'tasks', title: task.title });
         if (
           to === 'OPEN' &&
           !task.isPrivate &&

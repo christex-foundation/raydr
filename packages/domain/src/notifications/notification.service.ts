@@ -28,6 +28,8 @@ export const NOTIFICATION_TYPES = {
   'task.checkin': { email: 'IMMEDIATE', essential: false },
   'task.extension_requested': { email: 'IMMEDIATE', essential: false },
   'task.extension': { email: 'IMMEDIATE', essential: false },
+  // Followers (#109): in the daily summary, not one email per task.
+  'project.followed': { email: 'DAILY', essential: false },
   'task.stalled': { email: 'IMMEDIATE', essential: false },
   'task.overdue': { email: 'IMMEDIATE', essential: false },
   'task.escalated': { email: 'IMMEDIATE', essential: false },
@@ -116,6 +118,10 @@ const EMAIL_COPY: Record<
   },
   'task.stalled': { action: 'Open the roadmap', reason: OWNER },
   'task.extension_requested': { action: 'Answer on the roadmap', reason: OWNER },
+  'project.followed': {
+    action: 'See the company',
+    reason: 'You’re getting this because you follow this company on Raydr.',
+  },
   'task.extension': {
     action: 'Open my work',
     reason: 'You’re getting this because you asked for more time on this task.',
@@ -610,6 +616,29 @@ export function createNotificationService({
             link: '/workspace/profile',
             key: `assign-dec:${aggregateId}`,
           });
+        case 'project.follower_news': {
+          // Only while the project is still public; its own team already knows.
+          const slug = await uow.read.publicProjects.slugById(aggregateId);
+          if (!slug) return { created: 0 };
+          const followers = await uow.read.contributors.followerIds(aggregateId);
+          const ids = followers.filter((id) => !team?.ids.includes(id));
+          return p.kind === 'milestone'
+            ? notify({
+                type: 'project.followed',
+                userIds: ids,
+                title: `${name} reached a milestone: ${p.title as string}`,
+                link: `/projects/${slug}`,
+                key: `follow-milestone:${p.milestoneId as string}`,
+              })
+            : notify({
+                type: 'project.followed',
+                userIds: ids,
+                title: `${name} has new tasks you could help with`,
+                body: `Including “${p.title as string}”.`,
+                link: `/projects/${slug}`,
+                key: `follow-tasks:${aggregateId}:${p.day as string}`,
+              });
+        }
         case 'task.extension_requested':
           return notify({
             type: 'task.extension_requested',

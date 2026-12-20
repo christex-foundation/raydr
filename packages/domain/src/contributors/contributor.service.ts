@@ -43,6 +43,22 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
   };
 
   return {
+    /** Follow or stop following a public project (#109). */
+    async follow(actor: Actor, slug: string, on: boolean) {
+      const by = userId(actor);
+      return uow.run(async (r) => {
+        const projectId = await r.publicProjects.idBySlug(slug);
+        if (!projectId) throw new NotFoundError('project.not_found');
+        await (on ? r.contributors.follow(by, projectId) : r.contributors.unfollow(by, projectId));
+        return { following: on };
+      });
+    },
+    async isFollowing(actor: Actor, slug: string) {
+      if (actor.kind !== 'user') return false;
+      const projectId = await uow.read.publicProjects.idBySlug(slug);
+      return !!projectId && uow.read.contributors.isFollowing(actor.userId, projectId);
+    },
+
     async getMine(actor: Actor) {
       const id = userId(actor);
       const [profile, skills, githubUserId, contributions, assignments] = await Promise.all([
