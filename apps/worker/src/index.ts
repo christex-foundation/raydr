@@ -99,11 +99,17 @@ const daily = setInterval(() => {
 
 // Milestone reminders (#193). Deploys restart the worker more often than once a day, so this runs shortly after
 // start and every six hours; each reminder is sent once however often it runs.
-const remind = () =>
-  c.services.notifications
+const remind = () => {
+  void c.services.notifications
     .remindDue()
     .then((r) => logger.info(r, 'milestone reminders sent'))
     .catch((err: unknown) => logger.error({ err }, 'milestone reminders failed'));
+  // Quiet-company nudges (#116) share the schedule: each is keyed, so reruns send nothing new.
+  void c.services.notifications
+    .nudgeQuiet()
+    .then((r) => logger.info(r, 'quiet nudges sent'))
+    .catch((err: unknown) => logger.error({ err }, 'quiet nudges failed'));
+};
 const firstReminder = setTimeout(remind, 60_000);
 const reminders = setInterval(remind, RECONCILE_MS);
 
