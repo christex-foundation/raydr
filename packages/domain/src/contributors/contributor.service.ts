@@ -52,8 +52,14 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
         uow.read.contributors.myContributions(id),
         uow.read.contributors.myAssignments(id),
       ]);
-      const tasks = await uow.read.tasks.byIds(assignments.map((a) => a.taskId));
+      const [tasks, claims] = await Promise.all([
+        uow.read.tasks.byIds(assignments.map((a) => a.taskId)),
+        uow.read.contributors.activeClaims(id),
+      ]);
+      // A week without progress: the check-in (#114) is due, so the work list offers "I'm still on it".
+      const weekAgo = clock.now().getTime() - 7 * 86400_000;
       return {
+        checkInDue: claims.filter((c) => c.lastProgress.getTime() <= weekAgo).map((c) => c.assignmentId),
         profile,
         skills,
         tasks,

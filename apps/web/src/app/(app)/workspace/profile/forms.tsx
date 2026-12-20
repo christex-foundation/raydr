@@ -505,6 +505,8 @@ type Assignment = {
   project: string;
   taskState: string;
   prs: number;
+  /** A week without progress: show the check-in answer (#114). */
+  checkIn: boolean;
 };
 
 function Submit({ taskId }: { taskId: string }) {
@@ -567,6 +569,18 @@ export function MyWork({ assignments }: { assignments: Assignment[] }) {
                   {a.status === 'REQUESTED' ? t('awaiting') : t(`taskStates.${a.taskState}`)}
                 </span>
               </div>
+              {a.checkIn && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <p className="max-w-prose text-muted-foreground">{t('checkInHint')}</p>
+                  <Button
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() => run(() => api(`/api/v1/tasks/${a.taskId}/checkin`, { method: 'POST' }))}
+                  >
+                    {t('stillOnIt')}
+                  </Button>
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 {a.status === 'APPROVED' && a.taskState === 'ASSIGNED' && (
                   <Button
