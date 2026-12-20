@@ -71,6 +71,7 @@ export const projectSteps: Record<string, readonly GuidedTourStep[]> = {
       copy: 'tabs.settings.repositories',
       side: 'top',
     },
+    { target: '[data-project-tour="settings-dpg"]', copy: 'tabs.settings.dpg', side: 'top' },
   ],
 };
 
