@@ -20,7 +20,7 @@ for (const device of ['desktop', 'mobile'] as const) {
     const popover = page.locator('.driver-popover');
     await expect(popover).toBeVisible({ timeout: 90_000 });
     for (const [title, target] of [
-      ['Projects', '[data-workspace-tour="projects"]'],
+      ['Companies', '[data-workspace-tour="projects"]'],
       ['Organizations', '[data-workspace-tour="organizations"]'],
       ['Your public profile', mobile ? '#workspace-menu' : 'a[href="/workspace/profile"]'],
       ['Funding', '[data-workspace-tour="funding"]'],
@@ -35,7 +35,7 @@ for (const device of ['desktop', 'mobile'] as const) {
     await expect(replay).toHaveAttribute('data-tour-suppressed', 'true', { timeout: 90_000 });
     await expect(popover).toBeHidden();
     await replay.click();
-    await expect(popover).toContainText('Projects', { timeout: 15_000 });
+    await expect(popover).toContainText('Companies', { timeout: 15_000 });
     await page.keyboard.press('Escape');
     await expect(popover).toBeHidden();
   });

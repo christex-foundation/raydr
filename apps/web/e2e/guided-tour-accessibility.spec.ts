@@ -14,12 +14,12 @@ test('tour dialogs expose progress, support keyboard navigation and follow the t
   test.setTimeout(420_000);
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
   for (const [path, session, label, title, count] of [
-    ['/workspace', fx.sessions.owner, 'Take a tour', 'Projects', 4],
+    ['/workspace', fx.sessions.owner, 'Take a tour', 'Companies', 4],
     [
       '/workspace/projects/' + fx.tour.projectId,
       fx.tabSession,
       'Show me around',
-      'Your project workspace',
+      'Your company workspace',
       3,
     ],
   ] as const) {

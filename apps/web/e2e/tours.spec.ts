@@ -34,9 +34,9 @@ test('workspace tour opens once, supports Skip and Escape, and releases keyboard
   await page.goto(link);
   await expect(page).toHaveURL(/\/workspace$/);
 
-  const tour = page.getByRole('dialog', { name: 'Projects', exact: true });
+  const tour = page.getByRole('dialog', { name: 'Companies', exact: true });
   const replay = page.getByRole('button', { name: 'Take a tour' });
-  const register = page.getByRole('main').getByRole('link', { name: 'Register a project' }).first();
+  const register = page.getByRole('main').getByRole('link', { name: 'Add a company' }).first();
   await expect(tour).toBeVisible({ timeout: 30_000 });
   await tour.getByRole('button', { name: 'Skip tour' }).click();
   await expect(page.locator('.driver-popover')).toHaveCount(0);

@@ -1,7 +1,7 @@
 {
   "Home": {
     "headline": "Take your idea to market, and keep growing",
-    "lede": "Tell Raydr what you're building. Get a roadmap for your stage, clear milestones and people to help you reach them.",
+    "lede": "Tell Raydr what you’re building. Get a roadmap for your stage, clear milestones and people to help you reach them.",
     "register": "Add your company",
     "explore": "Explore companies",
     "trust": "Built by Christex Foundation in Freetown.",
@@ -15,11 +15,11 @@
     "stages": {
       "tell": {
         "title": "Tell us where you are",
-        "body": "Describe what you're building, who it's for and how far you've got. An idea is enough."
+        "body": "Describe what you’re building, who it’s for and how far you’ve got. An idea is enough."
       },
       "roadmap": {
         "title": "Get your roadmap",
-        "body": "A person on the Raydr team reads your application. Once you're in, you get a roadmap for your stage with suggested milestones. Keep the ones that fit and dismiss the rest."
+        "body": "A person on the Raydr team reads your application. Once you’re in, you get a roadmap for your stage with suggested milestones. Keep the ones that fit and dismiss the rest."
       },
       "milestones": {
         "title": "Hit milestones",
@@ -31,10 +31,10 @@
       },
       "next": {
         "title": "Move to the next stage",
-        "body": "Move on when you're ready. The next stage comes with its own milestones."
+        "body": "Move on when you’re ready. The next stage comes with its own milestones."
       }
     },
-    "rolesTitle": "Not a founder? There's work for you",
+    "rolesTitle": "Not a founder? Help one",
     "contributors": {
       "title": "Contributors: work that counts",
       "body": "A task might be a setup guide, a pricing page, five customer interviews or a privacy policy. Pick one that fits your skills. When the team accepts your work, it goes on your public profile.",
@@ -47,22 +47,22 @@
     },
     "latest": "Companies on Raydr",
     "seeAll": "See all",
-    "limitsTitle": "What Raydr won't do",
+    "limitsTitle": "What Raydr won’t do",
     "limits": {
       "certify": {
-        "title": "It won't certify you",
+        "title": "It won’t certify you",
         "body": "The product checks are our own estimate. They are not a certificate from anyone."
       },
       "money": {
-        "title": "It won't hold money",
+        "title": "It won’t hold money",
         "body": "Funding is recorded as commitments and milestones. Payments happen between you and the funder."
       },
       "submit": {
-        "title": "It won't apply for you",
+        "title": "It won’t apply for you",
         "body": "Raydr can draft an application from your evidence. You read it, change it and send it yourself."
       },
       "legal": {
-        "title": "It won't register your company or give legal advice",
+        "title": "It won’t register your company or give legal advice",
         "body": "What you get here is guidance. For registration, tax and licences, ask a local lawyer or accountant."
       }
     },
@@ -70,11 +70,11 @@
     "faq": {
       "what": {
         "q": "What is Raydr?",
-        "a": "A free accelerator for founders, built in Freetown. You tell it what you're building and it gives you a roadmap for the stage you're in, with milestones and the tasks behind them. Contributors and funders can help you get through them."
+        "a": "A free accelerator for founders, built in Freetown. You tell it what you’re building and it gives you a roadmap for the stage you’re in, with milestones and the tasks behind them. Contributors and funders can help you get through them."
       },
       "who": {
         "q": "Who is it for?",
-        "a": "Founders at any stage, including the ones who only have an idea. Developers, designers and writers who want useful work. Organizations that want to fund it."
+        "a": "Founders at any stage, including the ones who only have an idea. Developers, designers and writers who want useful work. Organizations that want to fund a company one milestone at a time."
       },
       "code": {
         "q": "Do I need code?",
@@ -90,21 +90,21 @@
       },
       "legal": {
         "q": "Is this legal advice?",
-        "a": "No. It's guidance. For registration, tax and licences, ask a local lawyer or accountant."
+        "a": "No. It’s guidance. For registration, tax and licences, ask a local lawyer or accountant."
       },
       "contribute": {
         "q": "How can I contribute?",
-        "a": "Sign in, add your skills and browse the open tasks. Every task comes from a company's roadmap, so someone is waiting for it. When the team accepts your work, it's recorded on your public profile."
+        "a": "Sign in, add your skills and browse the open tasks. Every task comes from a company’s roadmap, so someone is waiting for it. When the team accepts your work, it’s recorded on your public profile."
       },
       "certify": {
         "q": "Does Raydr certify my product?",
-        "a": "No. The product checks are Raydr's own estimate."
+        "a": "No. The product checks are Raydr’s own estimate."
       }
     },
     "closeTitle": "Start where you are",
-    "closeBody": "Tell us what you're building. Once you're accepted, you get a roadmap for your stage and a list of what to do next.",
+    "closeBody": "Tell us what you’re building. Once you’re accepted, you get a roadmap for your stage and a list of what to do next.",
     "tourTitle": "Real screens from the app",
-    "tourBody": "Demo data: the founder's dashboard, the roadmap, funding and review.",
+    "tourBody": "Demo data: the founder’s dashboard, the roadmap, funding and review.",
     "tourCta": "Take the tour",
     "partners": "Supported by",
     "photos": {
@@ -112,7 +112,7 @@
       "contributors": "Two developers pairing at a shared table in a Freetown tech hub"
     },
     "pathTitle": "The path",
-    "pathBody": "Seven stages. Start at whichever one you're in.",
+    "pathBody": "Seven stages. Start at whichever one you’re in.",
     "path": {
       "IDEA": {
         "title": "Idea",
@@ -143,7 +143,7 @@
         "body": "Keep it steady, and decide what comes next."
       }
     },
-    "ownCode": "Raydr's own code is public."
+    "ownCode": "Raydr’s own code is public."
   },
   "Demo": {
     "title": "Job flow demo",
@@ -168,7 +168,7 @@
       "approved": "Accepted"
     },
     "queueEmpty": "Nothing here.",
-    "colProject": "Project",
+    "colProject": "Company",
     "colState": "State",
     "colScreening": "Screening",
     "colSubmitted": "Submitted",
@@ -228,7 +228,7 @@
     "decide": "Decision",
     "rationaleRequired": "Rationale (required, shared with the owner)",
     "rationaleOptional": "Note to the owner (optional)",
-    "approveNote": "Accepting means \"Accepted into Raydr\". It is not DPG recognition or certification.",
+    "approveNote": "Accepting means “Accepted into Raydr”. It is not DPG recognition or certification.",
     "submitDecision": "Record decision",
     "moderation": "Moderation",
     "moderationReason": "Reason (required, shared with the owner)",
@@ -302,11 +302,11 @@
   "Readiness": {
     "count": "{met} of {total} indicators met",
     "meter": "Readiness",
-    "label": "Internal assessment, not DPG certification"
+    "label": "Raydr’s own estimate, not DPG certification"
   },
   "Public": {
     "notAssessed": "Not assessed yet",
-    "exploreTitle": "Explore projects",
+    "exploreTitle": "Explore companies",
     "search": "Search",
     "sdg": "SDG",
     "category": "Category",
@@ -327,7 +327,7 @@
       "100": "All 9 met",
       "any": "Any"
     },
-    "results": "{count, plural, =0 {No projects match} one {# project} other {# projects}}",
+    "results": "{count, plural, =0 {No companies match} one {# company} other {# companies}}",
     "pagination": "Pages",
     "prev": "Previous",
     "next": "Next",
@@ -339,7 +339,7 @@
     "seeChecks": "See the nine checks",
     "assessedOn": "Assessed {date} against DPG Standard {version}",
     "registryTitle": "DPG Registry status",
-    "aboutProject": "About the project",
+    "aboutProject": "About the company",
     "problem": "Problem",
     "intendedUsers": "Who it is for",
     "sdgs": "Sustainable Development Goals",
@@ -350,31 +350,31 @@
       "source": "Source code"
     },
     "fundedMilestones": "Funded milestones",
-    "fundedNote": "Shown with both parties' consent. Amounts and terms are private.",
+    "fundedNote": "Shown with both parties’ consent. Amounts and terms are private.",
     "recognized": "Officially recognized digital public good (registry entry checked by Raydr staff).",
     "registryEntry": "View registry entry",
     "breadcrumb": "Breadcrumb",
-    "contribute": "Help with this project",
+    "contribute": "Help this company",
     "atAGlance": "At a glance",
     "owner": "Owner",
     "license": "License",
     "helpTitle": "Want to help?",
-    "helpBody": "Open tasks on this project come from gaps in its readiness. Pick one that fits what you're good at.",
+    "helpBody": "Open tasks come from this company’s roadmap. Pick one that fits what you’re good at.",
     "helpCta": "See open tasks",
     "exploreLede": "Companies and products accepted into Raydr. Filter by goal or type.",
     "searchPlaceholder": "Search by name or what it does",
     "clear": "Clear filters",
-    "emptyTitle": "No projects match these filters",
+    "emptyTitle": "No companies match these filters",
     "emptyBody": "Try fewer filters or a different search.",
     "images": "{n, plural, one {# image} other {# images}}",
-    "tabsLabel": "Project sections",
+    "tabsLabel": "Company sections",
     "overview": "Overview",
     "showcaseTab": "Showcase",
     "seeAllImages": "See all {n, plural, one {# image} other {# images}}",
-    "contributorsList": "People who worked on this project",
+    "contributorsList": "People who worked on this company",
     "contributorsMore": "and {n} more",
     "contributorsCount": "{count, plural, one {# contributor} other {# contributors}}",
-    "contributorAria": "{name}: {count, plural, one {# contribution} other {# contributions}} to this project, the last on {date}",
+    "contributorAria": "{name}: {count, plural, one {# contribution} other {# contributions}} to this company, the last on {date}",
     "contributorOnGithub": "On GitHub · not on Raydr yet",
     "contributorOnPipeline": "Raydr contributor",
     "contributorWork": "Contributions",
@@ -436,7 +436,7 @@
     "titlePlaceholder": "What changed?",
     "bodyLabel": "Details",
     "bodyPlaceholder": "A few lines on what you shipped, learned or need next.",
-    "hint": "Everyone can read this on the project page.",
+    "hint": "Everyone can read this on your public page.",
     "post": "Post update",
     "posting": "Posting…",
     "cancel": "Cancel",
@@ -445,24 +445,24 @@
     "confirmRemove": "Remove this update?",
     "yesRemove": "Yes, remove",
     "manageTitle": "Updates",
-    "manageIntro": "Short posts about what you shipped, learned or need next. They appear on your public project page, newest first, below GitHub activity.",
+    "manageIntro": "Short posts about what you shipped, learned or need next. They appear on your public page, newest first, below GitHub activity.",
     "manageLink": "Manage updates",
-    "notLive": "You can post updates once the project is accepted and public: they appear on its public page."
+    "notLive": "You can post updates once your company is accepted and public. They appear on its public page."
   },
   "Static": {
     "privacy": {
       "title": "Privacy",
-      "body": "Raydr collects the account details you sign in with (name, email, avatar), the project information you submit, and the repository files needed for assessment. Secrets, keys and binary files are never read.\n\nYou can see and revoke your sessions, and request deletion of your account from your account settings.\n\nAI providers process project text for screening and assessment; secrets and contact details are removed before anything is sent.",
+      "body": "Raydr collects the account details you sign in with (name, email, avatar), the company information you submit, and the repository files needed to check your product. Secrets, keys and binary files are never read.\n\nYou can see and revoke your sessions, and request deletion of your account from your account settings.\n\nAI providers process the text you submit for screening and checks; secrets and contact details are removed before anything is sent.",
       "note": "Draft text pending legal review."
     },
     "terms": {
       "title": "Terms of use",
-      "body": "By registering a project you confirm you are authorized to represent it and that the information you submit is accurate.\n\nRaydr may suspend or archive projects that break the community guidelines, with a stated reason.\n\nAssessments are advisory and provided as is.",
+      "body": "By adding a company you confirm you are authorized to represent it and that the information you submit is accurate.\n\nRaydr may suspend or archive companies that break the community guidelines, with a stated reason.\n\nProduct checks are advice and are provided as is.",
       "note": "Draft text pending legal review."
     },
     "guidelines": {
       "title": "Community guidelines",
-      "body": "Be respectful and constructive. Harassment, discrimination and spam are not allowed.\n\nOnly submit projects you are authorized to represent, and describe your work truthfully. Do not claim DPG recognition or certification, and do not attempt to manipulate assessments, reviewers or AI agents.\n\nUse the Report link on any public project or contributor page. Reports are private. Moderators review them, state a reason for every decision, and may suspend a project or hide a profile. You will be told why and can appeal once; a different moderator decides the appeal.",
+      "body": "Be respectful and constructive. Harassment, discrimination and spam are not allowed.\n\nOnly submit companies you are authorized to represent, and describe your work truthfully. Do not claim DPG recognition or certification, and do not attempt to manipulate checks, reviewers or AI agents.\n\nUse the Report link on any public company or contributor page. Reports are private. Moderators review them, state a reason for every decision, and may suspend a company or hide a profile. You will be told why and can appeal once; a different moderator decides the appeal.",
       "note": "Draft text pending legal review."
     }
   },
@@ -472,14 +472,14 @@
     "google": "Continue with Google",
     "email": "Email address",
     "sendLink": "Email me a sign-in link",
-    "sent": "We sent you a sign-in link. It works once and expires in 15 minutes. If it isn't there, check your spam folder.",
+    "sent": "We sent you a sign-in link. It works once and expires in 15 minutes. If it isn’t there, check your spam folder.",
     "error": "Sign-in failed. Try again or use another method.",
     "terms": "By signing in you agree to the <terms>terms of use</terms> and <guidelines>community guidelines</guidelines>.",
     "oidc": "Continue with {name}",
-    "lede": "One account for everything: your projects, the tasks you pick up and the milestones you fund.",
+    "lede": "One account for everything: your companies, the tasks you pick up and the milestones you fund.",
     "perks": {
       "register": "Add your company and get a roadmap for your stage",
-      "tasks": "Pick up tasks that move open projects forward",
+      "tasks": "Pick up tasks from a company’s roadmap",
       "fund": "Back milestones as a verified funder"
     },
     "newHere": "New here? Signing in creates your account. There is no separate sign-up.",
@@ -492,22 +492,22 @@
   "Errors": {
     "generic": "Something went wrong ({code}).",
     "request_failed": "The request failed. Check your connection and try again.",
-    "project_revision_conflict": "This project was changed elsewhere. Reload the page to get the latest version.",
-    "project_not_editable": "This project can no longer be edited.",
+    "project_revision_conflict": "These details were changed elsewhere. Reload the page to get the latest version.",
+    "project_not_editable": "This company can no longer be edited.",
     "project_too_many_sdgs": "Choose at most five SDGs.",
     "project_incomplete": "Fill in the missing fields before submitting.",
     "project_attestation_required": "The owner must accept the attestation before submitting.",
-    "project_owner_only": "Only the project owner can do this.",
-    "assessment_cooldown": "Please wait a few minutes before reassessing again.",
+    "project_owner_only": "Only the owner can do this.",
+    "assessment_cooldown": "Wait a few minutes before you reassess.",
     "assessment_daily_quota": "You have reached today’s reassessment limit.",
     "assessment_already_running": "An assessment is already running.",
     "github_not_configured": "GitHub is not set up on this Raydr instance yet.",
     "github_no_accessible_repositories": "You don’t have access to any repository in this installation.",
-    "github_invalid_state": "This GitHub link has expired. Start again from your project.",
-    "github_repository_linked_elsewhere": "One of these repositories is already linked to another project.",
+    "github_invalid_state": "This GitHub link has expired. Start again from your workspace.",
+    "github_repository_linked_elsewhere": "One of these repositories is already linked to another company.",
     "invitation_not_found": "This invitation is invalid, expired or already used.",
     "invitation_wrong_account": "This invitation was sent to a different email address. Sign in with that address.",
-    "project_already_member": "You are already a member of this project.",
+    "project_already_member": "You are already on this team.",
     "organization_already_member": "You are already a member of this organization.",
     "organization_owner_required": "An organization must keep at least one owner.",
     "organization_owner_only": "Only an owner can do this.",
@@ -519,13 +519,13 @@
     "task_state_changed": "The task changed in the meantime. Reload and try again.",
     "task_unknown_rule": "That rule doesn’t exist in the DPG Standard.",
     "task_merge_self": "A task can’t be merged into itself.",
-    "task_issue_publishing_not_authorized": "The project owner hasn’t turned on issue publishing.",
+    "task_issue_publishing_not_authorized": "The owner hasn’t turned on issue publishing.",
     "task_not_publishable": "Only open or in-progress tasks can be published.",
     "task_private_already_published": "This task is already a public GitHub issue, so it can’t be made private.",
     "task_private_has_request": "Someone has asked for or been given this task. Decline or finish that first.",
     "task_private_not_publishable": "Private tasks can’t be published to GitHub.",
     "task_confirm_public_required": "Confirm that you want everyone to see this task.",
-    "task_unknown_milestone": "That milestone isn’t on this project’s roadmap.",
+    "task_unknown_milestone": "That milestone isn’t on this company’s roadmap.",
     "roadmap_not_found": "This roadmap no longer exists or you can’t see it.",
     "roadmap_changed": "This roadmap was changed elsewhere. Reload to get the latest version.",
     "roadmap_milestone_not_found": "This milestone no longer exists or you can’t see it.",
@@ -579,7 +579,7 @@
     "funding_not_found": "Funding proposal not found.",
     "funding_verified_funder_required": "Only members of a verified funder organization can do this.",
     "funding_funder_only": "Only the funder can do this.",
-    "funding_approver_only": "You can’t approve for this side: funders need the owner or funding approver role; projects need the owner.",
+    "funding_approver_only": "You can’t approve for this side: funders need the owner or funding approver role; companies need the owner.",
     "funding_not_open": "This proposal is closed.",
     "funding_stale_version": "A newer version exists. Review it before approving.",
     "funding_already_approved": "Already approved.",
@@ -598,21 +598,21 @@
     "milestone_not_found": "Milestone not found.",
     "milestone_agreement_not_active": "The agreement isn’t active.",
     "milestone_changed": "Someone else just changed this. Reload and try again.",
-    "milestone_owner_side_only": "Only the project team can do this.",
+    "milestone_owner_side_only": "Only the company’s team can do this.",
     "milestone_evidence_required": "Describe what was delivered and add a link or contribution.",
-    "milestone_bad_contribution": "Only verified contributions to this project count as evidence.",
+    "milestone_bad_contribution": "Only verified contributions to this company count as evidence.",
     "milestone_rationale_required": "Write a reason of at least 10 characters.",
     "milestone_funder_reviewer_only": "Only the funder’s owner or funding approver can review milestones.",
     "milestone_funder_only": "Only the funder can record payments.",
     "milestone_over_allocation": "That’s more than the milestone’s allocation.",
-    "milestone_owner_only": "Only the project owner can confirm or dispute payments.",
+    "milestone_owner_only": "Only the owner can confirm or dispute payments.",
     "milestone_invalid_transition": "That isn’t possible in the milestone’s current state.",
     "disbursement_not_found": "Payment record not found.",
     "disbursement_note_required": "Say why you’re disputing it.",
     "disbursement_already_answered": "Already confirmed or disputed.",
-    "sponsorship_disabled": "Owner sponsorship is off for this project.",
+    "sponsorship_disabled": "Owner sponsorship is off for this company.",
     "sponsorship_reason_required": "Write a reason of at least 10 characters.",
-    "sponsorship_owner_only": "Only the project owner can set the budget.",
+    "sponsorship_owner_only": "Only the owner can set the budget.",
     "reward_budget_below_committed": "The budget can’t be below what’s already committed.",
     "reward_task_closed": "That task is already closed.",
     "reward_task_has_commitment": "That task already has a reward commitment.",
@@ -620,7 +620,7 @@
     "reward_over_budget": "That’s more than the remaining budget.",
     "reward_milestone_required": "Choose a milestone.",
     "reward_not_found": "Reward commitment not found.",
-    "reward_owner_only": "Only the project owner can commit sponsored rewards.",
+    "reward_owner_only": "Only the owner can commit sponsored rewards.",
     "reward_funder_only": "Only the funder’s approver can commit rewards from the agreement.",
     "reward_changed": "Someone else just changed this. Reload and try again.",
     "reward_note_required": "Add a note (e.g. a payment reference).",
@@ -629,34 +629,34 @@
     "application_changed": "This answer changed since you opened it. Reload and try again.",
     "application_nothing_to_confirm": "Write an answer before confirming it.",
     "application_no_suggestion": "There is no suggestion to apply.",
-    "application_owner_only": "Only the project owner can do this.",
+    "application_owner_only": "Only the owner can do this.",
     "application_date_in_future": "The submission date can’t be in the future.",
     "application_registry_url_required": "Give the https link to your entry in the official DPG registry.",
-    "application_nothing_to_verify": "This project hasn’t reported recognition.",
+    "application_nothing_to_verify": "This company hasn’t reported recognition.",
     "application_not_verified": "There is no verification to revoke.",
     "application_reason_required": "Write a reason of at least 10 characters.",
     "data_request_note_required": "Say what should change.",
     "data_request_already_open": "You already have an open request of this kind.",
     "data_request_resolution_required": "Write a resolution of at least 10 characters.",
     "data_request_not_found": "Request not found.",
-    "data_request_sole_owner": "This person is the only owner of a project or organization. Ask them to hand over ownership first.",
+    "data_request_sole_owner": "This person is the only owner of a company or organization. Ask them to hand over ownership first.",
     "data_request_closed": "This request is already closed.",
-    "export_owner_only": "Only the project owner can download the full project data.",
+    "export_owner_only": "Only the owner can download the full data.",
     "media_size": "That image is too large. The limit is 4 MB.",
     "media_not_an_image": "That file is not a PNG, JPEG or WebP image.",
     "media_file_required": "Choose an image to upload.",
-    "media_limit": "This project already has the maximum number of images.",
-    "media_project_not_live": "Images can be added once the project is accepted.",
+    "media_limit": "This company already has the maximum number of images.",
+    "media_project_not_live": "Images can be added once the company is accepted.",
     "media_kind": "Choose desktop screen, phone screen or photo.",
     "media_caption_too_long": "Keep the caption under 200 characters.",
     "media_video_url": "Use an https link from YouTube or Vimeo.",
     "media_not_found": "That image no longer exists.",
-    "project_funding_active": "This project has agreed or active funding. Finish or cancel it before archiving.",
-    "project_not_archived": "This project is not archived.",
-    "project_archived_by_admin": "The Raydr team archived this project, so only they can restore it.",
+    "project_funding_active": "This company has agreed or active funding. Finish or cancel it before archiving.",
+    "project_not_archived": "This company is not archived.",
+    "project_archived_by_admin": "The Raydr team archived this company, so only they can restore it.",
     "project_not_deletable": "Only a draft that was never submitted or attested can be deleted. Archive it instead.",
-    "project_state_changed": "This project changed in the meantime. Reload the page and try again.",
-    "repository_locked_in_review": "This repository stays connected while the project is in review. You can disconnect it after the decision.",
+    "project_state_changed": "This company changed in the meantime. Reload the page and try again.",
+    "repository_locked_in_review": "This repository stays connected while the company is in review. You can disconnect it after the decision.",
     "avatar_size": "That image is too large. The limit is 4 MB.",
     "avatar_not_an_image": "That file is not a PNG, JPEG or WebP image.",
     "avatar_file_required": "Choose an image to upload.",
@@ -665,7 +665,7 @@
     "comment_looks_like_spam": "This looks like spam (lots of links, capitals or repeated letters). Please rephrase it.",
     "comment_needs_profile": "Set up your public profile first, so people know who’s talking.",
     "comment_not_found": "That comment is gone.",
-    "comment_not_yours": "Only the author or the project’s team can remove this comment.",
+    "comment_not_yours": "Only the author or the company’s team can remove this comment.",
     "rate_limited_projectUpdate": "Daily update limit reached. Try again tomorrow.",
     "api_token_limit": "You have 10 tokens already. Revoke one first.",
     "api_token_session_required": "Manage tokens from your account page.",
@@ -707,7 +707,7 @@
     "totpCode": "Code",
     "totpConfirm": "Confirm",
     "deletion": "Delete account",
-    "deletionWhat": "Request deletion of your account and personal data. An administrator processes requests; projects you own may need a new owner first.",
+    "deletionWhat": "Ask us to delete your account and personal data. A person on the Raydr team handles each request. Companies you own may need a new owner first.",
     "deletionNote": "Anything we should know (optional)",
     "deletionConfirm": "I understand this cannot be undone",
     "deletionSubmit": "Request deletion",
@@ -739,7 +739,7 @@
     "emailHelp": "You sign in with this address. It never appears on public pages.",
     "detailsHelp": "Dates and times across Raydr use your time zone.",
     "linkedSection": "How you can sign in. Each method uses the same verified email.",
-    "sessionsHelp": "Browsers and devices signed in to your account. Sign out of any you don't recognise.",
+    "sessionsHelp": "Browsers and devices signed in to your account. Sign out of any you don’t recognise.",
     "showMore": "{n, plural, one {Show # more session} other {Show # more sessions}}",
     "totpHelp": "Needed for admin actions.",
     "dataHelp": "Take a copy of your data, or ask us to change how we hold it.",
@@ -747,14 +747,14 @@
     "requestDue": "Answer due {date}",
     "deletionHelp": "This removes your account for good.",
     "aiTools": "AI tools",
-    "aiToolsHelp": "Tokens let Claude and other AI tools use Raydr as you. The tool you connect receives what you can see, including readiness evidence from private repositories. Tokens last 90 days.",
+    "aiToolsHelp": "Tokens let Claude and other AI tools use Raydr as you. The tool you connect receives what you can see, including check evidence from private repositories. Tokens last 90 days.",
     "tokenName": "Name",
     "tokenNamePlaceholder": "Claude on my laptop",
     "tokenScopes": "What it can do",
-    "scope_read": "Read your projects, tasks and readiness",
-    "scope_tasks_write": "Manage tasks and rerun assessments on projects you maintain",
+    "scope_read": "Read your companies, tasks and check results",
+    "scope_tasks_write": "Manage tasks and rerun checks on companies you help run",
     "tokenCreate": "Create token",
-    "tokenCreated": "Copy this token now. You won't see it again.",
+    "tokenCreated": "Copy this token now. You won’t see it again.",
     "tokenCopy": "Copy",
     "tokenCopied": "Copied",
     "tokenRevoke": "Revoke",
@@ -766,19 +766,19 @@
   "TourControls": {
     "close": "Close tour",
     "skip": "Skip tour",
-    "dismiss": "Don't show again",
+    "dismiss": "Don’t show again",
     "next": "Next",
     "back": "Back",
     "done": "Done",
     "progress": "{current} of {total}"
   },
   "Workspace": {
-    "projects": "Your projects",
-    "newProject": "Register a project",
-    "noProjects": "No projects yet. Register one to get it reviewed and assessed.",
+    "projects": "Your companies",
+    "newProject": "Add a company",
+    "noProjects": "No companies yet. Add one to get it reviewed.",
     "orgs": "Organizations",
     "newOrg": "New organization",
-    "noOrgs": "You're not in an organization. Funders and project owners can create one.",
+    "noOrgs": "You’re not in an organization. Funders and company owners can create one.",
     "roles": {
       "OWNER": "Owner",
       "MAINTAINER": "Maintainer",
@@ -791,7 +791,7 @@
       "FUNDING_APPROVER": "Funding approver"
     },
     "newProjectHelp": "Start with a name. You can save a draft and finish later.",
-    "projectName": "Project name",
+    "projectName": "Company name",
     "owner": "Owner",
     "ownerMe": "Me",
     "createDraft": "Create draft",
@@ -799,56 +799,56 @@
     "nav": "Workspace",
     "overview": "Overview",
     "title": "Your workspace",
-    "lede": "Your projects and organizations in one place.",
+    "lede": "Your companies and organizations in one place.",
     "fundingTitle": "Funding",
-    "fundingHelp": "Track proposals and commitments on a project’s Overview or in your funder organization.",
-    "exploreProjects": "Explore projects",
+    "fundingHelp": "Track proposals and commitments on a company’s Overview or in your funder organization.",
+    "exploreProjects": "Explore companies",
     "tour": {
       "open": "Take a tour",
       "projects": {
-        "title": "Projects",
-        "body": "Register and track projects you own or help maintain. New projects start as drafts you can finish over time."
+        "title": "Companies",
+        "body": "Companies you own or help run. A new one starts as a draft you can finish later."
       },
       "organizations": {
         "title": "Organizations",
-        "body": "Create or join an organization to manage projects, work with your team, or coordinate funding."
+        "body": "Create or join an organization to run companies as a team, or to fund them."
       },
       "profile": {
         "title": "Your public profile",
-        "body": "Choose the name, photo, bio, and projects people can see when they visit your profile."
+        "body": "Choose the name, photo, bio and companies people see on your profile."
       },
       "mobileProfile": {
         "title": "Your public profile",
-        "body": "Open this menu and choose Public profile to manage the name, photo, bio, and projects people see."
+        "body": "Open this menu and choose Public profile to set the name, photo, bio and companies people see."
       },
       "funding": {
         "title": "Funding",
-        "body": "Explore projects to find work to support. Verified funders can propose funding from a project’s public page. Raydr tracks commitments without transferring money."
+        "body": "Explore companies to find one to back. Verified funders can propose funding from a company’s public page. Raydr records commitments and never moves money."
       }
     },
     "joinedTitle": "You’ve joined {name} as {role}",
-    "joinedPublic": "You are on the team. The project’s public page shows its progress.",
-    "joinedPrivate": "You are on the team. This project is not public yet; it will open from your list once it is.",
-    "joinedOpen": "Open the project page",
+    "joinedPublic": "You are on the team. The company’s public page shows its progress.",
+    "joinedPrivate": "You are on the team. This company is not public yet. It will open from your list once it is.",
+    "joinedOpen": "Open the company page",
     "notPublicYet": "Not public yet",
     "projectNameHelp": "You can change it later.",
-    "ownerHelp": "Projects owned by an organization can be managed by its admins.",
+    "ownerHelp": "An organization’s admins can manage the companies it owns.",
     "creating": "Creating…",
     "afterTitle": "What comes next",
     "after": {
-      "basics": "Describe the project in a sentence and pick its category",
+      "basics": "Describe the company in a sentence and pick its category",
       "purpose": "Explain the problem it solves and the goals it advances",
       "repository": "Connect GitHub (optional)",
-      "attestation": "Confirm you have the right to register it",
+      "attestation": "Confirm you have the right to add it",
       "review": "Submit for review"
     },
-    "noProjectsTitle": "No projects yet",
-    "noProjectsBody": "Tell us what you're building, even if it's only an idea. We'll review it, then give you a roadmap for your stage.",
-    "shareCreateTitle": "{count, plural, one {Your project is live. Give it a profile you can share} other {Your # projects are live. Give them a profile you can share}}",
-    "shareCreateBody": "A public Raydr profile is one link that shows the projects you run. You pick what it shows, and your email never appears.",
+    "noProjectsTitle": "No companies yet",
+    "noProjectsBody": "Tell us what you’re building, even if it’s only an idea. We’ll review it, then give you a roadmap for your stage.",
+    "shareCreateTitle": "{count, plural, one {Your company is live. Give it a profile you can share} other {Your # companies are live. Give them a profile you can share}}",
+    "shareCreateBody": "A public Raydr profile is one link that shows the companies you run. You pick what it shows, and your email never appears.",
     "shareCreateAction": "Set up profile",
-    "shareProjectsTitle": "{count, plural, one {Your profile doesn’t show your live project yet} other {Your profile doesn’t show your # live projects yet}}",
-    "shareProjectsBody": "Tick “Projects I own” on your profile, then share one link with funders and contributors.",
+    "shareProjectsTitle": "{count, plural, one {Your profile doesn’t show your live company yet} other {Your profile doesn’t show your # live companies yet}}",
+    "shareProjectsBody": "Tick “Companies I own” on your profile, then share one link with funders and contributors.",
     "shareProjectsAction": "Finish profile",
     "accountGroup": "Account",
     "settings": "Settings",
@@ -857,7 +857,7 @@
   "Project": {
     "changesRequested": "A reviewer asked for changes",
     "inReview": "In review",
-    "inReviewHelp": "Your project is being screened and reviewed. You will get an email when there is a decision.",
+    "inReviewHelp": "We are reviewing your company. You will get an email when there is a decision.",
     "rejected": "Not accepted into Raydr",
     "repositories": "Repositories",
     "members": "Members",
@@ -882,7 +882,7 @@
     "invite": "Invite",
     "inviteSent": "Invitation sent to {email}.",
     "inviteNotSent": "The invitation for {email} was created, but the email could not be sent. Revoke it and invite them again.",
-    "roleHelp": "Maintainers can edit the project and manage its team. Collaborators join the team but cannot open this workspace.",
+    "roleHelp": "Maintainers can edit the company’s details and manage its team. Collaborators join the team but cannot open this workspace.",
     "noRepos": "No repository connected.",
     "installRequested": "Waiting for approval: your request was sent to the owners of the GitHub organization. Once an owner approves it, connect GitHub again to choose the repositories.",
     "primary": "Primary",
@@ -895,48 +895,48 @@
     "assistant": "Ask the assistant",
     "rewards": "Rewards",
     "application": "DPG application",
-    "exportProject": "Download project data",
-    "sections": "Project sections",
+    "exportProject": "Download company data",
+    "sections": "Company sections",
     "overview": "Overview",
     "tour": {
       "open": "Show me around",
       "first": {
         "tabs": {
-          "title": "Your project workspace",
-          "body": "Use Overview to prepare your draft and Settings to manage your team. After approval, more tabs open for planning work and preparing your application."
+          "title": "Your company workspace",
+          "body": "Overview is where you finish your draft. Settings is where you manage your team. More tabs open once you’re accepted."
         },
         "readiness": {
-          "title": "How readiness works",
-          "body": "This bar tracks draft setup. After approval, your readiness score shows the percentage of the nine Digital Public Goods indicators your project meets. Use it to decide what to improve next."
+          "title": "Setup first, checks after",
+          "body": "This bar tracks your draft setup. Once you’re accepted, Raydr checks the basics any product needs. If you plan to apply as a digital public good, it also scores you against the nine Digital Public Goods indicators."
         },
         "start": {
           "title": "Start with Basics",
-          "body": "Write a one-line summary of what your project does and who it helps, then choose a category. If you’ve already completed Basics, continue with the next unfinished step."
+          "body": "Write one line on what your company does and who it helps, then choose a category. Already done? Go to the next unfinished step."
         }
       },
       "tabs": {
         "overview": {
           "navigation": {
-            "title": "Project sections",
-            "body": "Start with Overview and use the tabs here to explore the sections available to your project."
+            "title": "Company sections",
+            "body": "Start on Overview. The tabs here open the other sections."
           },
           "indicators": {
-            "title": "Explore the indicators",
-            "body": "After an assessment, review each indicator here to see where your project meets the standard and where it needs work."
+            "title": "See what was checked",
+            "body": "After a check, open each one here to see what passed and what needs work."
           },
           "readiness": {
-            "title": "Readiness and setup",
-            "body": "Finish the draft setup first. After the project is accepted and assessed, the readiness score summarizes progress across the nine Digital Public Goods indicators; it is a guide to gaps, not a pass or fail."
+            "title": "Setup and checks",
+            "body": "Finish the draft setup first. Once you’re accepted, this shows how your product did in its checks. It points to gaps. It is not a pass or fail."
           },
           "next": {
             "title": "What to do next",
-            "body": "Work through the setup steps on a draft. Once assessed, this area points to a useful next action, such as answering a question or moving a roadmap task forward."
+            "body": "On a draft, this walks you through setup. After that, it points to the most useful next action, such as answering a question or moving a task forward."
           }
         },
         "roadmap": {
           "navigation": {
-            "title": "Project sections",
-            "body": "The roadmap is where you turn gaps and ideas into trackable work."
+            "title": "Company sections",
+            "body": "The roadmap turns goals and gaps into work you can track."
           },
           "intro": {
             "title": "Plan the work",
@@ -957,106 +957,106 @@
         },
         "application": {
           "navigation": {
-            "title": "Project sections",
-            "body": "The application uses the project information and evidence gathered elsewhere in Raydr."
+            "title": "Company sections",
+            "body": "The application draws on the details and evidence already in Raydr."
           },
           "checklist": {
             "title": "Application checklist",
-            "body": "This checklist shows what is complete and what still needs an answer or confirmation before you submit."
+            "body": "What is complete, and what still needs an answer or your confirmation before you submit."
           },
           "answers": {
             "title": "Application answers",
-            "body": "Review and complete each requested answer. You can export the application for the external submission portal."
+            "body": "Review and complete each answer. Then export the draft and submit it on the official portal yourself."
           }
         },
         "showcase": {
           "navigation": {
-            "title": "Project sections",
-            "body": "The showcase is the public-facing view of your project's work."
+            "title": "Company sections",
+            "body": "The showcase is where the public sees your product."
           },
           "intro": {
             "title": "Showcase",
-            "body": "Add selected images and a demo video to help visitors understand what your project does."
+            "body": "Add images and a demo video so visitors can see what your product does."
           },
           "upload": {
-            "title": "Add project media",
-            "body": "Choose media types, upload images, and add a demo video URL when you have one."
+            "title": "Add images and video",
+            "body": "Pick the type, upload images and add a demo video link when you have one."
           },
           "media": {
             "title": "Manage your showcase",
-            "body": "Review the media that will appear on your public project page and update it as the project changes."
+            "body": "These appear on your public page. Update them as the product changes."
           }
         },
         "updates": {
           "navigation": {
-            "title": "Project sections",
-            "body": "Updates are short announcements from your team about project progress."
+            "title": "Company sections",
+            "body": "Updates are short posts from your team about progress."
           },
           "intro": {
             "title": "Share an update",
-            "body": "Post a concise progress note for contributors, funders, and other people following the project."
+            "body": "Post a short note for the contributors, funders and others following you."
           },
           "history": {
             "title": "Update history",
-            "body": "Updates are kept in a dated timeline and appear on the public project page."
+            "body": "Updates are kept in date order and appear on your public page."
           }
         },
         "rewards": {
           "navigation": {
-            "title": "Project sections",
-            "body": "Rewards connect project tasks with commitments and sponsorship settings."
+            "title": "Company sections",
+            "body": "Rewards let you attach a commitment to a task."
           },
           "intro": {
             "title": "When you can offer rewards",
-            "body": "The proposal form appears when you have an open task and either sponsorship enabled or a funding milestone available."
+            "body": "The form appears once you have an open task and either sponsorship turned on or a funding milestone to pay from."
           },
           "propose": {
             "title": "Propose a reward",
-            "body": "Propose a reward for an open task or funding milestone, subject to the project's sponsorship setup."
+            "body": "Propose a reward for an open task, paid from your sponsorship budget or a funding milestone."
           },
           "commitments": {
             "title": "Track commitments",
-            "body": "Review the reward commitments connected to project tasks and follow their status."
+            "body": "Every reward commitment and where it stands."
           }
         },
         "settings": {
           "navigation": {
-            "title": "Project sections",
-            "body": "Settings holds the project details owners and maintainers manage less often."
+            "title": "Company sections",
+            "body": "Settings holds the things you change less often."
           },
           "team": {
-            "title": "Project team",
-            "body": "Manage who can work on the project and what each member is allowed to do."
+            "title": "Your team",
+            "body": "Decide who is on the team and what each person can do."
           },
           "repositories": {
             "title": "Connected repositories",
-            "body": "During setup, connect repositories from Overview. After approval, review the connected repositories here."
+            "body": "During setup, connect repositories from Overview. Once you’re accepted, you manage them here."
           }
         }
       }
     },
     "showcase": "Showcase",
-    "archiveTitle": "Archive this project",
-    "archive": "Archive project",
-    "archiveConfirm": "Archive this project",
+    "archiveTitle": "Archive this company",
+    "archive": "Archive company",
+    "archiveConfirm": "Archive this company",
     "deleteTitle": "Delete this draft",
     "delete": "Delete draft",
     "deleteConfirm": "Delete this draft forever",
     "cancel": "Cancel",
-    "archivedTitle": "This project is archived",
+    "archivedTitle": "This company is archived",
     "archivedHelp": "It is hidden from the public and frozen. Restore it to return it to where it was.",
-    "archivedByAdmin": "The Raydr team archived this project. Contact them if you think this was a mistake.",
-    "restore": "Restore project",
+    "archivedByAdmin": "The Raydr team archived this company. Contact them if you think this was a mistake.",
+    "restore": "Restore company",
     "settings": "Settings",
-    "reposInSetup": "Connect repositories in the setup steps on the Overview tab. They appear here once the project is submitted.",
-    "dataTitle": "Your project data",
-    "dataHelp": "Download everything Raydr holds about this project as one JSON file.",
-    "archiveLede": "Hide the project from the public and freeze it. You can restore it at any time.",
+    "reposInSetup": "Connect repositories in the setup steps on the Overview tab. They appear here once you submit.",
+    "dataTitle": "Your company data",
+    "dataHelp": "Download everything Raydr holds about this company as one JSON file.",
+    "archiveLede": "Hide the company from the public and freeze it. You can restore it at any time.",
     "deleteLede": "This draft was never submitted, so it can be deleted for good.",
     "archiveWarnTitle": "Before you archive",
     "archiveWhat": {
       "a": "Visitors can no longer see it, and nobody can change it.",
-      "b": "Its history, contributions and assessments are kept.",
+      "b": "Its history, contributions and check results are kept.",
       "c": "You can restore it from this page whenever you are ready."
     },
     "deleteWarnTitle": "This cannot be undone",
@@ -1071,20 +1071,20 @@
     "unlinkWarnTitle": "Disconnect {repo}?",
     "unlinkWhat": {
       "a": "Raydr stops reading this repository, and its saved copy of the files is removed.",
-      "b": "Past assessment results stay. New checks will not see this code until you connect it again.",
+      "b": "Past check results stay. New checks will not see this code until you connect it again.",
       "c": "The Raydr app stays installed on GitHub. Remove it there if you want to revoke access completely."
     },
     "unlinkConfirm": "Disconnect repository",
     "unlinking": "Disconnecting…",
     "reconnectGitHub": "Reconnect GitHub",
-    "unlinkLocked": "Repositories stay connected while the project is in review, because the reviewer is checking them. You can disconnect after the decision.",
-    "publicTitle": "Your project page is public",
+    "unlinkLocked": "Repositories stay connected while the company is in review, because the reviewer is checking them. You can disconnect after the decision.",
+    "publicTitle": "Your company page is public",
     "publicBody": "Share it with funders and contributors. It shows only what’s public; drafts and private evidence stay here.",
     "publicView": "View public page",
     "updates": "Updates"
   },
   "Wizard": {
-    "title": "Set up your project",
+    "title": "Set up your company",
     "steps": {
       "basics": "Basics",
       "purpose": "Purpose",
@@ -1124,13 +1124,13 @@
     "problem": "What problem does it solve?",
     "intendedUsers": "Who is it for?",
     "sdgs": "Sustainable Development Goals (optional)",
-    "sdgsHelp": "If your project advances any of these goals, pick up to five. Skip this if none fit.",
+    "sdgsHelp": "If your company advances any of these goals, pick up to five. Skip this if none fit.",
     "sdgRationale": "How does it advance {sdg}?",
     "repositoryHelp": "Optional. Connect GitHub if your code lives there. You can do it later, or not at all.",
     "agree": "I confirm the statement above",
     "attest": "Accept attestation",
     "attested": "Attestation accepted.",
-    "ownerAttests": "The project owner accepts the attestation.",
+    "ownerAttests": "The owner accepts the attestation.",
     "missingTitle": "Before you can submit",
     "missing": {
       "summary": "Add a summary",
@@ -1153,17 +1153,17 @@
       "basics": "Reviewers see this first. Plain words work best.",
       "purpose": "Explain the problem and who benefits. Reviewers read this part most closely.",
       "repository": "Optional. If you connect a repository, Raydr checks your code after acceptance and suggests what to improve.",
-      "attestation": "Confirm you have the right to register this project. Only the owner can do this.",
-      "review": "Check what is left, then send the project for review."
+      "attestation": "Confirm you have the right to add this company. Only the owner can do this.",
+      "review": "Check what is left, then send it for review."
     },
     "required": "required",
     "choose": "Choose…",
     "summaryHelp": "One sentence someone outside your team would understand.",
-    "problemHelp": "Who faces the problem today, and what changes when they use your project?",
+    "problemHelp": "Who faces the problem today, and what changes when they use your product?",
     "intendedUsersHelp": "For example: community health workers in rural clinics.",
     "sdgCount": "{n} of 5 chosen",
     "whatNextTitle": "What happens after you submit",
-    "whatNext": "Raydr screens the project automatically, then a reviewer reads it. You will get an email with the decision. You cannot edit the project while it is in review.",
+    "whatNext": "Raydr screens your submission automatically, then a reviewer reads it. You will get an email with the decision. You cannot edit while it is in review.",
     "submitting": "Submitting…",
     "nextTo": "Next: {step}",
     "licenseHelp": "Leave blank if it isn’t open source.",
@@ -1294,12 +1294,12 @@
   },
   "GitHubSetup": {
     "title": "Connect GitHub",
-    "missing": "This page is opened by GitHub after installing the Raydr app. Start from your project’s Repositories section.",
-    "requested": "Your request was sent to the owners of that GitHub organization. Nothing is connected yet. Once an owner approves it, go back to your project and connect GitHub again to choose the repositories.",
+    "missing": "This page is opened by GitHub after installing the Raydr app. Start from your company’s Repositories section.",
+    "requested": "Your request was sent to the owners of that GitHub organization. Nothing is connected yet. Once an owner approves it, go back to your company and connect GitHub again to choose the repositories.",
     "backToWorkspace": "Back to workspace",
-    "backToProject": "Back to your project",
+    "backToProject": "Back to your company",
     "checking": "Checking your access…",
-    "pick": "Choose the repositories to link to your project.",
+    "pick": "Choose the repositories to link to your company.",
     "private": "private",
     "primary": "Primary",
     "link": "Link repositories"
@@ -1344,12 +1344,12 @@
     "inviteEmail": "Invite by email",
     "role": "Role",
     "invite": "Invite",
-    "newHelp": "An organization is the people who build or fund projects together. Once it exists you can invite members and ask for verification.",
+    "newHelp": "An organization is a group of people who build or fund companies together. Once it exists you can invite members and ask for verification.",
     "verifyNext": "Verify this organization to propose funding and approve agreements.",
     "verifyCta": "Start verification",
     "pendingNext": "Verification is with a reviewer. You will hear back in your inbox.",
     "membersHelp": "People who act for this organization.",
-    "settingsHelp": "How the organization appears to projects and funders.",
+    "settingsHelp": "How the organization appears to companies and funders.",
     "pendingInvites": "Waiting to accept",
     "you": "You"
   },
@@ -1362,8 +1362,8 @@
     "invitedBy": "Invited by",
     "sentTo": "Sent to",
     "roleHelp": {
-      "MAINTAINER": "Maintainers can edit the project and manage its team.",
-      "COLLABORATOR": "Collaborators are part of the team. They cannot open the project’s private workspace."
+      "MAINTAINER": "Maintainers can edit the company’s details and manage its team.",
+      "COLLABORATOR": "Collaborators are part of the team. They cannot open the company’s private workspace."
     },
     "noAccount": "There is no Raydr account for {email} yet. Accept and we will set one up with that address, then add you.",
     "hasAccount": "Accept, then sign in as {email}. We will add you as soon as you are signed in.",
@@ -1395,7 +1395,7 @@
   },
   "Roadmap": {
     "title": "Roadmap",
-    "back": "Project",
+    "back": "Company",
     "help": "Your company’s path, one stage at a time. Each stage has milestones, which are goals. Each milestone has tasks, which are the steps.",
     "filters": "Filter tasks",
     "indicator": "Indicator",
@@ -1421,7 +1421,7 @@
     "affectedFiles": "Files:",
     "acceptanceCriteria": "Acceptance criteria",
     "evidenceNeeded": "Evidence a reviewer will look for",
-    "acceptNote": "Accepting finished work queues a reassessment of the linked rules.",
+    "acceptNote": "When you accept finished work, Raydr rechecks the rules it is linked to.",
     "priorities": {
       "HIGH": "High",
       "MEDIUM": "Medium",
@@ -1502,7 +1502,7 @@
       "IN_REVIEW": "Work is done. Review it, then approve or ask for changes.",
       "CHANGES_REQUESTED": "Sent back with changes to make.",
       "DEFERRED": "Put off for later. Reopen when you’re ready.",
-      "ACCEPTED": "Approved. The next assessment checks the evidence.",
+      "ACCEPTED": "Approved. The next check looks at the evidence.",
       "CLOSED": "Dismissed or closed. Reopen if it matters again."
     }
   },
@@ -1522,17 +1522,17 @@
     "size": "Size {n}/5",
     "indicator": "Indicator {n}",
     "signInToHelp": "Sign in to help",
-    "signInLead": "Want one of these? Ask the maintainers once you are signed in.",
-    "request": "I'd like to work on this",
-    "message": "Message to the maintainers (optional)",
+    "signInLead": "Want one of these? Sign in, then ask the team.",
+    "request": "I’d like to work on this",
+    "message": "Message to the team (optional)",
     "send": "Send request",
-    "requested": "Request sent. The maintainers will reply.",
+    "requested": "Request sent. The team will reply.",
     "aiLabel": "AI-generated",
     "detail": {
       "breadcrumb": "Breadcrumb",
       "posted": "Posted {date}",
       "postedLabel": "Posted",
-      "project": "Project",
+      "project": "Company",
       "priorityLabel": "Priority",
       "sizeLabel": "Size",
       "priority": {
@@ -1540,7 +1540,7 @@
         "MEDIUM": "Medium priority",
         "LOW": "Low priority"
       },
-      "aiNote": "Drafted with AI from this project's readiness gaps. The evidence list comes from the DPG Standard itself.",
+      "aiNote": "Drafted with AI from this product’s readiness gaps. The evidence list comes from the DPG Standard itself.",
       "why": "Why it matters",
       "reference": "DPG Standard reference: {ref}",
       "change": "What to change",
@@ -1554,10 +1554,10 @@
       "issue": "{repo} issue #{n}",
       "pull": "Pull request #{n}",
       "noGithub": "Not published to GitHub yet.",
-      "privateCode": "This product's code is private. Ask to work on the task first. If the team approves, they invite you to the repository on GitHub, and you open your pull request there.",
+      "privateCode": "This product’s code is private. Ask to work on the task first. If the team approves, they invite you to the repository on GitHub, and you open your pull request there.",
       "referenceLink": "Read the requirement in the DPG Standard"
     },
-    "emptyBody": "Try fewer filters. New tasks appear as projects get assessed.",
+    "emptyBody": "Try fewer filters. New tasks appear as companies build their roadmaps.",
     "clearFilters": "Clear filters"
   },
   "Contributor": {
@@ -1565,7 +1565,7 @@
     "interests": "Interests: {list}",
     "sdgs": "SDG interests: {list}",
     "verified": "Verified contributions",
-    "verifiedHelp": "Work accepted by project maintainers or merged on GitHub. Counts are not a ranking.",
+    "verifiedHelp": "Work a company’s team accepted, or that was merged on GitHub. Counts are not a ranking.",
     "none": "No public contributions yet.",
     "types": {
       "CODE": "Code",
@@ -1580,9 +1580,9 @@
     "share": "Share profile",
     "about": "Skills, topics and goals",
     "sdg": "SDG {n}",
-    "projects": "Projects I run",
-    "noProjects": "No accepted projects yet.",
-    "statProjects": "Projects",
+    "projects": "Companies I run",
+    "noProjects": "No accepted companies yet.",
+    "statProjects": "Companies",
     "statContributions": "Verified contributions",
     "bio": "About"
   },
@@ -1618,7 +1618,7 @@
       "interests": "Topics",
       "sdgInterests": "Sustainable Development Goals",
       "portfolioLinks": "Portfolio links",
-      "projects": "Projects I own",
+      "projects": "Companies I own",
       "about": "About"
     },
     "publicAttribution": "Show my verified contributions publicly",
@@ -1630,7 +1630,7 @@
     "myWork": "My tasks",
     "noWork": "You’re not working on any task yet.",
     "findTasks": "Find open tasks",
-    "awaiting": "waiting for a maintainer",
+    "awaiting": "waiting for the team",
     "taskStates": {
       "PROPOSED": "Proposed",
       "OPEN": "Open",
@@ -1660,8 +1660,8 @@
     "appealReason": "Why should this be restored?",
     "correctionReason": "What is wrong? (this asks to hide it from your public page)",
     "requestHide": "Send request",
-    "shareHelp": "Share your public profile. It shows only the fields you publish, and projects only if you tick \"Projects I own\".",
-    "sdgInterestsHelp": "The 17 UN goals projects on Raydr work toward. Pick as many as you like; we use them to suggest projects.",
+    "shareHelp": "Share your public profile. It shows only the fields you publish, and companies only if you tick “Companies I own”.",
+    "sdgInterestsHelp": "The 17 UN goals that companies on Raydr work toward. Pick as many as you like. We use them to suggest companies.",
     "photo": "Profile photo",
     "photoUpload": "Upload photo",
     "photoChange": "Change photo",
@@ -1688,7 +1688,7 @@
     "unread": "Unread:",
     "markRead": "Mark read",
     "markAll": "Mark all read",
-    "emptyBody": "Review decisions, task requests and new assessments will show up here.",
+    "emptyBody": "Review decisions, task requests and new check results will show up here.",
     "heading": "Inbox",
     "summary": "{n, plural, =0 {You are all caught up.} one {# notice needs a look.} other {# notices need a look.}}",
     "newGroup": "New",
@@ -1697,8 +1697,8 @@
     "yesterday": "Yesterday",
     "showOlder": "{n, plural, one {Show # older notice} other {Show # older notices}}",
     "kinds": {
-      "project": "Project",
-      "assessment": "Assessment",
+      "project": "Company",
+      "assessment": "Product check",
       "task": "Task",
       "contribution": "Contribution",
       "org": "Organization",
@@ -1725,7 +1725,7 @@
     },
     "types": {
       "project_decision": "Admission decisions",
-      "assessment_completed": "Assessment finished",
+      "assessment_completed": "Product check finished",
       "assessment_readiness_changed": "Readiness score changed",
       "task_assignment_requested": "Someone asks to work on a task",
       "task_assignment": "Replies to my task requests",
@@ -1743,7 +1743,7 @@
     "resume": "Turn email back on",
     "lede": "Choose where each kind of notice reaches you. Changes save as you make them.",
     "groups": {
-      "projects": "Your projects",
+      "projects": "Your companies",
       "tasks": "Tasks and contributions",
       "funding": "Funding and organizations",
       "account": "Account and safety"
@@ -1760,7 +1760,7 @@
     "invalidTitle": "This link does not work"
   },
   "Assistant": {
-    "title": "Project assistant",
+    "title": "Assistant",
     "you": "You",
     "aiLabel": "Assistant · AI-generated",
     "thinking": "The assistant is writing an answer",
@@ -1775,15 +1775,15 @@
     "added": "Added: view roadmap",
     "fab": "Ask the assistant",
     "close": "Close",
-    "subtitle": "Answers from your assessment and roadmap",
-    "conversation": "Conversation with the project assistant",
+    "subtitle": "Answers from your checks and roadmap",
+    "conversation": "Conversation with the assistant",
     "loading": "Loading your conversation",
-    "emptyTitle": "Ask about this project",
-    "emptyBody": "It reads your latest assessment and roadmap, cites what it uses, and can suggest tasks for your roadmap.",
+    "emptyTitle": "Ask about your company",
+    "emptyBody": "It reads your latest checks and roadmap, cites what it uses and can suggest tasks for your roadmap.",
     "suggestions": "Suggested questions",
     "suggest": {
-      "a": "What should we fix first to raise readiness?",
-      "b": "Which indicators are we closest to meeting?",
+      "a": "What should we fix first?",
+      "b": "Which checks are we closest to passing?",
       "c": "Explain our biggest gap in plain words"
     },
     "slow": "Still working. Answers can take up to a minute.",
@@ -1814,7 +1814,7 @@
     "none": "No open reports.",
     "why": "Reason (shown to the affected person)",
     "target": {
-      "PROJECT": "project",
+      "PROJECT": "company",
       "CONTRIBUTOR": "contributor",
       "COMMENT": "comment"
     },
@@ -1827,7 +1827,7 @@
       "other": "Other"
     },
     "act": {
-      "PROJECT": "Suspend project",
+      "PROJECT": "Suspend company",
       "CONTRIBUTOR": "Hide profile",
       "COMMENT": "Hide comment"
     },
@@ -1835,7 +1835,7 @@
     "reverse": "Reverse",
     "uphold": "Uphold",
     "action": {
-      "suspend_project": "Project suspended",
+      "suspend_project": "Company suspended",
       "hide_profile": "Profile hidden",
       "hide_comment": "Comment hidden"
     }
@@ -1843,9 +1843,9 @@
   "Appeal": {
     "title": "Moderation decision",
     "action": {
-      "suspend_project": "A moderator suspended your project.",
+      "suspend_project": "A moderator suspended your company.",
       "hide_profile": "A moderator hid your public contributor profile.",
-      "hide_comment": "A moderator hid a comment you wrote on a project page."
+      "hide_comment": "A moderator hid a comment you wrote on a company page."
     },
     "reason": "Reason",
     "reversed": "This decision was reversed.",
@@ -1907,13 +1907,13 @@
     "retry": "Retry",
     "discard": "Discard",
     "ai": "AI usage, last {days} days",
-    "project": "Project",
+    "project": "Company",
     "runs": "Agent runs",
     "tokensIn": "Input tokens",
     "tokensOut": "Output tokens"
   },
   "OrgVerification": {
-    "title": "Institution verification",
+    "title": "Organization verification",
     "why": "Verified organizations can propose funding and approve agreements. We check your legal registration and that you control an email address at your organization’s own domain.",
     "fields": {
       "legalName": "Legal name",
@@ -1970,7 +1970,7 @@
     "none": "nobody yet",
     "party": {
       "FUNDER": "Funder",
-      "OWNER": "Project owner"
+      "OWNER": "Company owner"
     },
     "proposeTitle": "Propose an agreement",
     "reviseTitle": "Propose a new version",
@@ -1997,7 +1997,7 @@
     "cancel": "Cancel",
     "interest": "Express funding interest",
     "asOrg": "As",
-    "notesLabel": "Message to the project (optional)",
+    "notesLabel": "Message to the company (optional)",
     "sendInterest": "Send",
     "listTitle": "Funding",
     "draft": "Draft milestones from open gaps",
@@ -2030,7 +2030,7 @@
     "payment": {
       "NONE": "No payment recorded",
       "RECORDED": "Payment recorded",
-      "CONFIRMED_BY_RECIPIENT": "Confirmed by the project",
+      "CONFIRMED_BY_RECIPIENT": "Confirmed by the company",
       "DISPUTED": "Disputed"
     },
     "decision": {
@@ -2067,11 +2067,11 @@
     "disputeNote": "Why (required to dispute)"
   },
   "Rewards": {
-    "back": "Project",
+    "back": "Company",
     "title": "Task rewards",
     "label": "Reward commitments are funding commitments, not payments. Any payment happens outside Raydr.",
     "sponsorship": "Owner sponsorship",
-    "sponsorshipOff": "Off. A platform admin can turn it on for this project.",
+    "sponsorshipOff": "Off. A Raydr admin can turn it on for this company.",
     "noBudget": "No budget set yet.",
     "budgetUsed": "{used} of {budget} {currency} committed",
     "currency": "Currency",
@@ -2100,9 +2100,9 @@
     }
   },
   "Application": {
-    "back": "Project",
+    "back": "Company",
     "title": "DPG application draft",
-    "intro": "Drafted from your verified project data (standard {version}). Review every answer, confirm it, then copy it into the official DPG application portal. Raydr never submits anything for you.",
+    "intro": "Drafted from your verified data (standard {version}). Review every answer, confirm it, then copy it into the official DPG application portal. Raydr never submits anything for you.",
     "checklist": "Completeness",
     "required": "{done} of {total} required answers filled",
     "confirmed": "{done} of {total} answers confirmed by you",
@@ -2127,7 +2127,7 @@
     },
     "sources": "Sources",
     "kind": {
-      "project_profile": "project profile",
+      "project_profile": "company profile",
       "repository_scan": "repository scan",
       "assessment_results": "assessment",
       "contribution_records": "contributions",
@@ -2149,13 +2149,13 @@
       "txt": "Download text",
       "json": "Download JSON"
     },
-    "ownerExports": "Only the project owner can download the draft.",
+    "ownerExports": "Only the owner can download the draft.",
     "externalTitle": "Application status",
     "notSubmitted": "Not reported as submitted yet.",
     "submittedOn": "submitted {date}",
     "verified": "Officially recognized: registry entry verified by Raydr staff.",
     "registryEntry": "View registry entry",
-    "pendingVerification": "Raydr staff will check the registry entry before the project is shown as recognized.",
+    "pendingVerification": "Raydr staff will check the registry entry before the product is shown as recognized.",
     "externalState": "Status on the portal",
     "submittedDate": "Submitted on",
     "registryUrl": "Registry entry URL",
@@ -2176,7 +2176,7 @@
   },
   "Recognition": {
     "queue": "{n, plural, =0 {No recognition claims to check} one {# recognition claim to check} other {# recognition claims to check}}",
-    "help": "Open each registry entry yourself. Verify only when it is this project. Raydr never contacts the DPGA.",
+    "help": "Open each registry entry yourself. Verify only when the entry is for this company. Raydr never contacts the DPGA.",
     "verify": "Verify registry entry"
   },
   "PrivacyQueue": {
@@ -2216,7 +2216,7 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "owner": "© Christex Foundation",
-    "notCertified": "Raydr readiness is an internal estimate, not DPG certification.",
+    "notCertified": "Raydr’s product checks are our own estimate, not a certification.",
     "dpg": "What is a DPG?",
     "compliance": "Raydr against the standard",
     "tour": "Product tour",
@@ -2226,12 +2226,12 @@
     "aiTools": "AI tools (MCP)"
   },
   "Pages": {
-    "draft": "Draft. Christex Foundation hasn't reviewed this page yet, so it isn't final.",
+    "draft": "Draft. Christex Foundation hasn’t reviewed this page yet, so it isn’t final.",
     "onThisPage": "On this page",
     "dpg": {
       "title": "What is a digital public good?",
       "lede": "Digital public goods are open-source software, open data, open AI models, open standards and open content that anyone can use for free, and that help reach the Sustainable Development Goals.",
-      "body": "Two things make them public goods. Nobody can be shut out of using them, and one person using them doesn't leave less for anyone else. Two countries can run the same records system without either paying for it or waiting on the other.",
+      "body": "Two things make them public goods. Nobody can be shut out of using them, and one person using them doesn’t leave less for anyone else. Two countries can run the same records system without either paying for it or waiting on the other.",
       "kindsTitle": "Five kinds",
       "kinds": {
         "software": {
@@ -2240,7 +2240,7 @@
         },
         "data": {
           "t": "Open data",
-          "b": "Datasets published under an open license so anyone can reuse them, like the World Bank's open data."
+          "b": "Datasets published under an open license so anyone can reuse them, like the World Bank’s open data."
         },
         "ai": {
           "t": "Open AI models",
@@ -2262,7 +2262,7 @@
           "b": "A team can take working code and adapt it to their country instead of writing it again."
         },
         "access": {
-          "t": "Cost doesn't keep people out",
+          "t": "Cost doesn’t keep people out",
           "b": "There are no license fees, so a small NGO gets the same tool as a large ministry."
         },
         "together": {
@@ -2283,9 +2283,9 @@
         }
       },
       "standardTitle": "The DPG Standard",
-      "standardBody": "The Digital Public Goods Alliance maintains the standard. It comes out of the UN Secretary-General's Roadmap for Digital Cooperation and has nine indicators. A project that meets all nine can be listed in the DPG Registry.",
-      "ctaTitle": "Want to know where your project stands?",
-      "ctaBody": "Register it on Raydr. Once it is accepted, you get an assessment against all nine indicators and a list of what to fix."
+      "standardBody": "The Digital Public Goods Alliance maintains the standard. It comes out of the UN Secretary-General’s Roadmap for Digital Cooperation and has nine indicators. A project that meets all nine can be listed in the DPG Registry.",
+      "ctaTitle": "Want to know where your product stands?",
+      "ctaBody": "Add your company to Raydr and say you plan to apply. Once you’re accepted, you get an assessment against all nine indicators and a list of what to fix."
     },
     "compliance": {
       "title": "Raydr against the DPG Standard",
@@ -2302,12 +2302,12 @@
       "items": {
         "1": {
           "done": "Projects pick their SDGs and explain each choice, and the assessment checks that explanation.",
-          "open": ["Raydr's own SDG mapping isn't written yet. SDG 9 and SDG 17 are the likely goals."]
+          "open": ["Raydr’s own SDG mapping isn’t written yet. SDG 9 and SDG 17 are the likely goals."]
         },
         "2": {
           "done": "All of the code is public on GitHub.",
           "open": [
-            "There is no license file yet. MIT is proposed, but a license on a public repository can't be withdrawn, so the owner decides first."
+            "There is no license file yet. MIT is proposed, but a license on a public repository can’t be withdrawn, so the owner decides first."
           ]
         },
         "3": {
@@ -2340,7 +2340,7 @@
         "9": {
           "done": "Secrets are stripped before anything reaches an AI model, people can report abuse and appeal decisions, and public pages never show email addresses.",
           "open": [
-            "The harm assessment isn't written yet",
+            "The harm assessment isn’t written yet",
             "Security and conduct contacts are still to confirm"
           ]
         }
@@ -2374,11 +2374,11 @@
       "sections": {
         "consent": {
           "t": "Why there is no cookie banner",
-          "b": "These cookies are strictly necessary for signing in, so the law doesn't require consent for them. If we ever add one that isn't, we will ask first and update this page."
+          "b": "These cookies are strictly necessary for signing in, so the law doesn’t require consent for them. If we ever add one that isn’t, we will ask first and update this page."
         },
         "block": {
           "t": "Blocking cookies",
-          "b": "You can block or delete cookies in your browser settings. Public pages keep working; signing in won't."
+          "b": "You can block or delete cookies in your browser settings. Public pages keep working; signing in won’t."
         },
         "providers": {
           "t": "Signing in with GitHub or Google",
@@ -2386,13 +2386,13 @@
         },
         "local": {
           "t": "Nothing else in your browser",
-          "b": "Raydr doesn't use local storage or other browser storage to track you."
+          "b": "Raydr doesn’t use local storage or other browser storage to track you."
         }
       }
     },
     "dpa": {
       "title": "Data processing",
-      "lede": "Who handles personal data for Raydr, what they receive and how it's protected. Self-hosted instances replace these services with their own and keep their own record.",
+      "lede": "Who handles personal data for Raydr, what they receive and how it’s protected. Self-hosted instances replace these services with their own and keep their own record.",
       "processorsTitle": "Services that process data",
       "service": "Service",
       "role": "Role",
@@ -2426,7 +2426,7 @@
         "cloudinary": {
           "s": "Cloudinary",
           "r": "Image storage",
-          "d": "Profile pictures and project images you upload"
+          "d": "Profile pictures and the images you upload"
         },
         "identity": {
           "s": "GitHub, Google",
@@ -2446,7 +2446,7 @@
         },
         "transfers": {
           "t": "Transfers abroad",
-          "b": "Where a service runs outside your country, the transfer relies on that service's data processing agreement and standard contractual clauses. These are still being confirmed."
+          "b": "Where a service runs outside your country, the transfer relies on that service’s data processing agreement and standard contractual clauses. These are still being confirmed."
         },
         "retention": {
           "t": "How long data is kept",
@@ -2488,7 +2488,7 @@
         },
         "owner-roadmap": {
           "t": "A roadmap for your stage",
-          "b": "Milestones for the stage you're in, and the tasks that get each one done."
+          "b": "Milestones for the stage you’re in, and the tasks that get each one done."
         },
         "owner-application": {
           "t": "Draft the DPG application",
@@ -2496,7 +2496,7 @@
         },
         "public-project": {
           "t": "A public page for every accepted company",
-          "b": "What it does and how it's going, so contributors and funders can decide whether to help."
+          "b": "What it does and how it’s going, so contributors and funders can decide whether to help."
         },
         "public-explore": {
           "t": "Find companies",
@@ -2522,7 +2522,7 @@
     },
     "aiTools": {
       "title": "Use Raydr from your AI tools",
-      "lede": "Raydr has an MCP server. Connect Claude or another AI tool to it, then find tasks, check your project's readiness and manage your roadmap from chat.",
+      "lede": "Raydr has an MCP server. Connect Claude or another AI tool to it, then find tasks, check your product’s readiness and manage your roadmap from chat.",
       "stepsTitle": "Three steps",
       "steps": {
         "token": {
@@ -2535,14 +2535,14 @@
         },
         "ask": {
           "t": "Ask",
-          "b": "Try \"Find me an open task that fits my skills\" or \"Why is my readiness score low, and what should we fix first?\""
+          "b": "Try “Find me an open task that fits my skills” or “Why is my readiness score low, and what should we fix first?”"
         }
       },
       "connectTitle": "Connect",
       "claudeCode": "Claude Code",
       "otherTools": "Other tools",
       "otherToolsBody": "Any MCP client that supports Streamable HTTP and custom headers. Most take a config like this:",
-      "noToken": "Without a token you get the public tools only: open tasks and public project pages. Tools that need you to sign in through a browser (OAuth) can't connect with a token yet.",
+      "noToken": "Without a token you get the public tools only: open tasks and public company pages. Tools that need you to sign in through a browser (OAuth) can’t connect with a token yet.",
       "toolsTitle": "What it can do",
       "groups": {
         "public": {
@@ -2554,51 +2554,51 @@
           "b": "Needs a token with the read permission."
         },
         "owner": {
-          "t": "For project teams",
-          "b": "Needs the read permission. You see only projects you're on, as in the app."
+          "t": "For founders and their teams",
+          "b": "Needs the read permission. You see only the companies you’re on, as in the app."
         },
         "write": {
           "t": "Roadmap actions",
-          "b": "Needs the manage-tasks permission, and the same role you'd need in the app."
+          "b": "Needs the manage-tasks permission, and the same role you’d need in the app."
         }
       },
       "tools": {
-        "search_open_tasks": "Find open tasks by skill, SDG, readiness indicator or project.",
-        "get_project": "A public project: what it does, its SDGs and readiness summary.",
+        "search_open_tasks": "Find open tasks by skill, SDG, readiness indicator or company.",
+        "get_project": "A public company: what it does, its SDGs and readiness summary.",
         "get_task": "One task in full.",
         "my_recommended_tasks": "Open tasks that match your skills and interests.",
         "my_assignments": "Tasks you asked for or are working on, and your verified contributions.",
-        "my_projects": "Projects you're on, with your role.",
+        "my_projects": "Companies you’re on, with your role.",
         "get_readiness": "Readiness results: failing checks, evidence and what changed.",
         "get_stages": "The current stage, its milestones and their progress.",
-        "get_roadmap": "The project's tasks.",
+        "get_roadmap": "The company’s tasks.",
         "get_application_status": "Where the DPG registry application stands.",
         "pending_requests": "Contributors asking for tasks, and open correction requests.",
-        "project_activity": "The team's activity feed.",
+        "project_activity": "The team’s activity feed.",
         "create_milestone": "Add a milestone to a stage.",
         "update_milestone": "Edit a milestone, its number or its document link.",
         "create_task": "Add a task, under a milestone or linked to the checks it fixes.",
         "update_task": "Edit a task.",
         "set_task_state": "Accept, defer, reject or reopen a task.",
         "merge_duplicate_task": "Merge two tasks that are the same.",
-        "publish_task_issue": "Post a task as a GitHub issue, if you've turned that on.",
+        "publish_task_issue": "Post a task as a GitHub issue, if you’ve turned that on.",
         "rerun_assessment": "Run a fresh readiness assessment.",
-        "sync_repository": "Refresh a repository's data from GitHub."
+        "sync_repository": "Refresh a repository’s data from GitHub."
       },
       "limitsTitle": "What stays in Raydr",
       "limits": {
-        "never": "Decisions about other people's work (approving requests, accepting or reviewing work), changing stage, marking a milestone done, asking for a milestone to be verified, making private items public, attestation answers, funding, team and settings changes, and anything for admins. Do these in Raydr yourself.",
-        "data": "The AI tool you connect receives what you ask it to read, including private milestones and tasks and readiness evidence from private repositories. Its provider's terms apply to that data.",
+        "never": "Decisions about other people’s work (approving requests, accepting or reviewing work), changing stage, marking a milestone done, asking for a milestone to be verified, making private items public, attestation answers, funding, team and settings changes, and anything for admins. Do these in Raydr yourself.",
+        "data": "The AI tool you connect receives what you ask it to read, including private milestones and tasks and readiness evidence from private repositories. Its provider’s terms apply to that data.",
         "revoke": "Tokens last 90 days. Revoke one any time in account settings; it stops working at once."
       },
       "skillsTitle": "Agent skills",
-      "skillsBody": "Two skills teach an agent how to use these tools well: one helps contributors find and finish a task, the other helps founders and their teams work through their stage, milestones and product checks. Get them from <repo>Raydr's repository</repo> and add them to your agent."
+      "skillsBody": "Two skills teach an agent how to use these tools well: one helps contributors find and finish a task, the other helps founders and their teams work through their stage, milestones and product checks. Get them from <repo>Raydr’s repository</repo> and add them to your agent."
     }
   },
   "Showcase": {
     "title": "Showcase",
-    "lede": "Show what you are building: dashboards, phone screens, photos of the project in use. Images appear on your public project page as soon as you add them.",
-    "back": "Project",
+    "lede": "Show what you are building: dashboards, phone screens, photos of the product in use. Images appear on your public page as soon as you add them.",
+    "back": "Company",
     "count": "{n} of {max} images",
     "add": "Add images",
     "drop": "Drop images here, or choose files",
@@ -2625,9 +2625,9 @@
     "cancel": "Keep",
     "empty": "No images yet. Start with the screen people see first.",
     "full": "You have reached {max} images. Remove one to add another.",
-    "notLive": "You can add a showcase once the project is accepted into Raydr.",
+    "notLive": "You can add a showcase once your company is accepted into Raydr.",
     "videoTitle": "Demo video",
-    "videoHelp": "A YouTube or Vimeo link. It shows as a \"Watch the demo\" button on your project page.",
+    "videoHelp": "A YouTube or Vimeo link. It shows as a “Watch the demo” button on your public page.",
     "videoSave": "Save link",
     "videoClear": "Remove link",
     "videoSaved": "Saved",
@@ -2646,7 +2646,7 @@
   },
   "AboutPage": {
     "title": "About Raydr",
-    "lede": "Raydr helps founders take a company from an idea to market and keep it growing. You get a roadmap for the stage you're in, and people to help you through it.",
+    "lede": "Raydr helps founders take a company from an idea to market and keep it growing. You get a roadmap for the stage you’re in, and people to help you through it.",
     "whyTitle": "Why it exists",
     "why": [
       "Most founders know what they want to build. Fewer know what to do this month. The advice is scattered, much of it was written for somewhere else, and nobody tells you when a stage is finished.",
@@ -2664,7 +2664,7 @@
       },
       "funders": {
         "t": "Funders",
-        "b": "Back milestones on a company's roadmap. A milestone counts as done only when the evidence is there."
+        "b": "Back milestones on a company’s roadmap. A milestone counts as done only when the evidence is there."
       }
     },
     "tourCta": "See the screens",
@@ -2680,7 +2680,7 @@
       "security": "Report a security issue"
     },
     "limitsTitle": "What Raydr is not",
-    "limits": "Raydr doesn't hold money, register companies or give legal advice, and it doesn't send applications for you. Its product checks are an internal estimate, not a certification. They follow the Digital Public Goods Standard, and only the Digital Public Goods Alliance can recognize a digital public good. We check Raydr against the same standard and publish the result.",
+    "limits": "Raydr doesn’t hold money, register companies or give legal advice, and it doesn’t send applications for you. Its product checks are an internal estimate, not a certification. They follow the Digital Public Goods Standard, and only the Digital Public Goods Alliance can recognize a digital public good. We check Raydr against the same standard and publish the result.",
     "limitsLink": "Raydr against the standard",
     "dpgLink": "What is a digital public good?",
     "photo": "Freetown from the hills at dusk, with the bay behind the city"
@@ -2693,7 +2693,7 @@
     "groupReview": "Review",
     "groupSafety": "Trust and safety",
     "groupOps": "Operations",
-    "admissions": "Project reviews",
+    "admissions": "Company reviews",
     "verifications": "Organizations",
     "recognition": "DPG recognition",
     "moderation": "Moderation",
@@ -2717,11 +2717,11 @@
   },
   "AdminHome": {
     "title": "Overview",
-    "lede": "What waits for a decision, and how live projects score against the DPG Standard.",
+    "lede": "What is waiting for a decision, and how live companies score against the DPG Standard.",
     "stats": "Platform figures",
     "inReview": "Waiting for review",
     "submittedThisWeek": "{n, plural, =0 {None submitted this week} one {# submitted this week} other {# submitted this week}}",
-    "live": "Live projects",
+    "live": "Live companies",
     "approvedThisMonth": "{n, plural, =0 {None accepted in 30 days} one {# accepted in 30 days} other {# accepted in 30 days}}",
     "contributors": "Contributor profiles",
     "activeContributors": "{n, plural, =0 {No approved tasks in 30 days} one {# with an approved task in 30 days} other {# with an approved task in 30 days}}",
@@ -2732,20 +2732,20 @@
     "fundingNote": "Commitments, not payments",
     "queue": "Review queue",
     "queueAll": "All reviews",
-    "queueEmpty": "No projects are waiting for review.",
-    "colProject": "Project",
+    "queueEmpty": "No companies are waiting for review.",
+    "colProject": "Company",
     "colOrg": "Organization",
     "colSubmitted": "Submitted",
     "colState": "Stage",
     "noOrg": "Individual",
     "notSubmitted": "Not yet",
     "harm": "Harm concern",
-    "readiness": "Live projects on the Standard",
-    "readinessReady": "{ready} of {scored} assessed projects meet all nine indicators",
+    "readiness": "Live companies on the Standard",
+    "readinessReady": "{ready} of {scored} assessed companies meet all nine indicators",
     "readinessAvg": "Average readiness {n}%",
-    "readinessNone": "No live project has a current assessment yet.",
+    "readinessNone": "No live company has a current assessment yet.",
     "readinessAxis": "Indicators met",
-    "readinessBar": "{count, plural, one {# project} other {# projects}} with {met} of 9",
+    "readinessBar": "{count, plural, one {# company} other {# companies}} with {met} of 9",
     "activity": "Recent activity",
     "activityAll": "Audit log",
     "activityEmpty": "Nothing has been recorded yet.",
@@ -2796,8 +2796,8 @@
   },
   "AdminPages": {
     "waiting": "{n, plural, =0 {Nothing waiting} one {# waiting} other {# waiting}}",
-    "admissionsLede": "Projects asking to join Raydr. Read the submission and the advisory screening, then decide.",
-    "admissionsEmpty": "No projects match this filter.",
+    "admissionsLede": "Companies asking to join Raydr. Read the submission and the advisory screening, then decide.",
+    "admissionsEmpty": "No companies match this filter.",
     "verificationsLede": "Organizations asking to be verified. Check the legal registration and that the official email is confirmed before verifying.",
     "verificationsEmpty": "No organizations are waiting for verification.",
     "submitted": "Submitted {date}",
@@ -2813,14 +2813,14 @@
     "aiEmpty": "No AI runs in this period.",
     "auditLede": "Every decision and change, newest first. Filter by action, target or person.",
     "auditEmpty": "No entries match these filters.",
-    "back": "Project reviews",
+    "back": "Company reviews",
     "decisions": "Decisions",
-    "ownersLede": "Everyone who owns a project, person or organization, with every project in any state. Emails are personal data: look them up only to support or moderate.",
+    "ownersLede": "Everyone who owns a company, person or organization, with every company in any state. Emails are personal data: look them up only to support or moderate.",
     "ownersEmpty": "No owners match.",
-    "ownersSearch": "Search owners, emails or projects",
+    "ownersSearch": "Search owners, emails or companies",
     "ownersCols": {
       "owner": "Owner",
-      "projects": "Projects",
+      "projects": "Companies",
       "live": "Live",
       "review": "In review",
       "draft": "Draft",
@@ -2839,7 +2839,7 @@
     "showFewer": "Show fewer"
   },
   "AdminAgents": {
-    "lede": "Every call Raydr makes to an AI model: which agent ran, for which project, how long it took and whether it worked. Agents only advise; people decide.",
+    "lede": "Every call Raydr makes to an AI model: which agent ran, for which company, how long it took and whether it worked. Agents only advise; people decide.",
     "agentsTitle": "Agents, last {days} days",
     "agentCol": "Agent",
     "runs": "Runs",
@@ -2852,15 +2852,15 @@
     "runsTitle": "Recent runs",
     "status": "Status",
     "all": "All",
-    "projectId": "Project id",
+    "projectId": "Company id",
     "apply": "Filter",
     "empty": "No runs match these filters.",
     "when": "When",
-    "project": "Project",
+    "project": "Company",
     "model": "Model",
     "time": "Time",
     "error": "Show error",
-    "deleted": "(deleted project)",
+    "deleted": "(deleted company)",
     "platform": "Platform",
     "older": "Older runs",
     "statusName": {
@@ -2870,7 +2870,7 @@
     "agent": {
       "compliance-eligibility": {
         "name": "Eligibility screening",
-        "purpose": "Screens submitted projects for the reviewer. Advisory; never decides admission."
+        "purpose": "Screens submitted companies for the reviewer. Advisory; never decides admission."
       },
       "compliance-assessment": {
         "name": "Standard assessment",
@@ -2885,8 +2885,8 @@
         "purpose": "Drafts long DPG application answers from verified evidence for the owner to confirm."
       },
       "project-assistant": {
-        "name": "Project assistant",
-        "purpose": "Answers maintainer questions from the project’s own assessment and roadmap."
+        "name": "Assistant",
+        "purpose": "Answers the team’s questions from the company’s own checks and roadmap."
       },
       "community-matching": {
         "name": "Task matching",
@@ -2926,16 +2926,16 @@
     "title": "We couldn’t find that page",
     "body": "The link might be old, or the page may have moved. Dit listened for a signal and heard nothing.",
     "home": "Go to the home page",
-    "explore": "Explore projects"
+    "explore": "Explore companies"
   },
   "Org": {
     "eyebrow": "Organization",
     "verified": "Verified organization",
     "share": "Share page",
-    "projects": "Projects",
-    "statProjects": "Public projects",
-    "noProjects": "No public projects yet",
-    "noProjectsBody": "Projects show here once Raydr accepts them.",
+    "projects": "Companies",
+    "statProjects": "Public companies",
+    "noProjects": "No public companies yet",
+    "noProjectsBody": "Companies show here once Raydr accepts them.",
     "types": {
       "NGO": "NGO",
       "GOVERNMENT": "Government",
@@ -2962,7 +2962,7 @@
     "emptyTitle": "No comments yet",
     "emptyBody": "Be the first to tell the team what you think.",
     "by": "Comment by {name}",
-    "team": "Project team",
+    "team": "Team",
     "you": "You",
     "delete": "Delete",
     "remove": "Remove",
@@ -2976,7 +2976,7 @@
     "siteName": "Raydr",
     "home": {
       "title": "Raydr: take your idea to market, and keep growing",
-      "description": "Tell Raydr what you're building. Get a roadmap for your stage, clear milestones and people to help you reach them."
+      "description": "Tell Raydr what you’re building. Get a roadmap for your stage, clear milestones and people to help you reach them."
     },
     "explore": {
       "title": "Explore companies",
@@ -3008,11 +3008,11 @@
     },
     "privacy": {
       "title": "Privacy",
-      "description": "What Raydr collects when you sign in and register a project, what it never reads, and how to see your sessions or delete your account."
+      "description": "What Raydr collects when you sign in and add a company, what it never reads, and how to see your sessions or delete your account."
     },
     "terms": {
       "title": "Terms of use",
-      "description": "By registering a project, you confirm you can represent it and that what you submit is accurate. Assessments are advice, not a guarantee."
+      "description": "By adding a company, you confirm you can represent it and that what you submit is accurate. Product checks are advice, not a guarantee."
     },
     "cookies": {
       "title": "Cookie policy",
@@ -3030,7 +3030,7 @@
       "showcase": "Showcase"
     },
     "contributor": {
-      "fallback": "{name}’s public profile on Raydr: skills, projects and verified contributions."
+      "fallback": "{name}’s public profile on Raydr: skills, companies and verified contributions."
     },
     "org": {
       "fallback": "{name} on Raydr: the companies and products it runs."
@@ -3375,8 +3375,8 @@
     "on": "Yes, we plan to apply",
     "off": "Not applying",
     "unanswered": "Not answered yet",
-    "onHelp": "Raydr checks your project against all nine DPG indicators, shows your score and helps you draft the application.",
-    "offHelp": "Raydr only checks the basics any product needs, like documentation, privacy and good practice. If you turn this on, it also checks the DPG Standard, shows a score on your project page and helps you draft the application.",
+    "onHelp": "Raydr checks your product against all nine DPG indicators, shows your score and helps you draft the application.",
+    "offHelp": "Raydr only checks the basics any product needs, like documentation, privacy and good practice. If you turn this on, it also checks the DPG Standard, shows a score on your public page and helps you draft the application.",
     "turnOn": "Yes, we plan to apply",
     "turnOff": "We’re not applying"
   }

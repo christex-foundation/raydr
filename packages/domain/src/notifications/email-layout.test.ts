@@ -31,13 +31,13 @@ describe('renderEmail', () => {
       {
         ...base,
         quote: { label: 'Reason given', text: 'No license yet' },
-        action: { label: 'Open your project', url: 'https://app.test/p' },
+        action: { label: 'Open your company', url: 'https://app.test/p' },
         footer: { reason: 'r', manageUrl: 'https://app.test/n', unsubscribeUrl: 'https://app.test/u' },
       },
       'https://app.test',
     );
     expect(text).toContain('Reason given:\nNo license yet');
-    expect(text).toContain('Open your project: https://app.test/p');
+    expect(text).toContain('Open your company: https://app.test/p');
     expect(text).toContain('Unsubscribe from these: https://app.test/u');
   });
 
