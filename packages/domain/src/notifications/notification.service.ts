@@ -29,6 +29,7 @@ export const NOTIFICATION_TYPES = {
   'org.verification': { email: 'IMMEDIATE', essential: false },
   'milestone.verification': { email: 'IMMEDIATE', essential: false },
   'milestone.due': { email: 'IMMEDIATE', essential: false },
+  'project.quiet': { email: 'IMMEDIATE', essential: false },
   'funding.update': { email: 'IMMEDIATE', essential: false },
   'profile.share': { email: 'IMMEDIATE', essential: false },
   'moderation.action': { email: 'IMMEDIATE', essential: true },
@@ -107,6 +108,7 @@ const EMAIL_COPY: Record<
     mood: (t) => (t.startsWith('Raydr verified') ? 'happy' : 'idle'),
   },
   'milestone.due': { action: 'Open your roadmap', reason: OWNER },
+  'project.quiet': { action: 'Open your roadmap', reason: OWNER },
   'funding.update': {
     action: 'Review the agreement',
     reason: 'You’re getting this because you’re part of this funding agreement.',
@@ -334,6 +336,46 @@ export function createNotificationService({
             title: `${lead}: ${m.title} (${m.roadmap.project.name})`,
             link: `/workspace/projects/${m.roadmap.projectId}/roadmap`,
             key: `milestone-due:${m.id}:${m.dueDate!.toISOString().slice(0, 10)}:${step}`,
+          })
+        ).created;
+      }
+      return { created };
+    },
+
+    /**
+     * Nudge a company's team after 14 quiet days, and once more at 28, then stop (#116). Keyed to the last
+     * activity, so any activity starts a fresh quiet period. Skipped while a due-date reminder covers the next
+     * milestone or its evidence waits for a Raydr reviewer.
+     */
+    async nudgeQuiet() {
+      const today = startOfDay(clock.now()).getTime();
+      let created = 0;
+      for (const p of await uow.read.roadmaps.quietCandidates()) {
+        if (!p.lastActivity) continue;
+        const quiet = Math.floor((today - startOfDay(p.lastActivity).getTime()) / 86400_000);
+        // Quiet long before this shipped: leave them to the admin list (#117) rather than nag on deploy.
+        if (quiet < 14 || quiet > 35) continue;
+        const n = p.next;
+        if (n?.verification === 'REQUESTED') continue;
+        if (n?.dueDate) {
+          const left = Math.round((n.dueDate.getTime() - today) / 86400_000);
+          if (left <= 7 && left >= -3) continue; // remindDue is already writing about it
+        }
+        const step = quiet >= 28 ? 'second' : 'first';
+        const team = await maintainers(p.id);
+        created += (
+          await notify({
+            type: 'project.quiet',
+            userIds: team.ids,
+            title: `${p.name} has been quiet for ${Math.floor(quiet / 7)} weeks`,
+            body: !p.roadmap
+              ? 'Next up: set up your roadmap, so Raydr can suggest milestones for your stage.'
+              : n
+                ? `Next up: ${n.title} (${p.roadmap.title}).` +
+                  (n.openTasks ? ` ${n.openTasks} task${n.openTasks === 1 ? '' : 's'} left.` : '')
+                : `Next up: add a milestone to ${p.roadmap.title}.`,
+            link: `/workspace/projects/${p.id}/roadmap`,
+            key: `project-quiet:${p.id}:${p.lastActivity.toISOString().slice(0, 10)}:${step}`,
           })
         ).created;
       }

@@ -179,6 +179,83 @@ export function createRoadmapRepository(db: DbClient) {
         },
         take: 2000,
       }),
+    /**
+     * Approved companies with their latest team activity and next planned milestone, for the quiet nudge (#116).
+     * shortcut: one task-event query per company; fine for hundreds of companies, move to one SQL query past that.
+     */
+    quietCandidates: async () => {
+      const projects = await db.project.findMany({
+        where: { state: 'APPROVED' },
+        select: {
+          id: true,
+          name: true,
+          approvedAt: true,
+          updates: {
+            where: { removedAt: null },
+            select: { createdAt: true },
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+          },
+          contributions: { select: { verifiedAt: true }, orderBy: { verifiedAt: 'desc' }, take: 1 },
+          roadmaps: {
+            select: {
+              updatedAt: true,
+              status: true,
+              title: true,
+              milestones: {
+                select: {
+                  id: true,
+                  title: true,
+                  state: true,
+                  position: true,
+                  dueDate: true,
+                  verification: true,
+                  updatedAt: true,
+                  tasks: {
+                    where: { state: { notIn: ['ACCEPTED', 'CLOSED', 'DEFERRED'] } },
+                    select: { id: true },
+                  },
+                },
+                orderBy: { position: 'asc' },
+              },
+            },
+          },
+        },
+        take: 2000,
+      });
+      return Promise.all(
+        projects.map(async (p) => {
+          const event = await db.taskEvent.findFirst({
+            where: { task: { projectId: p.id } },
+            select: { createdAt: true },
+            orderBy: { createdAt: 'desc' },
+          });
+          const times = [
+            p.approvedAt,
+            event?.createdAt,
+            p.updates[0]?.createdAt,
+            p.contributions[0]?.verifiedAt,
+            ...p.roadmaps.flatMap((r) => [r.updatedAt, ...r.milestones.map((m) => m.updatedAt)]),
+          ].filter((d): d is Date => !!d);
+          const current = p.roadmaps.find((r) => r.status === 'CURRENT');
+          const next = current?.milestones.find((m) => m.state === 'PLANNED');
+          return {
+            id: p.id,
+            name: p.name,
+            lastActivity: times.length ? new Date(Math.max(...times.map((d) => d.getTime()))) : null,
+            roadmap: current ? { title: current.title } : null,
+            next: next
+              ? {
+                  title: next.title,
+                  dueDate: next.dueDate,
+                  verification: next.verification,
+                  openTasks: next.tasks.length,
+                }
+              : null,
+          };
+        }),
+      );
+    },
     /** Every milestone of the project, on any roadmap and in any state. */
     projectMilestones: (projectId: string) =>
       db.roadmapMilestone.findMany({
