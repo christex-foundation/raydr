@@ -151,7 +151,9 @@ export function createContributorRepository(db: DbClient) {
         const t = byId.get(a.taskId);
         if (!t) return [];
         const event = t.events.find((e) => e.actorUserId === a.userId || e.actorUserId === null);
-        const times = [a.decidedAt ?? a.createdAt, a.submittedAt, event?.createdAt]
+        // More time given (#118): check-ins come back when it runs out, so it counts as progress a week before.
+        const extension = a.extendedUntil && new Date(a.extendedUntil.getTime() - 7 * 86400_000);
+        const times = [a.decidedAt ?? a.createdAt, a.submittedAt, event?.createdAt, extension]
           .filter((d): d is Date => !!d)
           .map((d) => d.getTime());
         return [
@@ -222,6 +224,18 @@ export function createContributorRepository(db: DbClient) {
       db.taskAssignment.updateMany({
         where: { taskId, id: { not: keepId }, status: 'REQUESTED' },
         data: { status: 'DECLINED', decidedById: by, decidedAt: at },
+      }),
+    /** One open ask at a time, on an approved claim (#118). */
+    askExtension: (id: string, weeks: number, note: string) =>
+      db.taskAssignment.updateMany({
+        where: { id, status: 'APPROVED', extensionWeeks: null },
+        data: { extensionWeeks: weeks, extensionNote: note },
+      }),
+    /** The team answers: `until` when accepted, nothing when declined. Either way the ask is closed. */
+    answerExtension: (id: string, until: Date | null) =>
+      db.taskAssignment.updateMany({
+        where: { id, status: 'APPROVED', extensionWeeks: { not: null } },
+        data: { extensionWeeks: null, extensionNote: null, ...(until ? { extendedUntil: until } : {}) },
       }),
     submit: (id: string, s: { submissionUrl?: string; submissionNote?: string; submittedAt: Date }) =>
       db.taskAssignment.update({ where: { id }, data: s }),

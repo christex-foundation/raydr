@@ -61,6 +61,10 @@ export const OpenTasksQuery = z.object({
 });
 export const AssignmentRequestBody = z.object({ message: z.string().trim().max(1000).optional() });
 export const AssignmentDecisionBody = z.object({ approve: z.boolean() });
+export const ExtensionRequestBody = z.object({
+  weeks: z.union([z.literal(1), z.literal(2), z.literal(4)]),
+  note: z.string().trim().min(3).max(500),
+});
 export const SubmissionBody = z.object({
   url: HttpsUrl.optional(),
   note: z.string().trim().max(2000).optional(),
