@@ -1,3 +1,4 @@
+import { followerNews } from '../contributors/follow-news';
 import type {
   NewRoadmap,
   NewRoadmapMilestone,
@@ -462,6 +463,29 @@ export function createRoadmapService({ uow, clock }: { uow: UnitOfWork; clock: C
             if (task)
               await r.tasks.addEvent({ taskId: task.id, actorUserId: by, kind: 'created', toState: 'OPEN' });
           }
+        // Followers hear about public work only (#109): a suggestion's tasks once accepted, and a milestone reached.
+        const suggested = m.suggestedTasks.length
+          ? m.suggestedTasks
+          : (m.playbookEntry?.suggestedTasks ?? []);
+        if (
+          !m.isPrivate &&
+          m.state === 'PROPOSED' &&
+          to === 'PLANNED' &&
+          m.tasks.length === 0 &&
+          suggested.length
+        )
+          await followerNews(r, clock.now(), {
+            projectId: m.roadmap.projectId,
+            kind: 'tasks',
+            title: m.title,
+          });
+        if (!m.isPrivate && to === 'DONE')
+          await followerNews(r, clock.now(), {
+            projectId: m.roadmap.projectId,
+            kind: 'milestone',
+            title: m.title,
+            milestoneId: id,
+          });
         // A repeating milestone that is finished brings the next one, with the same tasks to do again (#193).
         // Reopening and finishing it again must not add a second copy.
         const waiting = (await r.roadmaps.find(m.roadmapId))?.milestones.some(

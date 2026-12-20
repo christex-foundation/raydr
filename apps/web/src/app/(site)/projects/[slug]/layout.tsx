@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { AvatarStack } from '@/components/avatar-stack';
 import { NavLinks } from '@/components/nav-links';
+import { FollowButton } from '@/components/follow-button';
 import { ShareLink } from '@/components/share-link';
 import { Readiness } from '@/components/readiness';
 import { buttonVariants } from '@/components/ui/button';
+import { currentActor } from '@/server/actor';
 import { getContainer } from '@/server/container';
 import { loadProject, loadShowcase } from './_data';
 
@@ -30,6 +32,8 @@ export default async function ProjectLayout({
       .catch(() => null),
   ]);
   const t = await getTranslations('Public');
+  const actor = await currentActor();
+  const following = await getContainer().services.contributors.isFollowing(actor, slug);
   const links = Object.entries((p.links ?? {}) as Record<string, string>).filter(([, v]) =>
     /^https?:\/\//.test(v),
   );
@@ -96,6 +100,7 @@ export default async function ProjectLayout({
                     <ArrowUpRight aria-hidden />
                   </a>
                 ))}
+                <FollowButton slug={p.slug} signedIn={actor.kind === 'user'} following={following} />
                 <ShareLink path={`/projects/${p.slug}`} title={p.name} />
               </div>
               <div className="mt-6">

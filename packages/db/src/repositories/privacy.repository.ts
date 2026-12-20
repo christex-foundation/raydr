@@ -48,6 +48,7 @@ export function createPrivacyRepository(db: DbClient) {
         matchExplanations,
         comments,
         projectUpdates,
+        follows,
       ] = await Promise.all([
         db.user.findUnique({
           where: { id: userId },
@@ -125,6 +126,10 @@ export function createPrivacyRepository(db: DbClient) {
             project: { select: { slug: true } },
           },
         }),
+        db.projectFollow.findMany({
+          where: { userId },
+          select: { createdAt: true, project: { select: { slug: true } } },
+        }),
       ]);
       return {
         user,
@@ -146,6 +151,7 @@ export function createPrivacyRepository(db: DbClient) {
         matchExplanations,
         comments,
         projectUpdates,
+        follows,
       };
     },
 
@@ -187,6 +193,7 @@ export function createPrivacyRepository(db: DbClient) {
       await db.notification.deleteMany({ where: { recipientUserId: userId } });
       await db.assistantMessage.deleteMany({ where: { userId } });
       await db.matchExplanation.deleteMany({ where: { userId } });
+      await db.projectFollow.deleteMany({ where: { userId } });
       // What they wrote in public goes with them.
       await db.projectComment.deleteMany({ where: { authorUserId: userId } });
       // Project updates speak for the project, not the person: they stay, without an author.

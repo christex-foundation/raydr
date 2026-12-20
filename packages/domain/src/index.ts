@@ -56,6 +56,7 @@ export * from './company/company-profile.service';
 export type * from './ports/engineering-advisor';
 export * from './contributors/contributor.service';
 export * from './contributors/contribution.service';
+export * from './contributors/follow-news';
 export * from './shared/rate-limit';
 export * from './shared/spam';
 export * from './contributors/matching';

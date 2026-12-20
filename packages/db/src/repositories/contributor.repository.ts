@@ -225,6 +225,18 @@ export function createContributorRepository(db: DbClient) {
         where: { taskId, id: { not: keepId }, status: 'REQUESTED' },
         data: { status: 'DECLINED', decidedById: by, decidedAt: at },
       }),
+    // ── follows (#109)
+    follow: (userId: string, projectId: string) =>
+      db.projectFollow.createMany({ data: [{ userId, projectId }], skipDuplicates: true }),
+    unfollow: (userId: string, projectId: string) =>
+      db.projectFollow.deleteMany({ where: { userId, projectId } }),
+    isFollowing: async (userId: string, projectId: string) =>
+      (await db.projectFollow.count({ where: { userId, projectId } })) > 0,
+    /** shortcut: at most 5000 followers per project; page past that. */
+    followerIds: async (projectId: string) =>
+      (await db.projectFollow.findMany({ where: { projectId }, select: { userId: true }, take: 5000 })).map(
+        (f) => f.userId,
+      ),
     /** One open ask at a time, on an approved claim (#118). */
     askExtension: (id: string, weeks: number, note: string) =>
       db.taskAssignment.updateMany({

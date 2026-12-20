@@ -389,6 +389,7 @@ model Project {
   fundingProposals       FundingProposal[]
   comments               ProjectComment[]
   updates                ProjectUpdate[]
+  followers              ProjectFollow[]
   rewardCommitments      RewardCommitment[]
   applicationDraft       ApplicationDraft?
   externalApplication    ExternalApplicationStatus?
@@ -1203,6 +1204,17 @@ enum AssignmentStatus {
   APPROVED
   DECLINED
   WITHDRAWN
+}
+
+/// Someone follows a public project (#109): they hear about new open tasks and milestones reached.
+model ProjectFollow {
+  userId    String   @db.Uuid
+  projectId String   @db.Uuid
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@id([userId, projectId])
+  @@index([projectId])
 }
 
 model TaskAssignment {
