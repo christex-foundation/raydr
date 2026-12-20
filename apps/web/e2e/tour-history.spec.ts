@@ -13,7 +13,7 @@ test('Skip and Don’t show again suppress only the current tour across sessions
   const project = `/workspace/projects/${tour.projectId}`;
   const visits = [
     { path: '/workspace', dismiss: 'Skip tour', replay: 'Take a tour' },
-    { path: project, dismiss: "Don't show again", replay: 'Show me around' },
+    { path: project, dismiss: 'Don’t show again', replay: 'Show me around' },
   ];
 
   for (const token of [tour.first, tour.second]) {
