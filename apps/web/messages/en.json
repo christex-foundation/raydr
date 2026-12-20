@@ -474,6 +474,7 @@
     "sendLink": "Email me a sign-in link",
     "sent": "We sent you a sign-in link. It works once and expires in 15 minutes. If it isn’t there, check your spam folder.",
     "error": "Sign-in failed. Try again or use another method.",
+    "errorNotLinked": "This email already has a Raydr account. Sign in the way you did before, with an email link or GitHub.",
     "terms": "By signing in you agree to the <terms>terms of use</terms> and <guidelines>community guidelines</guidelines>.",
     "oidc": "Continue with {name}",
     "lede": "One account for everything: your companies, the tasks you pick up and the milestones you fund.",

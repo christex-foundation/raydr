@@ -99,7 +99,8 @@ export default async function SignIn({
                   role="alert"
                   className="mt-5 rounded-card border border-destructive/30 bg-destructive/[0.08] px-3.5 py-2.5 text-sm text-destructive"
                 >
-                  {t('error')}
+                  {/* Accounts never merge by email, so say how to get back in rather than "failed". */}
+                  {t(error === 'OAuthAccountNotLinked' ? 'errorNotLinked' : 'error')}
                 </p>
               )}
               {providers.length > 0 && (
