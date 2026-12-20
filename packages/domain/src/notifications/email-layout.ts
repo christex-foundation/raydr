@@ -19,6 +19,8 @@ export type EmailContent = {
   facts?: [string, string][];
   /** A list of linked items (digests). */
   items?: { title: string; url: string }[];
+  /** More linked lists under their own small heading, after `items` (e.g. news from followed companies). */
+  sections?: { heading: string; items: { title: string; url: string }[] }[];
   action?: { label: string; url: string };
   /** Show the action's address as text too: for sign-in and invitation links that must work when copied. */
   showLink?: boolean;
@@ -92,14 +94,25 @@ ${light(`<p style="margin:0;font:400 15px/1.6 ${FONT};color:${C.text};white-spac
         )
         .join('')}</table>`
     : '';
-  const items = c.items?.length
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr><td>${RULE}</td></tr>${c.items
-        .map(
-          (i) =>
-            `<tr><td style="padding:14px 0">${light(`<a href="${safeUrl(i.url)}" style="font:500 15px/1.5 ${FONT};color:${C.text};text-decoration:none">${e(i.title)}&nbsp;<span style="color:${C.signal}">&rarr;</span></a>`)}</td></tr><tr><td>${RULE}</td></tr>`,
-        )
-        .join('')}</table>`
-    : '';
+  const list = (xs: { title: string; url: string }[]) =>
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr><td>${RULE}</td></tr>${xs
+      .map(
+        (i) =>
+          `<tr><td style="padding:14px 0">${light(`<a href="${safeUrl(i.url)}" style="font:500 15px/1.5 ${FONT};color:${C.text};text-decoration:none">${e(i.title)}&nbsp;<span style="color:${C.signal}">&rarr;</span></a>`)}</td></tr><tr><td>${RULE}</td></tr>`,
+      )
+      .join('')}</table>`;
+  const items =
+    (c.items?.length ? list(c.items) : '') +
+    (c.sections ?? [])
+      .filter((x) => x.items.length)
+      .map(
+        (x) =>
+          light(
+            `<h2 style="margin:0;font:600 15px/1.4 ${MONO};color:${C.text}">${e(x.heading)}</h2>`,
+            'margin:8px 0 4px',
+          ) + list(x.items),
+      )
+      .join('');
   // A "bulletproof" button: the table cell carries the colour, so it survives clients that drop padding on links.
   const action = c.action
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 ${c.showLink ? 16 : c.note ? 24 : 0}px"><tr><td class="bm" bgcolor="${C.signal}" style="border-radius:2px;background:${C.signal}">
@@ -151,6 +164,9 @@ ${footerLinks ? `<p style="margin:0 0 8px">${footerLinks}</p>` : ''}
     c.quote && `${c.quote.label}:\n${c.quote.text}`,
     c.facts?.map(([k, v]) => `${k}: ${v}`).join('\n'),
     c.items?.map((i) => `- ${i.title}\n  ${i.url}`).join('\n\n'),
+    ...(c.sections ?? [])
+      .filter((x) => x.items.length)
+      .map((x) => `${x.heading}\n\n${x.items.map((i) => `- ${i.title}\n  ${i.url}`).join('\n\n')}`),
     c.action && `${c.action.label}: ${c.action.url}`,
     c.note,
     '—',
