@@ -237,6 +237,12 @@ export function createContributorRepository(db: DbClient) {
       (await db.projectFollow.findMany({ where: { projectId }, select: { userId: true }, take: 5000 })).map(
         (f) => f.userId,
       ),
+    // ── saved tasks (#110)
+    saveTask: (userId: string, taskId: string) =>
+      db.savedTask.createMany({ data: [{ userId, taskId }], skipDuplicates: true }),
+    unsaveTask: (userId: string, taskId: string) => db.savedTask.deleteMany({ where: { userId, taskId } }),
+    isSaved: async (userId: string, taskId: string) =>
+      (await db.savedTask.count({ where: { userId, taskId } })) > 0,
     /** One open ask at a time, on an approved claim (#118). */
     askExtension: (id: string, weeks: number, note: string) =>
       db.taskAssignment.updateMany({
