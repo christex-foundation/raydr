@@ -28,6 +28,7 @@ export default async function ProfilePage() {
         project: titles[a.taskId]?.project.name ?? '',
         taskState: titles[a.taskId]?.state ?? '',
         prs: titles[a.taskId]?.githubPrNumbers.length ?? 0,
+        checkIn: mine.checkInDue.includes(a.id),
       }))}
     />
   );
