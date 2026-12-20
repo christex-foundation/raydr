@@ -49,7 +49,29 @@ const publicProfile = {
   license: true,
   links: true,
   ownerOrg: { select: { name: true, slug: true } },
-  assessmentRuns: currentRun,
+  assessmentRuns: {
+    ...currentRun,
+    select: {
+      ...currentRun.select,
+      // What is still missing per rule (#90). Gap and action text is already public through tasks; the service
+      // drops owner answers, Raydr's own checks and the secret-file check before anything is shown.
+      rules: {
+        where: {
+          applicability: 'APPLICABLE',
+          status: { in: ['NOT_MET', 'PARTIAL', 'HUMAN_VERIFICATION_REQUIRED'] },
+        },
+        select: { ruleId: true, indicator: true, ruleType: true, gaps: true, recommendedActions: true },
+        orderBy: { ruleId: 'asc' },
+      },
+    },
+  },
+  // A check queued or running right now (#91): a count, so nothing about the run itself is exposed.
+  _count: {
+    select: {
+      ...publicCard._count.select,
+      assessmentRuns: { where: { status: { in: ['QUEUED', 'RUNNING'] } } },
+    },
+  },
 } satisfies Prisma.ProjectSelect;
 
 export type PublicSort = 'recent' | 'readiness' | 'active';

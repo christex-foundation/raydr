@@ -1,4 +1,5 @@
 import type { PublicSort, UnitOfWork } from '@pipeline/db';
+import { CURRENT_STANDARD } from '@pipeline/dpg-standard';
 import { systemClock, type Clock } from '../ports/clock';
 import type { GitHubActivity } from '../ports/github';
 import { NotFoundError } from '../shared/errors';
@@ -95,18 +96,30 @@ export function createPublicDiscoveryService({
       const p = await uow.read.publicProjects.findBySlug(slug);
       if (!p) throw new NotFoundError('project.not_found');
       const { assessmentRuns, sdgs, media, _count, dpgIntent, ...rest } = p;
-      void _count;
       const run = assessmentRuns[0];
+      const assessment = assessmentOf(assessmentRuns, dpgIntent);
+      // Per indicator, what is missing and what is left (#90). Never owner answers (human attestations), never
+      // Raydr's own checks (they aren't part of the standard shown here), never which file looks like a secret.
+      const findings = (run?.rules ?? []).flatMap((r) => {
+        const rule = CURRENT_STANDARD.rules.find((x) => x.id === r.ruleId);
+        if (!rule || rule.raydr || r.ruleType === 'human_attestation' || r.ruleId === 'I8.no_secret_files')
+          return [];
+        if (!r.gaps.length && !r.recommendedActions.length) return [];
+        return [{ indicator: r.indicator, gaps: r.gaps, actions: r.recommendedActions }];
+      });
       return {
         ...rest,
         /** Plans to apply to the DPG Registry; only then is there a readiness score. */
         dpg: dpgIntent === true,
         sdgs: sdgs.map((s) => ({ id: s.sdgId, code: s.sdg.code, title: s.sdg.title })),
-        assessment: assessmentOf(assessmentRuns, dpgIntent) && {
-          ...assessmentOf(assessmentRuns, dpgIntent)!,
+        assessment: assessment && {
+          ...assessment,
           standardVersion: run!.standardVersion,
           indicators: run!.indicators,
+          findings,
         },
+        /** A check is queued or running; only shown where the score is (#91). */
+        checking: dpgIntent === true && _count.assessmentRuns > 0,
         dpgRegistryStatus: null,
         showcase: showcaseOf(media),
       };
