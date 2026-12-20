@@ -201,6 +201,9 @@ export function createPublicProjectRepository(db: DbClient) {
     /** Reports target a public page by slug; ids stay internal. */
     idBySlug: async (slug: string) =>
       (await db.project.findFirst({ where: { ...PUBLIC_WHERE, slug }, select: { id: true } }))?.id ?? null,
+    /** The slug of a project while it is public, else null. */
+    slugById: async (id: string) =>
+      (await db.project.findFirst({ where: { ...PUBLIC_WHERE, id }, select: { slug: true } }))?.slug ?? null,
     /** Who owns a public project, for the owner link on its page. */
     ownerBySlug: (slug: string) =>
       db.project.findFirst({
