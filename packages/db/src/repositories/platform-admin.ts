@@ -11,6 +11,14 @@ export const rolesOf = (u: {
 export function createPlatformAdminRepository(db: DbClient) {
   return {
     find: (userId: string) => db.platformAdmin.findUnique({ where: { userId } }),
+    /** User ids of active admins (not moderators). */
+    activeAdminIds: async () =>
+      (
+        await db.platformAdmin.findMany({
+          where: { role: 'ADMIN', revokedAt: null },
+          select: { userId: true },
+        })
+      ).map((a) => a.userId),
     list: () =>
       db.platformAdmin.findMany({
         orderBy: { grantedAt: 'asc' },

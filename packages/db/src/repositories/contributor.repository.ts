@@ -167,6 +167,46 @@ export function createContributorRepository(db: DbClient) {
         ];
       });
     },
+    /**
+     * What a company team still owes a contributor (#115): requests to work on an open task, and submitted work
+     * waiting in review, each with when the wait started.
+     * shortcut: reads at most 4000 waits; move to paging past that.
+     */
+    awaitingTeam: async () => {
+      const waits = await db.taskAssignment.findMany({
+        where: {
+          OR: [{ status: 'REQUESTED' }, { status: 'APPROVED', submittedAt: { not: null } }],
+        },
+        take: 4000,
+      });
+      const tasks = await db.task.findMany({
+        where: { id: { in: waits.map((a) => a.taskId) }, state: { in: ['OPEN', 'IN_REVIEW'] } },
+        select: {
+          id: true,
+          title: true,
+          state: true,
+          projectId: true,
+          project: { select: { name: true } },
+        },
+      });
+      const byId = new Map(tasks.map((t) => [t.id, t]));
+      return waits.flatMap((a) => {
+        const t = byId.get(a.taskId);
+        const kind = a.status === 'REQUESTED' ? 'request' : 'review';
+        if (!t || t.state !== (kind === 'request' ? 'OPEN' : 'IN_REVIEW')) return [];
+        return [
+          {
+            kind: kind as 'request' | 'review',
+            assignmentId: a.id,
+            userId: a.userId,
+            since: kind === 'request' ? a.createdAt : a.submittedAt!,
+            title: t.title,
+            projectId: t.projectId,
+            projectName: t.project.name,
+          },
+        ];
+      });
+    },
     setAssignmentStatus: (
       id: string,
       from: string[],
