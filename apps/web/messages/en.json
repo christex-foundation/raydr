@@ -387,6 +387,10 @@
     "contributorOpenGithub": "Open GitHub profile",
     "contributorOpenPortfolio": "View portfolio",
     "share": "Share",
+    "follow": "Follow",
+    "following": "Following",
+    "followHint": "Hear about new tasks and milestones from this company",
+    "followingHint": "You hear about new tasks and milestones. Click to stop following.",
     "shareCopied": "Link copied",
     "commentsCount": "{count, plural, one {# comment} other {# comments}}",
     "reached": "Milestones reached",
@@ -1769,7 +1773,8 @@
       "funding_update": "Funding proposals and agreements",
       "profile_share": "Reminders to set up and share my profile",
       "milestone_due": "Milestone due dates and overdue notices",
-      "project_quiet": "Reminders when my company goes quiet"
+      "project_quiet": "Reminders when my company goes quiet",
+      "project_followed": "News from companies I follow"
     },
     "suppressed": "Emails to your address stopped because of a {reason}. Check the address on your account, then turn email back on.",
     "resume": "Turn email back on",
