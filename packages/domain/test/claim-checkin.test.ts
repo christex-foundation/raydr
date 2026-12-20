@@ -86,4 +86,62 @@ describe('check-ins on claimed tasks (#114)', () => {
 
     await expect(work.stillOnIt(owner, t.id)).rejects.toMatchObject({ code: 'task.not_found' });
   });
+
+  it('lets the contributor ask for more time, the team answer, and pauses check-ins until it runs out (#118)', async () => {
+    const { id: projectId } = await h.prisma.project.create({
+      data: {
+        slug: 'more-time',
+        name: 'More Time',
+        state: 'APPROVED',
+        ownerUserId: owner.userId,
+        members: { create: { userId: owner.userId, role: 'OWNER' } },
+      },
+    });
+    const tasks = createTaskService({ uow: h.uow, clock: h.clock });
+    const work = createContributionService({ uow: h.uow, clock: h.clock });
+    const t = await tasks.create(owner, projectId, { title: 'Write the guide' });
+    const a = await work.requestAssignment(dev, t.id, undefined);
+    await work.decideAssignment(owner, a.id, true);
+    await stampEvents(t.id);
+    const n = notes();
+    const checkins = async () =>
+      await h.prisma.notification.count({
+        where: { type: 'task.checkin', recipientUserId: dev.userId, title: { contains: 'Write the guide' } },
+      });
+
+    await expect(work.askForTime(owner, a.id, 2, 'not mine')).rejects.toMatchObject({
+      code: 'assignment.not_found',
+    });
+    await expect(work.answerTime(owner, a.id, true)).rejects.toMatchObject({
+      code: 'extension.already_answered',
+    });
+    await work.askForTime(dev, a.id, 2, 'Exams this week');
+    await expect(work.askForTime(dev, a.id, 1, 'again')).rejects.toMatchObject({
+      code: 'extension.already_asked',
+    });
+    await expect(work.answerTime(dev, a.id, true)).rejects.toMatchObject({ code: 'task.not_found' });
+    await stampEvents(t.id);
+
+    const { extendedUntil } = await work.answerTime(owner, a.id, true);
+    expect(extendedUntil?.getTime()).toBe(h.clock.now().getTime() + 14 * DAY);
+    const row = await h.prisma.taskAssignment.findUniqueOrThrow({ where: { id: a.id } });
+    expect(row).toMatchObject({ status: 'APPROVED', extensionWeeks: null, extensionNote: null });
+
+    // Quiet for 13 days, but the team gave 2 weeks: no check-in yet. On day 14 it comes back.
+    h.advance(13 * DAY);
+    await n.checkInClaims();
+    expect(await checkins()).toBe(0);
+    h.advance(DAY);
+    await n.checkInClaims();
+    expect(await checkins()).toBe(1);
+
+    // Declining closes the ask and leaves the claim and the earlier date alone.
+    await work.askForTime(dev, a.id, 1, 'One more week please');
+    await work.answerTime(owner, a.id, false);
+    expect(await h.prisma.taskAssignment.findUniqueOrThrow({ where: { id: a.id } })).toMatchObject({
+      status: 'APPROVED',
+      extensionWeeks: null,
+      extendedUntil,
+    });
+  });
 });
