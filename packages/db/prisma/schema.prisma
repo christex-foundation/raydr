@@ -938,6 +938,7 @@ model Task {
   indicators              TaskIndicator[]
   events                  TaskEvent[]
   matchExplanations       MatchExplanation[]
+  savedBy                 SavedTask[]
 
   @@unique([projectId, dedupeHash])
   @@index([projectId, state])
@@ -1215,6 +1216,17 @@ model ProjectFollow {
 
   @@id([userId, projectId])
   @@index([projectId])
+}
+
+/// A task someone saved for later (#110). Only public tasks can be saved.
+model SavedTask {
+  userId    String   @db.Uuid
+  taskId    String   @db.Uuid
+  createdAt DateTime @default(now())
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@id([userId, taskId])
+  @@index([taskId])
 }
 
 model TaskAssignment {
