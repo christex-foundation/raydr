@@ -45,6 +45,7 @@ test('project tab tours wait for available sections and highlight visible conten
         await page.locator('[data-project-tour="rewards-propose"] form').isVisible(),
       );
     }
+    if (tab === 'settings') expect(targets.has('settings-dpg')).toBe(true);
     expect(targets.size).toBeGreaterThanOrEqual(3);
     await expect(popover).toBeHidden();
   }

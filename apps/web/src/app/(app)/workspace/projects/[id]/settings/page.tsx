@@ -72,14 +72,16 @@ export default async function ProjectSettings({ params }: { params: Promise<{ id
       </SettingsRow>
 
       {!editable && (
-        <SettingsRow id="dpg-h" title={tg('title')} help={tg('question')}>
-          <DpgIntent
-            projectId={project.id}
-            intent={project.dpgIntent}
-            canEdit={canEdit}
-            messages={(await getMessages()).DpgIntent as Record<string, unknown>}
-          />
-        </SettingsRow>
+        <div data-project-tour="settings-dpg">
+          <SettingsRow id="dpg-h" title={tg('title')} help={tg('question')}>
+            <DpgIntent
+              projectId={project.id}
+              intent={project.dpgIntent}
+              canEdit={canEdit}
+              messages={(await getMessages()).DpgIntent as Record<string, unknown>}
+            />
+          </SettingsRow>
+        </div>
       )}
 
       <div data-project-tour="settings-team">

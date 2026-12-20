@@ -1038,6 +1038,10 @@
           "repositories": {
             "title": "Connected repositories",
             "body": "During setup, connect repositories from Overview. Once you’re accepted, you manage them here."
+          },
+          "dpg": {
+            "title": "Digital public good",
+            "body": "Tell Raydr if you plan to apply to be a digital public good. It’s optional. Say yes to get a score and help with the application. You can change your answer any time."
           }
         }
       }
