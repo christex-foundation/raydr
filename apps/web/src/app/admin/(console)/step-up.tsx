@@ -43,6 +43,7 @@ export function StepUp({ onDone }: { onDone?: () => void }) {
         pattern="\d{6}"
         maxLength={6}
         required
+        autoFocus
         value={code}
         onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
         className="field h-11 w-40 text-lg tracking-[0.3em]"
