@@ -856,7 +856,18 @@ export function createNotificationService({
           {
             preheader: mine[0]!.title,
             heading: `${mine.length} update${mine.length === 1 ? '' : 's'} since your last ${frequency === 'DAILY' ? 'daily' : 'weekly'} summary`,
-            items: mine.map((n) => ({ title: n.title, url: `${appUrl}${n.link}` })),
+            // News from followed companies gets its own section, after the person's own updates (#112).
+            items: mine
+              .filter((n) => n.type !== 'project.followed')
+              .map((n) => ({ title: n.title, url: `${appUrl}${n.link}` })),
+            sections: [
+              {
+                heading: 'From companies you follow',
+                items: mine
+                  .filter((n) => n.type === 'project.followed')
+                  .map((n) => ({ title: n.title, url: `${appUrl}${n.link}` })),
+              },
+            ],
             action: { label: 'Open your inbox', url: `${appUrl}/inbox` },
             footer: {
               reason: `You chose a ${frequency === 'DAILY' ? 'daily' : 'weekly'} summary for these updates.`,

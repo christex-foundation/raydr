@@ -114,6 +114,29 @@ describe('notifications (P2.7)', () => {
     expect(await svc.digest('DAILY')).toEqual({ sent: 0 });
   });
 
+  it('puts news from followed companies in its own digest section, after the rest (#112)', async () => {
+    await svc.notify({
+      type: 'assessment.completed',
+      userIds: [alice.userId],
+      title: 'Own update',
+      link: '/o',
+      key: 'f1',
+    });
+    await svc.notify({
+      type: 'project.followed',
+      userIds: [alice.userId],
+      title: 'Acme reached a milestone',
+      link: '/p',
+      key: 'f2',
+    });
+    h.advance(86400_000);
+    expect(await svc.digest('DAILY')).toEqual({ sent: 1 });
+    const { text, html } = h.sent.at(-1)!;
+    expect(text.indexOf('Own update')).toBeLessThan(text.indexOf('From companies you follow'));
+    expect(text.indexOf('From companies you follow')).toBeLessThan(text.indexOf('Acme reached a milestone'));
+    expect(html).toContain('From companies you follow');
+  });
+
   it('mark all read clears the unread count', async () => {
     await svc.markRead(alice, 'all');
     expect((await svc.inbox(alice)).unread).toBe(0);
