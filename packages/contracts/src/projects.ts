@@ -58,6 +58,15 @@ export const ProjectUpdateBody = z
   .required({ revision: true })
   .strict();
 export const DpgIntentBody = z.object({ intent: z.boolean() }).strict();
+export const SupportKindEnum = z.enum(['FUNDING', 'MAINTAINERS', 'DESIGN', 'TRANSLATION', 'OTHER']);
+export type SupportKind = z.infer<typeof SupportKindEnum>;
+/** What help a project needs (#93). No kinds means it is not asking; the note goes with it. */
+export const SupportBody = z
+  .object({
+    kinds: z.array(SupportKindEnum).max(5),
+    note: z.string().trim().max(280).nullish(),
+  })
+  .strict();
 export const AttestationBody = z.object({ textVersion: z.string().min(1).max(40) });
 export const ProjectInviteBody = z.object({
   email: z.email().max(254),
