@@ -1,6 +1,7 @@
+import { COUNTRY_CODES } from '@pipeline/contracts';
 import { Download } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
-import { getFormatter, getMessages, getTranslations } from 'next-intl/server';
+import { getFormatter, getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { requireUser } from '@/server/actor';
 import { getContainer } from '@/server/container';
 import { CompanyProfileForm } from '../company-profile';
@@ -60,6 +61,7 @@ export default async function ProjectSettings({ params }: { params: Promise<{ id
           projectId={project.id}
           canEdit={canEdit}
           messages={(await getMessages()).Company as Record<string, unknown>}
+          countries={await countryList()}
           roadmapStage={company.stage?.source === 'roadmap' ? company.stage.stage : null}
           initial={{
             // Until the founder answers, the stage starts from the maturity given at sign-up.
@@ -143,5 +145,13 @@ export default async function ProjectSettings({ params }: { params: Promise<{ id
         </div>
       )}
     </div>
+  );
+}
+
+async function countryList() {
+  const locale = await getLocale();
+  const names = new Intl.DisplayNames([locale], { type: 'region' });
+  return COUNTRY_CODES.map((code) => ({ code, name: names.of(code) ?? code })).sort((a, b) =>
+    a.name.localeCompare(b.name, locale),
   );
 }
