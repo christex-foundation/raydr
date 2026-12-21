@@ -1,13 +1,27 @@
 # Engineering handover ("if I get hit by a bus")
 
-Everything a new engineer needs to keep Pipeline running and keep shipping, with no one to ask. It describes the
+Everything a new engineer needs to keep Raydr running and keep shipping, with no one to ask. It describes the
 hosted setup **as it actually runs today**, which differs from older pages in this folder (see
-[Stale docs](#stale-docs)). Last checked against the live system: 2026-12-11.
+[Stale docs](#stale-docs)). Dashboards last checked: 2026-12-11. Page last updated: 2026-12-21.
+
+Raydr was called Pipeline until December 2026. The product, the site and the repository use the new name; code
+packages (`@pipeline/*`), database names, roles and environment variables keep the old one on purpose. Renaming them
+would break deploys and is not worth it.
 
 This repository is public. This page says **where** every secret lives and how to copy or replace it. It never
 contains a secret value, a database host name or a personal login, and it must stay that way.
 
 Items marked 👤 could not be confirmed from the repository and need a person to fill in or check.
+
+### Your first day
+
+1. Get the accounts in [section 2](#2-accounts-you-need). GitHub first: it unlocks most of the rest.
+2. Run the app locally ([section 4](#4-working-on-the-code)) and walk through it as an owner, an admin and a
+   contributor ([section 5](#5-testing-a-change-end-to-end-on-your-machine)).
+3. Read [section 10](#10-known-gaps-and-traps) before you change anything that touches hosting.
+
+If production is down right now, go to [section 6](#6-checking-that-production-is-healthy), then
+[`runbooks.md`](runbooks.md).
 
 ## 1. The system at a glance
 
@@ -15,16 +29,21 @@ Items marked 👤 could not be confirmed from the repository and need a person t
 | --- | --- | --- |
 | Web app (`apps/web`, Next.js) | Vercel, team `christex-foundation`, project `pipeline-platform` | Every merge to `main` (production) and every PR (preview) |
 | Worker (`apps/worker`, BullMQ) | Railway, one service built from `apps/worker/Dockerfile` | Every merge to `main` |
-| Redis (job queue) | Railway, same project as the worker, **private network only** | Railway's Redis template; no deploys |
-| Postgres | Neon, project `pipeline`, branch `production`, database `neondb`, US East (Ohio) | Migrations are run **by hand** (section 6) |
+| Redis (job queue) | Railway, same project as the worker, **private network only** 👤 | Railway's Redis template; no deploys |
+| Postgres | Neon, project `pipeline`, branch `production`, database `neondb`, US East (Ohio) | Migrations run on every worker deploy (Railway's pre-deploy step, section 7) |
 | Email | Resend (`EMAIL_PROVIDER=resend`) | — |
 | File storage | Cloudinary (`STORAGE_PROVIDER=cloudinary`) | — |
 | AI | Anthropic API | — |
 | Sign-in | GitHub OAuth app "Pipeline"; Google OAuth 👤 | — |
 | Repository access | GitHub App `pipelineplatform` (github.com/apps/pipelineplatform) | — |
-| Code | github.com/christex-foundation/pipeline-platform (public) | — |
+| Code | github.com/christex-foundation/raydr (public; the old `pipeline-platform` address redirects) | — |
 
-Live site: https://pipeline-platform-rosy.vercel.app (a temporary Vercel address; there is no custom domain yet).
+Live site: https://build.christex.foundation. The old address, `pipeline-platform-rosy.vercel.app`, now answers
+421: the app only serves the host in `APP_URL` (and `ADMIN_HOST`, if set). 👤 Whether production uses a separate
+admin host, and which one.
+
+👤 The architecture docs ([`../architecture/decisions.md`](../architecture/decisions.md), D-06) name Upstash as the
+Redis host, while this page says Railway's Redis. Check the worker's `REDIS_URL` on Railway and fix whichever is wrong.
 
 How the pieces talk: the web app writes to Postgres only. Anything slow or asynchronous is written to the
 `OutboxEvent` table in the same transaction. The worker polls that table, puts jobs on Redis, and runs them (email,
@@ -85,14 +104,15 @@ Raw Editor**. Both need a redeploy before new values take effect.
 | Variable | Vercel (web) | Railway (worker) | Notes |
 | --- | --- | --- | --- |
 | `DATABASE_URL` | ✓ | ✓ | Role `pipeline_app`, Neon **pooled** address (host contains `-pooler`) |
-| `MIGRATE_DATABASE_URL` | | | Role `pipeline_migrator`, Neon **direct** address. Used only from a developer machine to run migrations. Never put it on Vercel or Railway |
+| `MIGRATE_DATABASE_URL` | | ✓ | Role `pipeline_migrator` with **its own** password, Neon **direct** address (no `-pooler`), the **same** database as Vercel's `DATABASE_URL`. Railway's pre-deploy step uses it to run migrations. Never put it on Vercel |
 | `REDIS_URL` | | ✓ | Set to the reference `${{Redis.REDIS_URL}}`, not a pasted value |
 | `RAILWAY_DOCKERFILE_PATH` | | ✓ | `apps/worker/Dockerfile`. Not a secret; tells Railway what to build |
-| `APP_URL` | ✓ | ✓ | The live site address. The worker uses it for links in emails |
+| `APP_URL` | ✓ | ✓ | The live site address (`https://build.christex.foundation`). The worker uses it for links in emails. The web app answers only on this host |
+| `ADMIN_HOST`, `EXTRA_HOSTS` | ✓ (optional) | | Serve the admin area on its own host, and answer on more hosts. Do not set `AUTH_URL` with `ADMIN_HOST`. Details: [`deployment.md`](deployment.md#main-site-and-admin-host) |
 | `AUTH_SECRET` | ✓ | ✓ | Must be **identical** on both: the worker signs unsubscribe links and the web app verifies them |
 | `ENCRYPTION_KEY` | ✓ | | Encrypts authenticator (TOTP) secrets. **Never change it once admins have enrolled**: they would be locked out |
 | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | ✓ | | The "Pipeline" OAuth app (sign in with GitHub) |
-| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | ✓ 👤 | | Sign in with Google |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | ✓ 👤 | | Sign in with Google (section 9.5). The button only appears when `AUTH_GOOGLE_ID` is set |
 | `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` | ✓ | ✓ | Same app on both sides. The key is one line with `\n` for line breaks |
 | `GITHUB_APP_SLUG`, `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_WEBHOOK_SECRET` | ✓ | | The webhook secret must equal the one in the GitHub App's settings |
 | `EMAIL_PROVIDER`, `EMAIL_FROM`, `RESEND_API_KEY` | ✓ | ✓ | `EMAIL_PROVIDER=resend`. The web app sends sign-in links; the worker sends everything else |
@@ -159,25 +179,38 @@ Rules that are enforced, not just suggested ([`../../CONTRIBUTING.md`](../../CON
   deploy, remove later), because the web app, the worker and the migration are deployed separately.
 - Before pushing: `pnpm lint && pnpm exec prettier --check . && pnpm typecheck && pnpm test`. Tests need Docker.
 
-### From change to live
+- Before pushing: `pnpm lint && pnpm exec prettier --check . && pnpm typecheck && pnpm test`. Tests need Docker.
+- A new page must be added to `PAGES` in `apps/web/e2e/a11y.spec.ts` (or `NOT_SCANNED`, with a reason). The `smoke`
+  check fails otherwise.
+- Check a change in the browser on your machine before merging (section 5). Tests do not catch a confusing screen.
 
-1. Branch from `main`, commit in small pieces (one concern each), push, open a pull request.
-2. Wait for the checks. What each one means when it is red:
+## 5. Testing a change end to end on your machine
 
-   | Check | Meaning |
-   | --- | --- |
-   | `check` | Lint, formatting, type errors or unit tests |
-   | `smoke` | Browser tests. Includes a **page weight budget**: each public page must stay under 330,000 bytes in total. A slightly larger image is enough to fail it |
-   | `compose` | The self-hosted Docker setup no longer starts or passes its journeys |
-   | `gitleaks`, `codeql` | A secret in the diff, or a code-scanning finding |
-   | `dependency audit + SBOM` | A known vulnerability in a dependency. Reviewed exceptions, each with an expiry date, live in `osv-scanner.toml` |
-   | `Vercel` | The preview build failed. Open the link for the build log |
+The whole product runs locally, including email, so you can play every role.
 
-3. Merge. Vercel deploys the web app and Railway deploys the worker, both automatically, within a few minutes.
-4. If the change includes a migration, run it (section 6). Do this **before** merging when the new code needs the new
-   columns.
+- **Two addresses.** The main site is `http://localhost:3000`; the admin console is `http://admin.localhost:3000`
+  (`ADMIN_HOST`). `127.0.0.1` does not work: the app only answers on the hosts it knows and returns `host.unknown`.
+- **Signing in.** Use any made-up address ending in `.test`, such as `owner@raydr.test`; signing in creates the
+  account. The sign-in email lands in Mailpit, not a real inbox: open http://localhost:8025, or fetch the newest link:
 
-## 5. Checking that production is healthy
+  ```bash
+  curl -s "http://localhost:8025/api/v1/search?query=to:owner@raydr.test&limit=1"   # gives the message ID
+  curl -s "http://localhost:8025/api/v1/message/<ID>"                                # its Text holds the link
+  ```
+
+- **Switching roles.** Sign out from `/account`, then sign in as the next person. The admin host keeps its own,
+  separate session, so you can stay signed in there.
+- **Becoming an admin locally.** Sign in on `admin.localhost:3000` once, then run
+  `pnpm db:seed:admin you@raydr.test --reason "local testing"` (it uses your local database). Admins are asked for an
+  authenticator code before sensitive actions; set `ADMIN_STEP_UP=off` in your local `.env` to skip it. Never set
+  that in production.
+- **A full journey** that touches most of the product: an owner adds a company and submits it; the admin accepts it;
+  the owner adds a suggested milestone from the roadmap; a contributor finds one of its tasks on `/tasks` and asks to
+  work on it; the owner approves from the notice; the contributor starts and hands in the work from "My tasks" on
+  their profile; the owner approves the finished work; the contribution appears on the contributor's public page.
+- **Clean up** the accounts and companies you made when you are done, so they do not show on `/tasks` and `/explore`.
+
+## 6. Checking that production is healthy
 
 - **Web:** open the live site and sign in.
 - **Worker:** Railway → worker service → Deployments → **Deploy Logs** should be quiet, not restarting in a loop. The
@@ -187,11 +220,49 @@ Rules that are enforced, not just suggested ([`../../CONTRIBUTING.md`](../../CON
 - **End to end:** sign in, then look at the newest rows of `OutboxEvent` in Neon's Tables view. A filled `publishedAt`
   a second or two after `createdAt` means the worker picked the event up.
 
-## 6. Routine tasks
+## 7. From change to live
 
-### Run database migrations on production
+1. Branch from `main`, commit in small pieces (one concern each), push, open a pull request.
+2. Wait for the checks. What each one means when it is red:
 
-Nothing does this automatically. (The older EC2 setup ran migrations on each worker deploy; Railway does not.)
+   | Check | Meaning |
+   | --- | --- |
+   | `check` | Lint, formatting, type errors or unit tests |
+   | `smoke` | Browser tests, including accessibility on every page. Includes a **page weight budget**: each public page must stay under 330,000 bytes in total. A slightly larger image is enough to fail it |
+   | `compose` | The self-hosted Docker setup no longer starts or passes its journeys |
+   | `gitleaks`, `codeql` | A secret in the diff, or a code-scanning finding |
+   | `dependency audit + SBOM` | A known vulnerability in a dependency. Reviewed exceptions, each with an expiry date, live in `osv-scanner.toml` |
+   | `Vercel` | The preview build failed. Open the link for the build log |
+
+3. Merge. Vercel deploys the web app and Railway deploys the worker, both automatically, within a few minutes.
+   Railway shows up on the merge commit as the GitHub deployment `believable-light / production`.
+4. If the change has a migration, check it reached production (below).
+
+### Migrations run on every worker deploy
+
+The worker service's **pre-deploy command** in Railway is `pnpm db:deploy`. It applies the Prisma migrations, creates
+or updates the workflow tables in the `mastra` schema, and loads reference data (the SDGs and the business
+playbook). All three steps are safe to run again. The command is set in the Railway dashboard (service → Settings →
+Deploy → Pre-deploy Command), not in the repository: Railway ignores a `railway.json` for this service.
+
+It connects with the worker's `MIGRATE_DATABASE_URL`. If that address points at a different database from Vercel's
+`DATABASE_URL`, the deploy still succeeds, migrates the wrong database, and the site fails on the missing tables.
+This happened once (December 2026).
+
+Vercel deploys the web app without waiting for the migration. So migrations must be backward compatible (section
+4), and after a merge with a migration:
+
+1. Open the Railway deployment and check that the pre-deploy step passed.
+2. Load a page that reads the new column or table. Public pages loading proves nothing.
+
+When the pre-deploy step fails, the old worker keeps running, but pages that need the new columns return errors.
+The fix table for its log messages is in [`deployment.md`](deployment.md#when-the-pre-deploy-step-fails).
+
+## 8. Routine tasks
+
+### Run database migrations by hand
+
+Only needed when the Railway pre-deploy step is broken and the site needs the migration now.
 
 ```bash
 # in a fresh terminal, from the repository root, on the commit you are deploying
@@ -202,8 +273,7 @@ pnpm db:migrate \
 # then close the terminal, so the production address does not stay set
 ```
 
-The three steps apply the Prisma migrations, create or update the workflow tables in the `mastra` schema, and load
-reference data (the 17 SDGs). All three are safe to run again. Without `.env.neon`, build the address from Neon's
+This is the same as `pnpm db:deploy`. Without `.env.neon`, build the address from Neon's
 **Connect** dialog with connection pooling **off**, using the `pipeline_migrator` role.
 
 ### Make someone an admin
@@ -239,11 +309,11 @@ Every grant and revoke is written to the audit log. This is a deliberate, human 
 saturation, replaying failed jobs and a leaked key. Where it says "on the host, `docker compose logs worker`", use
 Railway's Deploy Logs; where it says SSM, use Railway variables.
 
-## 7. Rebuilding the hosted setup from nothing
+## 9. Rebuilding the hosted setup from nothing
 
 In this order. Each step is a few minutes.
 
-### 7.1 Database (Neon)
+### 9.1 Database (Neon)
 
 1. Create a project and note the database name (`neondb` by default).
 2. Generate two passwords: `openssl rand -hex 24`, twice. Hex needs no escaping inside an address.
@@ -275,13 +345,13 @@ In this order. Each step is a few minutes.
 4. Build the two addresses from the **Connect** dialog by replacing the user and password:
    `MIGRATE_DATABASE_URL` = pooling **off**, user `pipeline_migrator`; `DATABASE_URL` = pooling **on**, user
    `pipeline_app`. Keep `?sslmode=require`.
-5. Run the migration commands from section 6.
+5. Run the migration commands from section 8 ("Run database migrations by hand").
 6. Check: as `pipeline_app`, `SELECT has_table_privilege('"AuditEvent"', 'UPDATE');` must return false. The audit log
    is append-only for the app.
 
 Why two roles: [`database.md`](database.md).
 
-### 7.2 Redis and worker (Railway)
+### 9.2 Redis and worker (Railway)
 
 1. New project → **Database → Add Redis**. Do **not** add public access.
 2. **Create → GitHub Repo** → the repository. The first build fails until the variables are set; that is expected.
@@ -293,45 +363,62 @@ Why two roles: [`database.md`](database.md).
    DATABASE_URL=<the pooled pipeline_app address>
    ```
 
-   Then add the rest of the worker column from section 3.
-4. Put the worker and Redis in a US East region, next to the database.
-5. Set a hard spending limit under Workspace settings → Usage. 👤 Current limit and plan: confirm.
+   Then add the rest of the worker column from section 3, including `MIGRATE_DATABASE_URL`.
+4. Under the service's Settings → Deploy, set the **Pre-deploy Command** to `pnpm db:deploy`.
+5. Put the worker and Redis in a US East region, next to the database.
+6. Set a hard spending limit under Workspace settings → Usage. 👤 Current limit and plan: confirm.
 
 The worker checks at startup that Redis is set to `noeviction` (BullMQ loses jobs otherwise) and stops if it is not.
 Railway's Redis template uses that setting by default.
 
-### 7.3 Web app (Vercel)
+### 9.3 Web app (Vercel)
 
 1. **Add New → Project**, import the repository, set **Root Directory** to `apps/web`. Leave the build settings on
    their Next.js defaults. Node 26.
 2. Add the web column from section 3 and deploy.
-3. Once the address is known, set `APP_URL` to it on Vercel **and** Railway and redeploy both.
+3. Add the domain under the project's Settings → Domains and point its DNS at Vercel. Add the admin host too if you use
+   one.
+4. Set `APP_URL` to the address on Vercel **and** Railway and redeploy both. The app answers only on that host (and
+   `ADMIN_HOST`), so the plain `*.vercel.app` address stops working; that is expected.
 
-### 7.4 Sign in with GitHub (OAuth app)
+### 9.4 Sign in with GitHub (OAuth app)
 
 GitHub → Settings → Developer settings → OAuth Apps → New. Homepage: the site address. Callback:
 `<site address>/api/auth/callback/github`. Put the client ID and a new client secret in `AUTH_GITHUB_ID` and
 `AUTH_GITHUB_SECRET` on Vercel. An OAuth app has one callback address, so local development needs its own app.
 
-### 7.5 GitHub App (repository access)
+### 9.5 Sign in with Google
+
+Google Cloud Console → a project for Raydr → **Google Auth Platform**. Set up the consent screen (app name Raydr, the
+site's home, privacy and terms pages, the domain `christex.foundation` as authorized), with the scopes `openid`,
+`email` and `profile` only, then **publish** it: in testing mode only listed test users can sign in. Then **Clients →
+Create client → Web application**: authorized origin `<site address>`, redirect URI
+`<site address>/api/auth/callback/google`. Put the client ID and secret in `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`
+on Vercel and redeploy. Add a second redirect URI with `http://localhost:3000` to test it locally.
+
+If someone signs in with Google using an email that already has an account, they are told to sign in by email link
+first; the accounts are not merged silently.
+
+### 9.6 GitHub App (repository access)
 
 Follow [`github-app.md`](github-app.md) with the live site address as `<app-host>`. Create it under the organisation
 (organisation Settings → Developer settings → GitHub Apps), which needs an owner or a GitHub App manager. A GitHub App
 has one webhook address, so production and each developer have separate apps.
 
-### 7.6 First admin
+### 9.7 First admin
 
-Section 6, "Make someone an admin".
+Section 8, "Make someone an admin".
 
-## 8. Known gaps and traps
+## 10. Known gaps and traps
 
-- **Migrations are manual.** Merging a pull request with a migration does not apply it. The fix is to run them in
-  Railway's pre-deploy step, which needs `MIGRATE_DATABASE_URL` on Railway; not done yet.
-- **The site address is temporary.** Moving to a real domain means changing `APP_URL` on both sides, the OAuth app's
-  callback, the GitHub App's three addresses, and the provider webhooks, in one sitting.
+- **A migration can "succeed" against the wrong database** (section 7). After a merge with a migration, always load
+  a page that uses it.
+- **The move to `build.christex.foundation`.** 👤 Confirm that the GitHub OAuth app's callback, the GitHub App's
+  three addresses and the Resend webhook all use the new address. Any left on the old Vercel address fail quietly:
+  that address now answers 421.
 - **Hosted secrets have one offline copy**, on one laptop (section 3).
-- **`dependency audit + SBOM` has been red on `main`** since an advisory on `glob`, a development-only dependency
-  (through testcontainers). It needs either an upgrade or a reviewed, dated exception in `osv-scanner.toml`. 👤
+- **Exceptions in `osv-scanner.toml` expire.** `dependency audit + SBOM` turns red on `main` on the expiry date
+  even when no code changed. Upgrade the dependency or review and re-date the exception.
 - **The page weight budget is tight.** The landing page sits within about 1.5 KB of its limit.
 - **Railway's plan and credit.** 👤 Confirm the plan and who gets the bill; a worker that stops because the credit
   ran out looks like a stuck queue.
@@ -344,7 +431,7 @@ they are kept, but do not follow them for production:
 
 | Page | What no longer matches |
 | --- | --- |
-| [`deployment.md`](deployment.md) | The worker section (EC2, the `deploy-worker` workflow, `deploy/ec2/`, cosign, SSM). The worker runs on Railway. The Vercel and admin-host sections are correct |
+| [`deployment.md`](deployment.md) | The EC2 parts of the worker section (the `deploy-worker` workflow, `deploy/ec2/`, cosign, SSM). The worker runs on Railway. The Railway pre-deploy, Vercel and admin-host sections are correct |
 | [`secrets.md`](secrets.md) | AWS SSM as the worker's secret store. Rotation steps are otherwise correct |
 | [`database.md`](database.md) | Names Supabase as the host. It is Neon. Roles and commands are correct |
 | `.env.example` comments | Mention Supabase and Upstash for hosted environments |
@@ -352,7 +439,7 @@ they are kept, but do not follow them for production:
 
 The workflows `worker-image.yml` and `deploy-worker.yml` belong to the EC2 path and are not part of today's deploys.
 
-## 9. Keeping this page true
+## 11. Keeping this page true
 
 Update it in the same pull request as any change to hosting, providers, environment variables or the deploy
 process, and change the "last checked" date at the top when you verify it against the dashboards.
