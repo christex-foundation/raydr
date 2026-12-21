@@ -23,7 +23,10 @@ export function createAdminOverviewService({ uow, clock }: { uow: UnitOfWork; cl
         months.map((month) => ({ month, n: dates.filter((d) => d?.toISOString().startsWith(month)).length }));
       const checked = m.products.filter((p) => p.assessmentRuns.length);
       const days = checked
-        .map((p) => (p.assessmentRuns[0]!.completedAt!.getTime() - p.createdAt.getTime()) / 86400_000)
+        // Imported or seeded companies can have a check older than the company row: count that as day 0.
+        .map(
+          (p) => Math.max(0, p.assessmentRuns[0]!.completedAt!.getTime() - p.createdAt.getTime()) / 86400_000,
+        )
         .sort((a, b) => a - b);
       const done = m.milestones.reduce((a, x) => a + x._count._all, 0);
       return {
