@@ -1599,6 +1599,8 @@
         "LOW": "Low priority"
       },
       "aiNote": "Drafted with AI from this product’s readiness gaps. The evidence list comes from the DPG Standard itself.",
+      "milestone": "Part of the milestone",
+      "milestoneDone": "Done when",
       "why": "Why it matters",
       "reference": "DPG Standard reference: {ref}",
       "change": "What to change",
