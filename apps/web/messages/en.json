@@ -1609,6 +1609,8 @@
       "evidence": "Evidence a reviewer will look for",
       "help": "Work on this",
       "notOpen": "This task is no longer open for requests.",
+      "yours": "This task is yours. Start it and hand in your work from",
+      "yoursLink": "My tasks on your profile",
       "skills": "Skills",
       "github": "On GitHub",
       "issue": "{repo} issue #{n}",
