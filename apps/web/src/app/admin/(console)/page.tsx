@@ -187,7 +187,9 @@ export default async function AdminHome() {
                     {format.relativeTime(r.createdAt)}
                   </span>
                   <p className="min-w-0 flex-1">
-                    <span className="font-medium">{r.actor ?? t('system')}</span>{' '}
+                    <span className="font-medium">
+                      {r.actor ?? (r.actorKind === 'USER' ? t('someone') : t('system'))}
+                    </span>{' '}
                     {t.has(`actions.${r.action.replaceAll('.', '_')}`) ? (
                       <span className="text-muted-foreground">
                         {t(`actions.${r.action.replaceAll('.', '_')}`)}
