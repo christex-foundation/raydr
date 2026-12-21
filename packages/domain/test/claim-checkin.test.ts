@@ -196,3 +196,29 @@ describe('check-ins on claimed tasks (#114)', () => {
     });
   });
 });
+
+describe('task notices for the team (#255)', () => {
+  it('link straight to the task row on the roadmap', async () => {
+    const { id: projectId } = await h.prisma.project.create({
+      data: {
+        slug: 'notice-link',
+        name: 'Notice Link',
+        state: 'APPROVED',
+        ownerUserId: owner.userId,
+        members: { create: { userId: owner.userId, role: 'OWNER' } },
+      },
+    });
+    const t = await createTaskService({ uow: h.uow, clock: h.clock }).create(owner, projectId, {
+      title: 'Fix it',
+    });
+    await notes().handle('task.assignment_requested', 'req-1', {
+      taskId: t.id,
+      projectId,
+      userId: dev.userId,
+    });
+    const n = await h.prisma.notification.findFirstOrThrow({
+      where: { type: 'task.assignment_requested', recipientUserId: owner.userId },
+    });
+    expect(n.link).toBe(`/workspace/projects/${projectId}/roadmap#t-${t.id}`);
+  });
+});

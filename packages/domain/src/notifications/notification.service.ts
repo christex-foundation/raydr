@@ -552,7 +552,10 @@ export function createNotificationService({
       const projectId = p.projectId as string | undefined;
       const team = projectId ? await maintainers(projectId) : null;
       const name = team?.project?.name ?? 'Your company';
-      const taskLink = projectId ? `/workspace/projects/${projectId}/roadmap` : '/workspace';
+      // Straight to the task's row, where the request or hand-in waits (#255).
+      const taskLink = projectId
+        ? `/workspace/projects/${projectId}/roadmap${p.taskId ? `#t-${p.taskId as string}` : ''}`
+        : '/workspace';
       switch (event) {
         case 'assessment.updated': {
           const { readiness, previousReadiness, targetRules, runId } = p as {
