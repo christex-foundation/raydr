@@ -5,7 +5,6 @@ import { getTranslations } from 'next-intl/server';
 import { MARKS, signInProviders } from '@/components/brand/provider-marks';
 import { MorsePattern } from '@/components/brand/morse-pattern';
 import { SubmitButton } from '@/components/submit-button';
-import { Button } from '@/components/ui/button';
 import { currentActor } from '@/server/actor';
 import { signIn } from '@/server/auth';
 import { getContainer } from '@/server/container';
