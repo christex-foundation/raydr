@@ -107,8 +107,8 @@ export const EmailEventBody = z.object({
 });
 
 export const ReportBody = z.object({
-  targetType: z.enum(['PROJECT', 'CONTRIBUTOR', 'COMMENT']),
-  /** The project's slug, the contributor's handle, or the comment's id (shown on the page). */
+  targetType: z.enum(['PROJECT', 'CONTRIBUTOR', 'COMMENT', 'TASK']),
+  /** The project's slug, the contributor's handle, or the comment's or task's id (shown on the page). */
   targetId: z.string().trim().min(1).max(80),
   reason: z.enum(['spam', 'harassment', 'misleading', 'illegal', 'privacy', 'other']),
   details: z.string().trim().max(2000).optional(),

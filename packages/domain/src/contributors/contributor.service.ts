@@ -68,6 +68,15 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
         return { saved: on };
       });
     },
+    /** "Not for me" on a recommended task (#123): it stops being recommended to this person. */
+    async dismissTask(actor: Actor, taskId: string, on: boolean) {
+      const by = userId(actor);
+      return uow.run(async (r) => {
+        if (on && !(await r.contributors.publicTask(taskId))) throw new NotFoundError('task.not_found');
+        await (on ? r.contributors.dismissTask(by, taskId) : r.contributors.undismissTask(by, taskId));
+        return { dismissed: on };
+      });
+    },
     /** The companies someone follows and the tasks they saved (#111). */
     async following(actor: Actor) {
       const by = userId(actor);
