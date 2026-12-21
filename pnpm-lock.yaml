@@ -502,8 +502,8 @@ importers:
         specifier: 6.1.1
         version: 6.1.1
       nodemailer:
-        specifier: 10.6.3
-        version: 10.6.3
+        specifier: 10.6.4
+        version: 10.6.4
       octokit:
         specifier: 5.0.7
         version: 5.0.7
@@ -4342,8 +4342,8 @@ packages:
     resolution: {integrity: sha512-qgSZT38oj+YV4qyFmdPQEGRFQRP1l8a0wccOECrcrdGl9KldZlCXrEz7uOviThiOWR1KyqiQYeLrf7M9xRi1bg==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.3:
-    resolution: {integrity: sha512-Dv3Q5hYfKOhVzrs6NeJDJm29wurE9pgoVLu7u/o7yvyRQxh1TFTVMPmBtgAZA7SS3SP2nC3RcwMf7vgxlyc21g==}
+  nodemailer@10.6.4:
+    resolution: {integrity: sha512-uyC6SAynzDI8ANWhtOHb0crABGYgcCGXDLaavYYIH/NqL8upzRfAL/SW8LXPPx93JVFAqKMV6TFTPTc1HfRvxQ==}
     engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
@@ -9330,7 +9330,7 @@ snapshots:
 
   node-releases@2.0.67: {}
 
-  nodemailer@10.6.3: {}
+  nodemailer@10.6.4: {}
 
   normalize-path@3.0.0: {}
 
