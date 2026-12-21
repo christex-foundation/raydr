@@ -307,6 +307,15 @@ enum ProjectState {
   ARCHIVED
 }
 
+/// Kinds of help an owner can ask for on the public page (#93).
+enum SupportKind {
+  FUNDING
+  MAINTAINERS
+  DESIGN
+  TRANSLATION
+  OTHER
+}
+
 enum ProjectVisibility {
   PUBLIC
   UNLISTED
@@ -350,6 +359,10 @@ model Project {
   license                String?
   /// Does the owner plan to apply to the DPG Registry? Null = not answered, treated as no.
   dpgIntent              Boolean?
+  /// What help the owner says the project needs now (#93). Empty = not asking.
+  supportNeeds           SupportKind[]              @default([])
+  /// Optional short note with the ask, shown publicly beside it.
+  supportNote            String?
   /// { website?, docs?, demo?, source? }
   links                  Json                       @default("{}")
   /// { email?: boolean, githubIssues?: boolean }

@@ -3454,5 +3454,24 @@
     "undo": "Undo",
     "emptyTitle": "Nothing saved or followed yet",
     "emptyBody": "Save a task to come back to it, or follow a company to hear when it adds tasks or reaches a milestone."
+  },
+  "Support": {
+    "title": "Needs support",
+    "help": "Tell people what help your company needs. It goes on your public page.",
+    "on": "You're asking for help.",
+    "off": "You aren't asking for help right now.",
+    "kindsLabel": "What help do you need?",
+    "kinds": {
+      "FUNDING": "Funding",
+      "MAINTAINERS": "People to help run it",
+      "DESIGN": "Design",
+      "TRANSLATION": "Translation",
+      "OTHER": "Something else"
+    },
+    "noteLabel": "A short note (optional)",
+    "noteHelp": "Say what exactly you need, in a sentence or two. Everyone can read it.",
+    "save": "Save",
+    "saved": "Saved.",
+    "savedOff": "Saved. You're no longer asking for help."
   }
 }

@@ -1,4 +1,5 @@
 import { projectInviteEmail } from '../notifications/email-templates';
+import type { SupportKind } from '@pipeline/contracts';
 import type { ProjectDraftFields, ProjectRow, Repositories, UnitOfWork } from '@pipeline/db';
 import { authorize } from '../authz/guard';
 import type { AuthzContext } from '../authz/resolve';
@@ -194,6 +195,25 @@ export function createProjectService({ uow, clock, tokens, email, appUrl }: Deps
         const a = await r.projects.addAttestation(projectId, userId, textVersion);
         await record(r, actor, 'project.attest', projectId, meta, { textVersion });
         return a;
+      });
+    },
+
+    /** Owners and maintainers say what help the project needs; no kinds turns the ask off (#93). */
+    async setSupport(
+      actor: Actor,
+      projectId: string,
+      input: { kinds: SupportKind[]; note?: string | null },
+      meta?: RequestMeta,
+    ) {
+      const kinds = [...new Set(input.kinds)];
+      // A note only means something next to an ask.
+      const note = (kinds.length && input.note?.trim()) || null;
+      return uow.run(async (r) => {
+        const { ctx } = await loadProjectForAuthz(r, actor, projectId, clock.now());
+        authorize(actor, 'project.edit', ctx, { hideAs: 'not_found', notFoundCode: 'project.not_found' });
+        await r.projects.setSupport(projectId, kinds, note);
+        await record(r, actor, 'project.support', projectId, meta, { kinds });
+        return { kinds, note };
       });
     },
 

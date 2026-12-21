@@ -1,5 +1,5 @@
 import type { DbClient } from '../client';
-import type { Prisma, ProjectRole, ProjectState } from '../generated/prisma/client';
+import type { Prisma, ProjectRole, ProjectState, SupportKind } from '../generated/prisma/client';
 
 const full = {
   id: true,
@@ -12,6 +12,8 @@ const full = {
   maturity: true,
   license: true,
   dpgIntent: true,
+  supportNeeds: true,
+  supportNote: true,
   links: true,
   contactPreferences: true,
   state: true,
@@ -69,6 +71,8 @@ export function createProjectRepository(db: DbClient) {
           data: { ...data, revision: { increment: 1 } },
         })
       ).count === 1,
+    setSupport: (id: string, supportNeeds: SupportKind[], supportNote: string | null) =>
+      db.project.update({ where: { id }, data: { supportNeeds, supportNote }, select: { id: true } }),
     setDpgIntent: (id: string, dpgIntent: boolean) =>
       db.project.update({ where: { id }, data: { dpgIntent }, select: { id: true } }),
     replaceSdgs: async (projectId: string, sdgs: { sdgId: number; rationale?: string | null }[]) => {
