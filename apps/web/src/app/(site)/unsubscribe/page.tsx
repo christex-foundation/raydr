@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Button } from '@/components/ui/button';
+import { SubmitButton } from '@/components/submit-button';
 import { getContainer } from '@/server/container';
 import { PRIVATE } from '@/lib/seo';
 import { Notice, noticeBody, noticeLink } from '../notice';
@@ -18,12 +18,17 @@ export default async function UnsubscribePage({
   const t = await getTranslations('Unsubscribe');
   async function confirm() {
     'use server';
-    if (token)
-      await getContainer()
+    const ok =
+      !!token &&
+      (await getContainer()
         .services.notifications.unsubscribe(token)
-        .catch(() => undefined);
+        .then(
+          () => true,
+          () => false,
+        ));
     const { redirect } = await import('next/navigation');
-    redirect('/unsubscribe?done=1');
+    // Without a token the page shows its "this link does not work" state: never claim success that didn't happen.
+    redirect(ok ? '/unsubscribe?done=1' : '/unsubscribe');
   }
   const manage = (
     <p className="mt-6">
@@ -50,9 +55,9 @@ export default async function UnsubscribePage({
     <Notice title={t('title')}>
       <p className={noticeBody}>{t('help')}</p>
       <form action={confirm} className="mt-7">
-        <Button type="submit" size="lg" className="h-11 w-full">
+        <SubmitButton size="lg" className="h-11 w-full" pendingLabel={t('working')}>
           {t('confirm')}
-        </Button>
+        </SubmitButton>
       </form>
       {manage}
     </Notice>

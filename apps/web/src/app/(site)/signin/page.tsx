@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { MARKS, signInProviders } from '@/components/brand/provider-marks';
 import { MorsePattern } from '@/components/brand/morse-pattern';
+import { SubmitButton } from '@/components/submit-button';
 import { Button } from '@/components/ui/button';
 import { currentActor } from '@/server/actor';
 import { signIn } from '@/server/auth';
@@ -113,10 +114,15 @@ export default async function SignIn({
                         await signIn(p.id, { redirectTo });
                       }}
                     >
-                      <Button type="submit" variant="outline" size="lg" className="h-11 w-full gap-2.5">
+                      <SubmitButton
+                        variant="outline"
+                        size="lg"
+                        className="h-11 w-full gap-2.5"
+                        pendingLabel={t('working')}
+                      >
                         {MARKS[p.id]}
                         {p.label}
-                      </Button>
+                      </SubmitButton>
                     </form>
                   ))}
                 </div>
@@ -148,9 +154,9 @@ export default async function SignIn({
                   placeholder="you@example.org"
                   className="field h-11 w-full"
                 />
-                <Button type="submit" size="lg" className="h-11 w-full">
+                <SubmitButton size="lg" className="h-11 w-full" pendingLabel={t('working')}>
                   {t('sendLink')}
-                </Button>
+                </SubmitButton>
               </form>
               <p className="mt-6 text-xs leading-5 text-muted-foreground">
                 {t.rich('terms', { terms: link('/terms'), guidelines: link('/guidelines') })}{' '}
