@@ -1,5 +1,5 @@
 import { PROJECT_CATEGORIES } from '@pipeline/contracts';
-import { PublicProjectsQuery } from '@pipeline/contracts';
+import { PublicProjectsQuery, SupportKindEnum } from '@pipeline/contracts';
 import { ANONYMOUS } from '@pipeline/domain';
 import Link from 'next/link';
 import { getFormatter, getTranslations } from 'next-intl/server';
@@ -22,6 +22,8 @@ const READINESS = {
   '78': { readinessMin: 78 },
   '100': { readinessMin: 100 },
 } as const;
+
+const SUPPORT_KINDS = SupportKindEnum.options;
 
 export default async function Explore({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   const t = await getTranslations('Public');
@@ -121,6 +123,18 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
                   </option>
                 ),
               )}
+            </select>
+          </label>
+          <label className={label}>
+            {t('supportFilter')}
+            <select name="support" defaultValue={q.support ?? ''} className="field w-full sm:w-auto">
+              <option value="">{t('any')}</option>
+              <option value="ANY">{t('supportAnyKind')}</option>
+              {SUPPORT_KINDS.map((k) => (
+                <option key={k} value={k}>
+                  {t(`supportKinds.${k}`)}
+                </option>
+              ))}
             </select>
           </label>
           {ready !== 'any' && ready in READINESS && <input type="hidden" name="ready" value={ready} />}

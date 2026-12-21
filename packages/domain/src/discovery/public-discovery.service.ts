@@ -49,6 +49,7 @@ export function createPublicDiscoveryService({
       category?: string;
       readinessMin?: number;
       readinessMax?: number;
+      support?: string;
       ownerUserId?: string;
       ownerOrgId?: string;
       sort?: PublicSort;

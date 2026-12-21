@@ -236,6 +236,17 @@ export default async function ProjectProfile({ params }: { params: Promise<{ slu
                 {t('helpTitle')}
               </h2>
               <p className="mt-2 text-ink-2">{t('helpBody')}</p>
+              {/* The owner's own ask (#94): what kind of help, in their words. */}
+              {p.supportNeeds.length > 0 && (
+                <div className="mt-5 space-y-2 border-l-2 border-primary pl-4">
+                  <p className="font-medium">
+                    {t('supportAsked', {
+                      kinds: format.list(p.supportNeeds.map((k) => t(`supportKinds.${k}`))),
+                    })}
+                  </p>
+                  {p.supportNote && <p className="whitespace-pre-wrap text-ink-2">{p.supportNote}</p>}
+                </div>
+              )}
             </div>
             <Link href={`/tasks?project=${p.slug}`} className={buttonVariants({ size: 'lg' })}>
               {t('helpCta')}
