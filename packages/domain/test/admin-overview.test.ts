@@ -127,4 +127,82 @@ describe('admin overview', () => {
     expect(m.dpgReady.find((x) => x.month === month)?.n).toBeGreaterThanOrEqual(1);
     expect(m.dpgReady).toHaveLength(6);
   });
+
+  it('retention: accepted work by month, activation, return rates since tracking began, reviews and email (#125)', async () => {
+    const now = h.clock.now();
+    const DAY = 86400_000;
+    const ago = (d: number) => new Date(now.getTime() - d * DAY);
+    const owner = await h.user('r-owner@example.org');
+    const dev = await h.user('r-dev@example.org');
+    const project = await h.prisma.project.create({
+      data: { slug: 'r-live', name: 'R', state: 'APPROVED', ownerUserId: owner.userId },
+    });
+    await h.prisma.contributorProfile.create({
+      data: { userId: dev.userId, handle: 'r-dev', createdAt: ago(40) },
+    });
+    // Tracking began before the developer joined; they came back on day 8 but not a month later.
+    await h.prisma.activeDay.createMany({
+      data: [
+        { userId: owner.userId, day: ago(60) },
+        { userId: dev.userId, day: ago(32) },
+      ],
+    });
+    const task = (title: string) =>
+      h.prisma.task.create({
+        data: { projectId: project.id, title, state: 'ACCEPTED', source: 'MAINTAINER' },
+      });
+    const t1 = await task('One');
+    const t2 = await task('Two');
+    for (const [t, submitted, verified] of [
+      [t1, ago(35), ago(34)],
+      [t2, ago(10), ago(9)],
+    ] as const) {
+      await h.prisma.taskAssignment.create({
+        data: {
+          taskId: t.id,
+          userId: dev.userId,
+          status: 'APPROVED',
+          createdAt: ago(38),
+          submittedAt: submitted,
+        },
+      });
+      await h.prisma.contribution.create({
+        data: {
+          projectId: project.id,
+          taskId: t.id,
+          contributorUserId: dev.userId,
+          type: 'DOCS',
+          title: t.title,
+          status: 'VERIFIED',
+          verifiedAt: verified,
+        },
+      });
+    }
+    await h.prisma.emailDelivery.createMany({
+      data: [
+        { key: 'r1', toAddress: 'x@example.org', subject: 's', status: 'SENT', createdAt: ago(1) },
+        { key: 'r2', toAddress: 'y@example.org', subject: 's', status: 'BOUNCED', createdAt: ago(1) },
+      ],
+    });
+    await h.prisma.notificationPreference.create({
+      data: { userId: dev.userId, type: 'task.update', email: 'NEVER' },
+    });
+
+    const svc = createAdminOverviewService({ uow: h.uow, clock: h.clock });
+    const admin = await h.user('r-admin@example.org', ['ADMIN']);
+    await expect(svc.retention(owner)).rejects.toMatchObject({ kind: 'FORBIDDEN' });
+    const r = await svc.retention({ ...admin, elevatedUntil: new Date(now.getTime() + 600_000) });
+    expect(r.northStar).toHaveLength(6);
+    expect(r.northStar.reduce((a, m) => a + m.n, 0)).toBe(2); // one person, in two different months
+    expect(r.submittedIn14).toEqual({ n: 1, total: 1 });
+    expect(r.acceptedIn30).toEqual({ n: 1, total: 1 });
+    expect(r.day7).toEqual({ n: 1, total: 1 });
+    expect(r.day30).toEqual({ n: 0, total: 1 });
+    expect(r.repeat).toEqual({ n: 1, total: 1 });
+    expect(r.reviewHours).toEqual({ median: 24, p90: 24, n: 2 });
+    expect(r.completion).toEqual({ n: 2, total: 2 });
+    expect(r.activeProjects.n).toBeGreaterThanOrEqual(1);
+    expect(r.email).toMatchObject({ sent: 1, bounced: 1, optedOut: 1 });
+    expect(JSON.stringify(r)).not.toContain('@example.org');
+  });
 });
