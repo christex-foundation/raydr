@@ -48,6 +48,11 @@ export function createUserRepository(db: DbClient) {
           data: { workspaceTourPending: false },
         })
       ).count === 1,
+    hasTour: async (userId: string, tourKey: string) =>
+      !!(await db.userTour.findUnique({
+        where: { userId_tourKey: { userId, tourKey } },
+        select: { userId: true },
+      })),
     claimTour: async (userId: string, tourKey: string) =>
       (await db.userTour.createMany({ data: [{ userId, tourKey }], skipDuplicates: true })).count === 1,
     upsertProfile: (userId: string, patch: ProfilePatch) =>

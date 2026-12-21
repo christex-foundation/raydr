@@ -112,6 +112,16 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
       };
     },
 
+    /** The first-session setup (#120) is offered until it is saved or skipped, and never to someone with a profile. */
+    async needsSetup(actor: Actor) {
+      if (actor.kind !== 'user') return false;
+      const [seen, profile] = await Promise.all([
+        uow.read.users.hasTour(actor.userId, 'contributor.setup'),
+        uow.read.contributors.findProfile(actor.userId),
+      ]);
+      return !seen && !profile;
+    },
+
     async updateMine(actor: Actor, input: ProfileInput, meta?: RequestMeta) {
       const id = userId(actor);
       const handle = input.handle.toLowerCase();
