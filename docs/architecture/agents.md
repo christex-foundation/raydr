@@ -31,5 +31,5 @@ is advisory. It drafts, explains or recommends; a person makes the decision.
 | Assistant | `project-assistant` | P2.8 | Answers a maintainer's questions from the project's own assessment and roadmap, with refs. |
 | Demo | `summarizer` | P0.6 | Structured draft plus human approval with suspend/resume. Not a product agent; shown as "Demo summary" in admin. |
 
-The admin console's AI agents page lists all ten. The diagrams in `stack-diagram/` show the five areas plus the
+The admin console's AI agents page lists all ten. The diagrams in `stack-diagram/` show the six areas plus the
 assistant; `userflow` draws one box per product agent.
