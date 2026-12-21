@@ -88,6 +88,15 @@ export function createTaskDiscoveryService({
         complexity: t.complexity,
         createdAt: t.createdAt,
         indicators: t.indicators,
+        // The goal a task serves: the context a title-only task otherwise lacks (#245).
+        milestone:
+          t.roadmapMilestone && !t.roadmapMilestone.isPrivate
+            ? {
+                title: t.roadmapMilestone.title,
+                why: text(t.roadmapMilestone.why),
+                doneWhen: text(t.roadmapMilestone.playbookEntry?.doneWhen),
+              }
+            : null,
         project: t.project,
         // Outsiders can't see a private repository: the team invites whoever they approve (#179).
         privateCode: t.hasPrivateRepo,

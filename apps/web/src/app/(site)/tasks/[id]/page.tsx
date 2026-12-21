@@ -85,6 +85,20 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
               {td('aiNote')}
             </p>
           )}
+          {task.milestone && (
+            <div className="mt-6 max-w-[60ch] border-l-2 border-signal pl-4 text-sm">
+              <p className="text-muted-foreground">
+                {td('milestone')}: <span className="font-medium text-foreground">{task.milestone.title}</span>
+              </p>
+              {task.milestone.why && <p className="mt-2 text-ink-2">{task.milestone.why}</p>}
+              {task.milestone.doneWhen && (
+                <p className="mt-2 text-ink-2">
+                  <span className="text-muted-foreground">{td('milestoneDone')}:</span>{' '}
+                  {task.milestone.doneWhen}
+                </p>
+              )}
+            </div>
+          )}
         </header>
 
         {/* The one action, with the facts a contributor weighs before asking. */}

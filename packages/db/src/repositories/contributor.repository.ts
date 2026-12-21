@@ -482,6 +482,14 @@ export function createContributorRepository(db: DbClient) {
           githubIssueRepositoryId: true,
           githubPrNumbers: true,
           indicators: { select: { ruleId: true, indicator: true } },
+          roadmapMilestone: {
+            select: {
+              title: true,
+              why: true,
+              isPrivate: true,
+              playbookEntry: { select: { doneWhen: true } },
+            },
+          },
           project: {
             select: {
               name: true,

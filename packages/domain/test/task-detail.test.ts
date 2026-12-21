@@ -84,3 +84,41 @@ describe('public task page', () => {
       await expect(svc.detail(t.id)).rejects.toMatchObject({ code: 'task.not_found' });
   });
 });
+
+describe('the milestone a task serves (#245)', () => {
+  it('shows its goal and done-when on the public page, but never a private milestone', async () => {
+    const t = await setup();
+    const entry = await h.prisma.playbookEntry.create({
+      data: {
+        key: 'one-job',
+        stage: 'MVP',
+        area: 'PRODUCT',
+        title: 'Build the one thing',
+        why: 'One job done well gets used.',
+        doneWhen: 'A new user can do that job end to end.',
+      },
+    });
+    const roadmap = await h.prisma.roadmap.create({
+      data: { projectId: t.projectId, stage: 'MVP', title: 'MVP', position: 0 },
+    });
+    const milestone = await h.prisma.roadmapMilestone.create({
+      data: {
+        roadmapId: roadmap.id,
+        title: 'Build the one thing',
+        why: 'One job done well gets used.',
+        area: 'PRODUCT',
+        position: 0,
+        playbookEntryId: entry.id,
+      },
+    });
+    await h.prisma.task.update({ where: { id: t.id }, data: { roadmapMilestoneId: milestone.id } });
+    const discovery = createTaskDiscoveryService({ uow: h.uow });
+    expect((await discovery.detail(t.id)).milestone).toEqual({
+      title: 'Build the one thing',
+      why: 'One job done well gets used.',
+      doneWhen: 'A new user can do that job end to end.',
+    });
+    await h.prisma.roadmapMilestone.update({ where: { id: milestone.id }, data: { isPrivate: true } });
+    expect((await discovery.detail(t.id)).milestone).toBeNull();
+  });
+});
