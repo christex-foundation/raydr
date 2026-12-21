@@ -127,7 +127,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
                 ) : !task.open ? (
                   <p className="text-sm text-muted-foreground">{td('notOpen')}</p>
                 ) : actor.kind === 'user' ? (
-                  <RequestTask taskId={task.id} />
+                  <RequestTask taskId={task.id} prominent />
                 ) : (
                   <Link
                     href={`/signin?callbackUrl=/tasks/${task.id}`}
