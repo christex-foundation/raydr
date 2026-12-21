@@ -82,6 +82,7 @@ export function createAdmissionService({ uow, clock, screener }: Deps) {
           !project.summary && 'summary',
           !project.problem && 'problem',
           !project.category && 'category',
+          project.dpgIntent && !project.sdgs.length && 'sdgs',
         ].filter(Boolean);
         if (missing.length) throw new ValidationError('project.incomplete', { missing });
         const attestation = await r.projects.latestAttestation(projectId);
