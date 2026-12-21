@@ -3,11 +3,13 @@
 import { COMPANY_PATHS, COMPANY_SECTORS, ROADMAP_STAGES } from '@pipeline/contracts';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
+import { SaveBar, useLeaveWarning } from '@/components/save-bar';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import { messageReader } from '@/lib/messages';
-import { useAction } from '@/lib/use-action';
+import { useAdminAction } from '../use-admin-action';
 import { area as areaClass, label as labelClass } from '../classes';
 
 const AREAS = ['PRODUCT', 'CUSTOMERS', 'BUSINESS', 'LEGAL', 'MONEY', 'TEAM'] as const;
@@ -74,7 +76,7 @@ export function EntryForm({
 }) {
   const t = messageReader(messages);
   const router = useRouter();
-  const { run, busy, error } = useAction();
+  const { run, busy, error, stepUp } = useAdminAction();
   const [saved, setSaved] = useState(false);
   const [f, setF] = useState({
     ...initial,
@@ -85,8 +87,11 @@ export function EntryForm({
     dueDay: initial.dueDay?.toString() ?? '',
     dueMonth: initial.dueMonth?.toString() ?? '',
   });
+  const [dirty, setDirty] = useState(false);
+  useLeaveWarning(dirty);
   const set = (k: keyof typeof f, v: unknown) => {
     setSaved(false);
+    setDirty(true);
     setF((x) => ({ ...x, [k]: v }));
   };
   const toggle = (k: 'sectors' | 'paths', v: string) =>
@@ -161,132 +166,138 @@ export function EntryForm({
   );
 
   return (
-    <form
-      className="space-y-5 p-5"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const { key, ...rest } = f;
-        const body = {
-          ...rest,
-          countries: f.countries
-            .split(/[\s,]+/)
-            .filter(Boolean)
-            .map((c) => c.toUpperCase()),
-          suggestedTasks: f.suggestedTasks
-            .split('\n')
-            .map((x) => x.trim())
-            .filter(Boolean),
-          metricLabel: f.completion === 'METRIC' ? f.metricLabel || null : null,
-          metricTarget: f.completion === 'METRIC' && f.metricTarget ? Number(f.metricTarget) : null,
-          repeatEvery: f.repeatEvery || null,
-          dueDay: f.repeatEvery && f.dueDay ? Number(f.dueDay) : null,
-          dueMonth: f.repeatEvery && f.repeatEvery !== 'MONTHLY' && f.dueMonth ? Number(f.dueMonth) : null,
-          sourceUrl: f.sourceUrl || null,
-          reviewedBy: f.reviewedBy || null,
-        };
-        void run(async () => {
-          if (id) {
-            await api(`/api/v1/admin/playbook/${id}`, { method: 'PATCH', body });
-            setSaved(true);
-          } else {
-            const made = await api<{ id: string }>('/api/v1/admin/playbook', {
-              method: 'POST',
-              body: { ...body, key },
-            });
-            router.push(`/admin/playbook/${made.id}`);
-          }
-        });
-      }}
-    >
-      {!id && input('key', t('help.key'))}
-      {input('title')}
-      {text('why')}
-      <div className="grid gap-5 sm:grid-cols-3">
-        {select('stage', ROADMAP_STAGES, 'stages')}
-        {select('area', AREAS, 'areas')}
-        {select('completion', COMPLETIONS, 'completions')}
-      </div>
-      {f.area === 'LEGAL' && <p className="text-sm text-warn">{t('help.legal')}</p>}
-      {f.completion === 'METRIC' && (
-        <div className="grid gap-5 sm:grid-cols-2">
-          {input('metricLabel')}
-          <label className={labelClass}>
-            {t('fields.metricTarget')}
-            <input
-              type="number"
-              min={1}
-              value={f.metricTarget}
-              onChange={(e) => set('metricTarget', e.target.value)}
-              className="field mt-2 w-full font-normal"
-            />
-          </label>
+    <>
+      <form
+        className="space-y-5 p-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const { key, ...rest } = f;
+          const body = {
+            ...rest,
+            countries: f.countries
+              .split(/[\s,]+/)
+              .filter(Boolean)
+              .map((c) => c.toUpperCase()),
+            suggestedTasks: f.suggestedTasks
+              .split('\n')
+              .map((x) => x.trim())
+              .filter(Boolean),
+            metricLabel: f.completion === 'METRIC' ? f.metricLabel || null : null,
+            metricTarget: f.completion === 'METRIC' && f.metricTarget ? Number(f.metricTarget) : null,
+            repeatEvery: f.repeatEvery || null,
+            dueDay: f.repeatEvery && f.dueDay ? Number(f.dueDay) : null,
+            dueMonth: f.repeatEvery && f.repeatEvery !== 'MONTHLY' && f.dueMonth ? Number(f.dueMonth) : null,
+            sourceUrl: f.sourceUrl || null,
+            reviewedBy: f.reviewedBy || null,
+          };
+          void run(async () => {
+            if (id) {
+              await api(`/api/v1/admin/playbook/${id}`, { method: 'PATCH', body });
+              setSaved(true);
+              setDirty(false);
+            } else {
+              const made = await api<{ id: string }>('/api/v1/admin/playbook', {
+                method: 'POST',
+                body: { ...body, key },
+              });
+              setDirty(false);
+              router.push(`/admin/playbook/${made.id}`);
+            }
+          });
+        }}
+      >
+        {!id && input('key', t('help.key'))}
+        {input('title')}
+        {text('why')}
+        <div className="grid gap-5 sm:grid-cols-3">
+          {select('stage', ROADMAP_STAGES, 'stages')}
+          {select('area', AREAS, 'areas')}
+          {select('completion', COMPLETIONS, 'completions')}
         </div>
-      )}
-      <div className="grid gap-5 sm:grid-cols-3">
-        <label className={labelClass}>
-          {t('fields.repeatEvery')}
-          <select
-            value={f.repeatEvery}
-            onChange={(e) => set('repeatEvery', e.target.value)}
-            className="field mt-2 w-full font-normal"
-          >
-            {['', 'MONTHLY', 'QUARTERLY', 'YEARLY'].map((r) => (
-              <option key={r} value={r}>
-                {t(`repeats.${r || 'NONE'}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        {f.repeatEvery && (
-          <label className={labelClass}>
-            {t('fields.dueDay')}
-            <input
-              type="number"
-              min={1}
-              max={28}
-              value={f.dueDay}
-              onChange={(e) => set('dueDay', e.target.value)}
-              className="field mt-2 w-full font-normal"
-            />
-          </label>
+        {f.area === 'LEGAL' && <p className="text-sm text-warn">{t('help.legal')}</p>}
+        {f.completion === 'METRIC' && (
+          <div className="grid gap-5 sm:grid-cols-2">
+            {input('metricLabel')}
+            <label className={labelClass}>
+              {t('fields.metricTarget')}
+              <input
+                type="number"
+                min={1}
+                value={f.metricTarget}
+                onChange={(e) => set('metricTarget', e.target.value)}
+                className="field mt-2 w-full font-normal"
+              />
+            </label>
+          </div>
         )}
-        {f.repeatEvery && f.repeatEvery !== 'MONTHLY' && (
+        <div className="grid gap-5 sm:grid-cols-3">
           <label className={labelClass}>
-            {t('fields.dueMonth')}
-            <input
-              type="number"
-              min={1}
-              max={12}
-              value={f.dueMonth}
-              onChange={(e) => set('dueMonth', e.target.value)}
+            {t('fields.repeatEvery')}
+            <select
+              value={f.repeatEvery}
+              onChange={(e) => set('repeatEvery', e.target.value)}
               className="field mt-2 w-full font-normal"
-            />
+            >
+              {['', 'MONTHLY', 'QUARTERLY', 'YEARLY'].map((r) => (
+                <option key={r} value={r}>
+                  {t(`repeats.${r || 'NONE'}`)}
+                </option>
+              ))}
+            </select>
           </label>
-        )}
-      </div>
-      {f.repeatEvery && <p className="text-sm text-muted-foreground">{t('help.repeat')}</p>}
-      {text('doneWhen')}
-      {text('evidenceNeeded')}
-      {text('suggestedTasks', t('help.tasks'))}
-      {input('countries', t('help.countries'))}
-      {checks('sectors', COMPANY_SECTORS)}
-      {checks('paths', COMPANY_PATHS)}
-      <div className="grid gap-5 sm:grid-cols-2">
-        {input('sourceUrl')}
-        {input('reviewedBy')}
-        {date('reviewedAt')}
-        {date('recheckAt')}
-      </div>
-      <FormError code={error} />
-      <div className="flex items-center gap-3">
-        <Button type="submit" disabled={busy}>
-          {id ? t('save') : t('create')}
-        </Button>
-        <span role="status" className="text-sm text-muted-foreground">
-          {saved ? t('saved') : ''}
-        </span>
-      </div>
-    </form>
+          {f.repeatEvery && (
+            <label className={labelClass}>
+              {t('fields.dueDay')}
+              <input
+                type="number"
+                min={1}
+                max={28}
+                value={f.dueDay}
+                onChange={(e) => set('dueDay', e.target.value)}
+                className="field mt-2 w-full font-normal"
+              />
+            </label>
+          )}
+          {f.repeatEvery && f.repeatEvery !== 'MONTHLY' && (
+            <label className={labelClass}>
+              {t('fields.dueMonth')}
+              <input
+                type="number"
+                min={1}
+                max={12}
+                value={f.dueMonth}
+                onChange={(e) => set('dueMonth', e.target.value)}
+                className="field mt-2 w-full font-normal"
+              />
+            </label>
+          )}
+        </div>
+        {f.repeatEvery && <p className="text-sm text-muted-foreground">{t('help.repeat')}</p>}
+        {text('doneWhen')}
+        {text('evidenceNeeded')}
+        {text('suggestedTasks', t('help.tasks'))}
+        {input('countries', t('help.countries'))}
+        {checks('sectors', COMPANY_SECTORS)}
+        {checks('paths', COMPANY_PATHS)}
+        <div className="grid gap-5 sm:grid-cols-2">
+          {input('sourceUrl')}
+          {input('reviewedBy')}
+          {date('reviewedAt')}
+          {date('recheckAt')}
+        </div>
+        {/* About twenty fields: Save rides at the bottom of the screen instead of waiting below the last one. */}
+        <SaveBar className="-mx-5 -mb-5 rounded-b-card px-5">
+          <Button type="submit" disabled={busy}>
+            {id ? t('save') : t('create')}
+          </Button>
+          <span role="status" className="text-sm text-muted-foreground">
+            {saved ? t('saved') : dirty ? t('unsaved') : ''}
+          </span>
+          <FormError code={error} />
+        </SaveBar>
+      </form>
+      {stepUp}
+    </>
   );
 }
 
@@ -307,7 +318,7 @@ export function EntryActions({
 }) {
   const t = messageReader(messages);
   const router = useRouter();
-  const { run, busy, error } = useAction();
+  const { run, busy, error, stepUp } = useAdminAction();
   const act = (action: 'publish' | 'retire' | 'revise') =>
     void run(async () => {
       const r = await api<{ id: string }>(`/api/v1/admin/playbook/${id}/action`, {
@@ -325,9 +336,15 @@ export function EntryActions({
           </Button>
         )}
         {status === 'PUBLISHED' && (
-          <Button variant="destructive" disabled={busy} onClick={() => act('retire')}>
+          <ConfirmButton
+            variant="destructive"
+            disabled={busy}
+            question={t('retireConfirm')}
+            yes={t('retire')}
+            onConfirm={() => act('retire')}
+          >
             {t('retire')}
-          </Button>
+          </ConfirmButton>
         )}
         {status !== 'DRAFT' && (
           <Button variant="outline" disabled={busy || hasDraft} onClick={() => act('revise')}>
@@ -336,6 +353,7 @@ export function EntryActions({
         )}
       </div>
       <FormError code={error} />
+      {stepUp}
     </div>
   );
 }
