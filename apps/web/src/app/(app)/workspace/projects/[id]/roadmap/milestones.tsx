@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { FormError } from '@/components/form-error';
+import { useLeaveWarning } from '@/components/save-bar';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import { messageReader } from '@/lib/messages';
@@ -247,6 +248,7 @@ export function MilestoneForm({
     : blank;
   const [f, setF] = useState(start);
   const set = (k: keyof typeof blank, v: string | boolean) => setF((x) => ({ ...x, [k]: v }));
+  useLeaveWarning(open && JSON.stringify(f) !== JSON.stringify(start));
   if (!open)
     return (
       <Button
