@@ -193,6 +193,18 @@ export async function Dashboard({
             {previous && current && (
               <p>{t('compare', { before: previous.readiness ?? 0, after: current.readiness ?? 0 })}</p>
             )}
+            {current?.completedAt && (
+              <p>
+                {/* A file download, not a page: a plain link. */}
+                <a
+                  href={`/api/v1/projects/${data.project.id}/assessment/report`}
+                  download
+                  className="text-foreground underline underline-offset-4"
+                >
+                  {t('downloadReport')}
+                </a>
+              </p>
+            )}
           </div>
           {data.dpgIntent === null && canEdit && (
             <p className="text-xs text-muted-foreground">

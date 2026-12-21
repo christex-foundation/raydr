@@ -42,6 +42,7 @@ export * from './assessment/spdx';
 export * from './assessment/checks';
 export * from './assessment/engine';
 export * from './assessment/assessment.service';
+export * from './assessment/report';
 export type * from './ports/assessment-interpreter';
 export * from './discovery/public-discovery.service';
 export * from './owners/owner.service';
