@@ -10,6 +10,71 @@ const day = 86400_000;
 /** Platform-wide counts for the admin dashboard. Read-only; never returns emails or storage keys. */
 export function createAdminOverviewRepository(db: DbClient) {
   return {
+    /** Raw rows for the retention measures (#125). Ids and dates only, no names or emails. */
+    async retention(since: Date, month: Date) {
+      const [
+        profiles,
+        assignments,
+        contributions,
+        firstDay,
+        live,
+        busyTasks,
+        busyContributions,
+        emails,
+        optOuts,
+      ] = await Promise.all([
+        db.contributorProfile.findMany({
+          where: { createdAt: { gte: since } },
+          select: { userId: true, createdAt: true },
+        }),
+        db.taskAssignment.findMany({
+          where: { createdAt: { gte: since } },
+          select: { userId: true, taskId: true, status: true, createdAt: true, submittedAt: true },
+        }),
+        // shortcut: reads every accepted contribution; move to SQL aggregates past tens of thousands.
+        db.contribution.findMany({
+          where: { status: 'VERIFIED', contributorUserId: { not: null } },
+          select: { contributorUserId: true, taskId: true, verifiedAt: true },
+        }),
+        db.activeDay.findFirst({ orderBy: { day: 'asc' }, select: { day: true } }),
+        db.project.count({ where: { state: 'APPROVED' } }),
+        db.task.findMany({
+          where: { updatedAt: { gte: month }, project: { state: 'APPROVED' } },
+          distinct: ['projectId'],
+          select: { projectId: true },
+        }),
+        db.contribution.findMany({
+          where: { verifiedAt: { gte: month }, project: { state: 'APPROVED' } },
+          distinct: ['projectId'],
+          select: { projectId: true },
+        }),
+        db.emailDelivery.groupBy({
+          by: ['status'],
+          where: { createdAt: { gte: month } },
+          _count: { _all: true },
+        }),
+        db.notificationPreference.findMany({
+          where: { email: 'NEVER' },
+          distinct: ['userId'],
+          select: { userId: true },
+        }),
+      ]);
+      const activeDays = await db.activeDay.findMany({
+        where: { day: { gte: since }, userId: { in: profiles.map((p) => p.userId) } },
+        select: { userId: true, day: true },
+      });
+      return {
+        profiles,
+        assignments,
+        contributions,
+        trackingSince: firstDay?.day ?? null,
+        activeDays,
+        live,
+        activeProjects: new Set([...busyTasks, ...busyContributions].map((x) => x.projectId)).size,
+        emails,
+        optOuts: optOuts.length,
+      };
+    },
     /** Raw rows for the success measures (#99); the service turns them into numbers and monthly trends. */
     async measures(since: Date) {
       const [products, stages, milestones, stageMoves, suggested, rechecks, comments, prs, issueTasks] =
