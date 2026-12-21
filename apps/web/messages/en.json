@@ -804,7 +804,9 @@
     "revokeOthersConfirm": "Sign out on every other device?",
     "revokeOthersYes": "Sign them out",
     "tokenRevokeConfirm": "Revoke {name}? Anything using it stops working.",
-    "timezoneHelp": "A region and city, for example Africa/Freetown."
+    "timezoneHelp": "A region and city, for example Africa/Freetown.",
+    "othersSignedOut": "Signed out on your other devices.",
+    "tokenRevoked": "Token revoked."
   },
   "TourControls": {
     "close": "Close tour",
@@ -1134,7 +1136,8 @@
     "publicBody": "Share it with funders and contributors. It shows only what’s public; drafts and private evidence stay here.",
     "publicView": "View public page",
     "updates": "Updates",
-    "removeConfirm": "Remove {name} from this company?"
+    "removeConfirm": "Remove {name} from this company?",
+    "removed": "{name} was removed."
   },
   "Wizard": {
     "title": "Set up your company",
@@ -1410,7 +1413,8 @@
     "transferConfirm": "Make {name} the owner? You stop being the owner.",
     "leaveConfirm": "Leave this organization?",
     "removeConfirm": "Remove {name} from this organization?",
-    "saved": "Saved"
+    "saved": "Saved",
+    "transferred": "{name} is now the owner."
   },
   "Invitation": {
     "accept": "Accept invitation",
@@ -1798,7 +1802,8 @@
       "toWorkspace": "Go to your workspace",
       "editLater": "You can change your skills and interests any time on <link>your profile</link>."
     },
-    "withdrawConfirm": "Withdraw from this task? Someone else can then take it."
+    "withdrawConfirm": "Withdraw from this task? Someone else can then take it.",
+    "withdrawn": "You withdrew from the task."
   },
   "Inbox": {
     "title": "Inbox ({n} unread)",

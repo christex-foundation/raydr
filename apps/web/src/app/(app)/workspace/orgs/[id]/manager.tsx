@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/sonner';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 
@@ -29,7 +30,6 @@ export function OrgManager(props: {
   const owner = props.myRole === 'OWNER';
   const manage = owner || props.myRole === 'ADMIN';
   const base = `/api/v1/orgs/${props.org.id}`;
-  const [saved, setSaved] = useState(false);
 
   if (props.part === 'settings')
     return manage ? (
@@ -48,7 +48,6 @@ export function OrgManager(props: {
           onSubmit={(e) => {
             e.preventDefault();
             const fd = new FormData(e.currentTarget);
-            setSaved(false);
             void run(async () => {
               await api(base, {
                 method: 'PATCH',
@@ -59,7 +58,7 @@ export function OrgManager(props: {
                   description: String(fd.get('description') || '') || null,
                 },
               });
-              setSaved(true);
+              toast.success(t('saved'));
             });
           }}
         >
@@ -106,9 +105,6 @@ export function OrgManager(props: {
             <Button type="submit" disabled={busy}>
               {t('save')}
             </Button>
-            <span role="status" className="text-sm text-success">
-              {saved ? t('saved') : ''}
-            </span>
           </div>
           <FormError code={error} />
         </form>
@@ -168,9 +164,13 @@ export function OrgManager(props: {
                   question={t('transferConfirm', { name: m.name ?? m.email ?? '' })}
                   yes={t('transfer')}
                   onConfirm={() =>
-                    run(() =>
-                      api(`${base}/ownership-transfer`, { method: 'POST', body: { toUserId: m.userId } }),
-                    )
+                    run(async () => {
+                      await api(`${base}/ownership-transfer`, {
+                        method: 'POST',
+                        body: { toUserId: m.userId },
+                      });
+                      toast.success(t('transferred', { name: m.name ?? m.email ?? '' }));
+                    })
                   }
                 >
                   {t('transfer')}

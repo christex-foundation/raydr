@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/sonner';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 import { SettingsRow } from './settings-row';
@@ -67,7 +68,10 @@ export function Members({
                   question={t('removeConfirm', { name: m.name ?? m.email ?? '' })}
                   yes={t('remove')}
                   onConfirm={() =>
-                    run(() => api(`/api/v1/projects/${projectId}/members/${m.userId}`, { method: 'DELETE' }))
+                    run(async () => {
+                      await api(`/api/v1/projects/${projectId}/members/${m.userId}`, { method: 'DELETE' });
+                      toast.success(t('removed', { name: m.name ?? m.email ?? '' }));
+                    })
                   }
                 >
                   {t('remove')}

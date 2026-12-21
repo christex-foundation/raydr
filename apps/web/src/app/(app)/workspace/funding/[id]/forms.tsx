@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { FormError } from '@/components/form-error';
 import { SaveBar, useLeaveWarning } from '@/components/save-bar';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/sonner';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 
@@ -49,7 +50,6 @@ export function Editor({
   );
   const snapshot = JSON.stringify([terms, total, currency, rows]);
   const [baseline, setBaseline] = useState(snapshot);
-  const [saved, setSaved] = useState(false);
   const dirty = snapshot !== baseline;
   useLeaveWarning(dirty);
   const totalMinor = toMinor(total, currency);
@@ -106,7 +106,6 @@ export function Editor({
       onSubmit={(e) => {
         e.preventDefault();
         if (!balanced || !totalMinor) return setError('funding.allocations_mismatch');
-        setSaved(false);
         void run(async () => {
           await api(`/api/v1/funding/${id}/${mode}`, {
             method: 'POST',
@@ -124,7 +123,7 @@ export function Editor({
             },
           });
           setBaseline(snapshot);
-          setSaved(true);
+          toast.success(t('saved'));
         });
       }}
     >
@@ -263,7 +262,7 @@ export function Editor({
           {allocated !== null && totalMinor !== null && !balanced && ` ${t('unbalanced')}`}
         </p>
         <span role="status" className="text-sm text-muted-foreground">
-          {saved && !dirty ? t('saved') : dirty ? t('unsaved') : ''}
+          {dirty ? t('unsaved') : ''}
         </span>
         <FormError code={error} />
       </SaveBar>
