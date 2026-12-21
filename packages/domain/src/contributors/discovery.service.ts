@@ -33,15 +33,16 @@ export function createTaskDiscoveryService({
   async function matches(userId: string, limit: number) {
     const profile = await uow.read.contributors.findProfile(userId);
     if (!profile) return { profile: null, rows: [] };
-    const [tasks, skills, mine] = await Promise.all([
+    const [tasks, skills, mine, dismissed] = await Promise.all([
       uow.read.contributors.openTasks(),
       uow.read.contributors.listSkills(),
       uow.read.contributors.myAssignments(userId),
+      uow.read.contributors.dismissedTaskIds(userId),
     ]);
     const names = new Map(skills.map((s) => [s.slug, s.name]));
     const requested = new Set(mine.map((a) => a.taskId));
     const rows = tasks
-      .filter((t) => !requested.has(t.id))
+      .filter((t) => !requested.has(t.id) && !dismissed.has(t.id))
       .map((t) => ({
         task: shape(t),
         ...matchTask(

@@ -16,14 +16,13 @@ import { auditActor, auditMeta, type RequestMeta } from '../shared/request-meta'
 export const MODERATION_ACTION = 'moderation.action';
 export const APPEAL_DECIDED = 'moderation.appeal_decided';
 export const REPORT_REASONS = ['spam', 'harassment', 'misleading', 'illegal', 'privacy', 'other'] as const;
-type Target = 'PROJECT' | 'CONTRIBUTOR' | 'COMMENT';
+type Target = 'PROJECT' | 'CONTRIBUTOR' | 'COMMENT' | 'TASK';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Moderation (P2.9): reports from signed-in users, a moderator queue, actions with a stated reason,
  * and one appeal per action decided by a different moderator. Policy: docs/policies/moderation-policy.md.
- * Projects, contributor profiles and project comments can be reported.
- * shortcut: tasks aren't reportable; add them if task text becomes a source of abuse.
+ * Projects, contributor profiles, project comments and public tasks (#123) can be reported.
  */
 export function createModerationService({
   uow,
@@ -64,6 +63,14 @@ export function createModerationService({
         ? { userId: c.authorUserId, label: `Comment on ${c.project.name}: "${c.body.slice(0, 80)}"` }
         : null;
     }
+    if (type === 'TASK') {
+      const t = await r.contributors.publicTask(id);
+      const p = t && (await r.projects.findById(t.projectId));
+      const owner = p?.ownerUserId ?? p?.members.find((m) => m.role === 'OWNER')?.userId;
+      return t && owner
+        ? { userId: owner, label: `Task on ${t.project.name}: "${t.title.slice(0, 80)}"` }
+        : null;
+    }
     const c = await r.contributors.findProfile(id);
     return c ? { userId: c.userId, label: `@${c.handle}` } : null;
   }
@@ -82,7 +89,7 @@ export function createModerationService({
         const targetId =
           input.targetType === 'CONTRIBUTOR'
             ? (await r.contributors.findProfileByHandle(input.targetId.toLowerCase()))?.userId
-            : input.targetType === 'COMMENT'
+            : input.targetType === 'COMMENT' || input.targetType === 'TASK'
               ? UUID.test(input.targetId)
                 ? input.targetId
                 : null
@@ -150,15 +157,19 @@ export function createModerationService({
         const action = await r.moderation.createAction({
           targetType: report.targetType,
           targetId: report.targetId,
-          action: { PROJECT: 'suspend_project', CONTRIBUTOR: 'hide_profile', COMMENT: 'hide_comment' }[
-            report.targetType
-          ],
+          action: {
+            PROJECT: 'suspend_project',
+            CONTRIBUTOR: 'hide_profile',
+            COMMENT: 'hide_comment',
+            TASK: 'hide_task',
+          }[report.targetType],
           reason,
           affectedUserId: target.userId,
           decidedById: by,
         });
         if (report.targetType === 'CONTRIBUTOR') await r.moderation.setProfileHidden(report.targetId, now);
         if (report.targetType === 'COMMENT') await r.comments.remove(report.targetId, 'moderator', now);
+        if (report.targetType === 'TASK') await r.moderation.setTaskHidden(report.targetId, true);
         await r.moderation.closeReports(report.targetType, report.targetId, {
           status: 'ACTIONED',
           actionId: action.id,
@@ -234,6 +245,8 @@ export function createModerationService({
           if (appeal.action.targetType === 'CONTRIBUTOR')
             await r.moderation.setProfileHidden(appeal.action.targetId, null);
           if (appeal.action.targetType === 'COMMENT') await r.comments.restore(appeal.action.targetId);
+          if (appeal.action.targetType === 'TASK')
+            await r.moderation.setTaskHidden(appeal.action.targetId, false);
         }
         await r.outbox.add({
           type: APPEAL_DECIDED,

@@ -9,6 +9,8 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { Reveal } from '@/components/motion';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { RequestTask } from './request';
+import { NotForMe } from './not-for-me';
+import { Report } from '@/components/report';
 import { TaskSize } from './task-size';
 import { EmptyState } from '@/components/empty-state';
 import { staticMeta } from '@/lib/seo';
@@ -215,8 +217,10 @@ export default async function TasksPage({
                     </p>
                   )}
                 </div>
-                <div className="sm:col-start-2 lg:col-start-3 lg:justify-self-end">
+                <div className="flex flex-col items-start gap-1 sm:col-start-2 lg:col-start-3 lg:items-end lg:justify-self-end">
                   <RequestTask taskId={m.task.id} />
+                  <NotForMe taskId={m.task.id} />
+                  <Report targetType="TASK" targetId={m.task.id} />
                 </div>
               </li>
             ))}

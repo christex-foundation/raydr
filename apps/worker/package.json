@@ -9,6 +9,7 @@
     "typecheck": "tsc -p .",
     "test": "vitest run --passWithNoTests"
   },
+  "author": "Christex Engineering Team | Saidu Bundu-Kamara",
   "dependencies": {
     "@pipeline/agents": "workspace:*",
     "@pipeline/contracts": "workspace:*",

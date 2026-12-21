@@ -47,5 +47,8 @@ export function createModerationRepository(db: DbClient) {
 
     setProfileHidden: (userId: string, hiddenAt: Date | null) =>
       db.contributorProfile.updateMany({ where: { userId }, data: { hiddenAt } }),
+    /** A reported task taken off the public feed (#123): team-only, as if the team had made it private. */
+    setTaskHidden: (taskId: string, hidden: boolean) =>
+      db.task.updateMany({ where: { id: taskId }, data: { isPrivate: hidden } }),
   };
 }

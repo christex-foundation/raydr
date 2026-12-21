@@ -952,6 +952,7 @@ model Task {
   events                  TaskEvent[]
   matchExplanations       MatchExplanation[]
   savedBy                 SavedTask[]
+  dismissedBy             DismissedTask[]
 
   @@unique([projectId, dedupeHash])
   @@index([projectId, state])
@@ -1220,6 +1221,17 @@ enum AssignmentStatus {
   WITHDRAWN
 }
 
+/// A task someone said "not for me" about: it stops being recommended to them (#123). The feed still lists it.
+model DismissedTask {
+  userId    String   @db.Uuid
+  taskId    String   @db.Uuid
+  createdAt DateTime @default(now())
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@id([userId, taskId])
+  @@index([taskId])
+}
+
 /// Someone follows a public project (#109): they hear about new open tasks and milestones reached.
 model ProjectFollow {
   userId    String   @db.Uuid
@@ -1450,6 +1462,8 @@ enum ReportTarget {
   PROJECT
   CONTRIBUTOR
   COMMENT
+  /// An open task on the public feed (#123). Acting on it hides the task from the public.
+  TASK
 }
 
 enum ReportStatus {

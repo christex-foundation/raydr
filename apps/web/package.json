@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "author": "Christex Engineering Team | Saidu Bundu-Kamara",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

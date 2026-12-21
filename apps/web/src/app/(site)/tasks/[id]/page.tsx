@@ -12,6 +12,7 @@ import { getContainer } from '@/server/container';
 import { buttonVariants } from '@/components/ui/button';
 import { RequestTask } from '../request';
 import { SaveTask } from '../save';
+import { Report } from '@/components/report';
 import { TaskSize } from '../task-size';
 
 export const dynamic = 'force-dynamic';
@@ -215,6 +216,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
                 </p>
               )}
             </section>
+            <Report targetType="TASK" targetId={task.id} />
           </div>
         </aside>
 

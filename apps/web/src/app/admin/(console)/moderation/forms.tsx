@@ -46,7 +46,7 @@ export function ReportDecision({
   targetType,
 }: {
   id: string;
-  targetType: 'PROJECT' | 'CONTRIBUTOR' | 'COMMENT';
+  targetType: 'PROJECT' | 'CONTRIBUTOR' | 'COMMENT' | 'TASK';
 }) {
   const t = useTranslations('Moderation');
   return (

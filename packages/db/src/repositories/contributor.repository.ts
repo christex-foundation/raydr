@@ -293,6 +293,16 @@ export function createContributorRepository(db: DbClient) {
     saveTask: (userId: string, taskId: string) =>
       db.savedTask.createMany({ data: [{ userId, taskId }], skipDuplicates: true }),
     unsaveTask: (userId: string, taskId: string) => db.savedTask.deleteMany({ where: { userId, taskId } }),
+    dismissTask: (userId: string, taskId: string) =>
+      db.dismissedTask.createMany({ data: [{ userId, taskId }], skipDuplicates: true }),
+    undismissTask: (userId: string, taskId: string) =>
+      db.dismissedTask.deleteMany({ where: { userId, taskId } }),
+    dismissedTaskIds: async (userId: string) =>
+      new Set(
+        (await db.dismissedTask.findMany({ where: { userId }, select: { taskId: true } })).map(
+          (d) => d.taskId,
+        ),
+      ),
     isSaved: async (userId: string, taskId: string) =>
       (await db.savedTask.count({ where: { userId, taskId } })) > 0,
     /** One open ask at a time, on an approved claim (#118). */
