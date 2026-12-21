@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getFormatter, getNow, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { CountUp } from '@/components/motion';
+import { Measures } from './measures';
 import { loadOverview } from './overview';
 import { AdminPage, guarded, Panel, SectionHead, STEP_UP, StepUpPage, tbl } from './ui';
 
@@ -210,6 +211,8 @@ export default async function AdminHome() {
           <ReadinessChart r={o.readiness} />
         </Panel>
       </div>
+
+      <Measures />
     </AdminPage>
   );
 }

@@ -10,6 +10,67 @@ const day = 86400_000;
 /** Platform-wide counts for the admin dashboard. Read-only; never returns emails or storage keys. */
 export function createAdminOverviewRepository(db: DbClient) {
   return {
+    /** Raw rows for the success measures (#99); the service turns them into numbers and monthly trends. */
+    async measures(since: Date) {
+      const [products, stages, milestones, stageMoves, suggested, rechecks, comments, prs, issueTasks] =
+        await Promise.all([
+          // Live open-source products: the only ones the repository and check measures count.
+          db.project.findMany({
+            where: {
+              state: 'APPROVED',
+              OR: [{ category: null }, { category: { notIn: ['CLOSED_PRODUCT', 'NOT_BUILT'] } }],
+            },
+            select: {
+              createdAt: true,
+              repositories: { where: { connectionHealth: 'HEALTHY' }, select: { id: true }, take: 1 },
+              assessmentRuns: {
+                where: { status: 'COMPLETED', completedAt: { not: null } },
+                orderBy: { completedAt: 'asc' },
+                select: { completedAt: true, readiness: true, metCount: true },
+              },
+            },
+          }),
+          db.roadmap.groupBy({
+            by: ['stage'],
+            where: { status: 'CURRENT', project: { state: 'APPROVED' } },
+            _count: { _all: true },
+          }),
+          db.roadmapMilestone.groupBy({
+            by: ['verification'],
+            where: { state: 'DONE' },
+            _count: { _all: true },
+          }),
+          // A finished stage is a move to the next one.
+          db.roadmap.findMany({ where: { completedAt: { gte: since } }, select: { completedAt: true } }),
+          db.project.count({
+            where: {
+              state: 'APPROVED',
+              roadmaps: {
+                some: {
+                  milestones: {
+                    some: { source: { in: ['PLAYBOOK', 'AGENT'] }, state: { in: ['PLANNED', 'DONE'] } },
+                  },
+                },
+              },
+            },
+          }),
+          db.assessmentRun.count({
+            where: { trigger: { in: ['push', 'repository.changed'] }, status: 'COMPLETED' },
+          }),
+          db.projectComment.findMany({
+            where: { createdAt: { gte: since }, removedAt: null },
+            select: { createdAt: true },
+          }),
+          db.contribution.count({
+            where: { githubPrId: { not: null }, taskId: { not: null }, status: 'VERIFIED' },
+          }),
+          db.task.findMany({ where: { githubIssueNumber: { not: null } }, select: { id: true } }),
+        ]);
+      const issueClaims = await db.taskAssignment.count({
+        where: { status: 'APPROVED', taskId: { in: issueTasks.map((t) => t.id) } },
+      });
+      return { products, stages, milestones, stageMoves, suggested, rechecks, comments, prs, issueClaims };
+    },
     async snapshot(now: Date) {
       const week = new Date(now.getTime() - 7 * day);
       const month = new Date(now.getTime() - 30 * day);

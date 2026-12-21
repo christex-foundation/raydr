@@ -57,4 +57,74 @@ describe('admin overview', () => {
     expect(o.recent[0]).toMatchObject({ actor: 'Owner Name', target: 'P waiting', action: 'project.submit' });
     expect(JSON.stringify(o)).not.toContain('@example.org');
   });
+
+  it('measures stages, milestones and open-source products only, with monthly trends (#99)', async () => {
+    const owner = await h.user('m-owner@example.org');
+    const now = h.clock.now();
+    const open = await h.prisma.project.create({
+      data: {
+        slug: 'm-open',
+        name: 'Open',
+        state: 'APPROVED',
+        ownerUserId: owner.userId,
+        createdAt: new Date(now.getTime() - 4 * 86400_000),
+      },
+    });
+    await h.prisma.project.create({
+      data: {
+        slug: 'm-closed',
+        name: 'Closed',
+        state: 'APPROVED',
+        ownerUserId: owner.userId,
+        category: 'CLOSED_PRODUCT',
+      },
+    });
+    const run = (readiness: number, metCount: number, completedAt: Date) =>
+      h.prisma.assessmentRun.create({
+        data: {
+          projectId: open.id,
+          standardVersion: '1',
+          assessorVersion: '1',
+          trigger: 'push',
+          status: 'COMPLETED',
+          readiness,
+          metCount,
+          completedAt,
+        },
+      });
+    await run(40, 4, new Date(now.getTime() - 86400_000));
+    await run(100, 9, now);
+    await h.prisma.roadmap.create({
+      data: {
+        projectId: open.id,
+        stage: 'MVP',
+        title: 'MVP',
+        position: 0,
+        status: 'CURRENT',
+        milestones: {
+          create: {
+            title: 'Ship',
+            area: 'PRODUCT',
+            position: 0,
+            source: 'PLAYBOOK',
+            state: 'DONE',
+            verification: 'VERIFIED',
+          },
+        },
+      },
+    });
+    const svc = createAdminOverviewService({ uow: h.uow, clock: h.clock });
+    const admin = await h.user('m-admin@example.org', ['ADMIN']);
+    await expect(svc.measures(owner)).rejects.toMatchObject({ kind: 'FORBIDDEN' });
+    const m = await svc.measures({ ...admin, elevatedUntil: new Date(now.getTime() + 600_000) });
+    const month = now.toISOString().slice(0, 7);
+    // The first test's live project is open source too, but its run has no finish time, so it isn't counted as checked.
+    expect(m.stages).toMatchObject({ MVP: 1 });
+    expect(m).toMatchObject({ milestonesDone: 1, milestonesVerified: 1, withSuggestion: 1, improved: 1 });
+    expect(m.products).toBe(2);
+    expect(m.checked).toBe(1);
+    expect(m.rechecksAfterChange).toBe(2);
+    expect(m.dpgReady.find((x) => x.month === month)?.n).toBeGreaterThanOrEqual(1);
+    expect(m.dpgReady).toHaveLength(6);
+  });
 });
