@@ -1,15 +1,8 @@
 'use client';
 
-import {
-  COMPANY_PATHS,
-  COMPANY_REGISTRATIONS,
-  COMPANY_SECTORS,
-  COUNTRY_CODES,
-  ROADMAP_STAGES,
-} from '@pipeline/contracts';
+import { COMPANY_PATHS, COMPANY_REGISTRATIONS, COMPANY_SECTORS, ROADMAP_STAGES } from '@pipeline/contracts';
 import { X } from 'lucide-react';
-import { useLocale } from 'next-intl';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
@@ -32,6 +25,7 @@ export function CompanyProfileForm({
   roadmapStage,
   canEdit,
   messages,
+  countries,
 }: {
   projectId: string;
   /** The Company messages, passed from the server so they ship with this page only (see client-namespaces.ts). */
@@ -40,9 +34,10 @@ export function CompanyProfileForm({
   /** Set when the project has a current roadmap: that is the stage, so it isn't asked here. */
   roadmapStage: string | null;
   canEdit: boolean;
+  /** Named and sorted on the server: browsers and Node spell some regions differently, which broke hydration. */
+  countries: { code: string; name: string }[];
 }) {
   const t = messageReader(messages);
-  const locale = useLocale();
   const { run, busy, error } = useAction();
   const [form, setForm] = useState(initial);
   const [saved, setSaved] = useState(false);
@@ -50,12 +45,6 @@ export function CompanyProfileForm({
     setSaved(false);
     setForm((f) => ({ ...f, [key]: value }));
   };
-  const countries = useMemo(() => {
-    const names = new Intl.DisplayNames([locale], { type: 'region' });
-    return COUNTRY_CODES.map((code) => ({ code, name: names.of(code) ?? code })).sort((a, b) =>
-      a.name.localeCompare(b.name, locale),
-    );
-  }, [locale]);
   const countryName = (code: string) => countries.find((c) => c.code === code)?.name ?? code;
 
   const select = (
