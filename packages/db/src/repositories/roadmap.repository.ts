@@ -53,7 +53,10 @@ const milestones = {
   orderBy: { position: 'asc' },
   // Merged duplicates are closed copies of another task: they never count toward a milestone.
   include: {
-    tasks: { where: { duplicateOfId: null }, select: { id: true, title: true, state: true } },
+    tasks: {
+      where: { duplicateOfId: null },
+      select: { id: true, title: true, state: true, isPrivate: true },
+    },
     playbookEntry: {
       select: {
         key: true,
