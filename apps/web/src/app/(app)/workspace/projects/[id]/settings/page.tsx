@@ -10,6 +10,7 @@ import { Members } from '../members';
 import { Repositories } from '../repositories';
 import { Runs } from '../runs';
 import { SettingsRow } from '../settings-row';
+import { Support } from '../support';
 
 /** Everything an owner sets up once or rarely: team, repositories, history, data and the project's lifecycle. */
 export default async function ProjectSettings({ params }: { params: Promise<{ id: string }> }) {
@@ -19,6 +20,7 @@ export default async function ProjectSettings({ params }: { params: Promise<{ id
   const t = await getTranslations('Project');
   const tc = await getTranslations('Company');
   const tg = await getTranslations('DpgIntent');
+  const ts = await getTranslations('Support');
   const format = await getFormatter();
   // The layout already 404s for non-members, so this cannot fail on access.
   const project = await s.projects.getForOwner(actor, id);
@@ -68,6 +70,15 @@ export default async function ProjectSettings({ params }: { params: Promise<{ id
             registration: company.profile?.registration ?? null,
             path: company.profile?.path ?? null,
           }}
+        />
+      </SettingsRow>
+
+      <SettingsRow id="support-h" title={ts('title')} help={ts('help')}>
+        <Support
+          projectId={project.id}
+          canEdit={canEdit}
+          initial={{ kinds: project.supportNeeds, note: project.supportNote }}
+          messages={(await getMessages()).Support as Record<string, unknown>}
         />
       </SettingsRow>
 
