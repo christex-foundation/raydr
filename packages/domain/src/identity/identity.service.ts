@@ -50,6 +50,8 @@ export function createIdentityService({ uow, clock, totp, secretBox, stepUpRequi
       const s = await uow.read.sessions.findActive(token, now);
       if (!s || s.user.status === 'SUSPENDED') return ANONYMOUS;
       await uow.read.sessions.touch(s.id, s.expires, now, SESSION_MAX_AGE_MS);
+      if (s.updatedAt.toISOString().slice(0, 10) !== now.toISOString().slice(0, 10))
+        await uow.read.sessions.markActive(s.id, s.user.id, now);
       return {
         kind: 'user',
         userId: s.user.id,

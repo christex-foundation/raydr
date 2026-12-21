@@ -26,6 +26,20 @@ describe('identity', () => {
     expect(await identity().actorForSessionToken(token)).toEqual({ kind: 'anonymous' });
   });
 
+  it('notes each day a person uses Raydr once, the date only (#126)', async () => {
+    const u = await h.user('days@example.org');
+    const token = `st-${u.userId}`;
+    await identity().actorForSessionToken(token);
+    await identity().actorForSessionToken(token);
+    const nextDay = new Date(h.clock.now().getTime() + 86400_000);
+    await createIdentityService({ ...h, clock: { now: () => nextDay } }).actorForSessionToken(token);
+    const days = await h.prisma.activeDay.findMany({ where: { userId: u.userId }, orderBy: { day: 'asc' } });
+    expect(days.map((d) => d.day.toISOString().slice(0, 10))).toEqual([
+      h.clock.now().toISOString().slice(0, 10),
+      nextDay.toISOString().slice(0, 10),
+    ]);
+  });
+
   it('treats suspended users as signed out', async () => {
     const u = await h.user('sus@example.org');
     await h.prisma.user.update({ where: { id: u.userId }, data: { status: 'SUSPENDED' } });

@@ -1222,6 +1222,15 @@ enum AssignmentStatus {
 }
 
 /// A task someone said "not for me" about: it stops being recommended to them (#123). The feed still lists it.
+/// A day on which a signed-in person used Raydr (#126): the date only, for return rates. Deleted with the account.
+model ActiveDay {
+  userId String   @db.Uuid
+  day    DateTime @db.Date
+
+  @@id([userId, day])
+  @@index([day])
+}
+
 model DismissedTask {
   userId    String   @db.Uuid
   taskId    String   @db.Uuid
