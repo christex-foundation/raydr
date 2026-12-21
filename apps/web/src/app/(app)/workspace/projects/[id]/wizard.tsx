@@ -27,11 +27,12 @@ type Fields = Omit<Draft, 'id' | 'revision'>;
 
 const STEPS = ['basics', 'purpose', 'repository', 'attestation', 'review'] as const;
 type Step = (typeof STEPS)[number];
-type Missing = 'summary' | 'category' | 'problem' | 'attestation';
+type Missing = 'summary' | 'category' | 'problem' | 'sdgs' | 'attestation';
 const MISSING_STEP: Record<Missing, Step> = {
   summary: 'basics',
   category: 'basics',
   problem: 'purpose',
+  sdgs: 'purpose',
   attestation: 'attestation',
 };
 const CATEGORIES = PROJECT_CATEGORIES;
@@ -109,11 +110,12 @@ export function Wizard(props: {
     !form.summary && 'summary',
     !form.category && 'category',
     !form.problem && 'problem',
+    form.dpgIntent && !form.sdgs.length && 'sdgs',
     !props.attested && 'attestation',
   ].filter(Boolean) as Missing[];
   const done: Record<Step, boolean> = {
     basics: !!form.name && !!form.summary && !!form.category,
-    purpose: !!form.problem,
+    purpose: !!form.problem && !(form.dpgIntent && !form.sdgs.length),
     repository: props.hasRepository,
     attestation: props.attested,
     review: false,
@@ -337,64 +339,6 @@ export function Wizard(props: {
                 rows={3}
               />
             </label>
-            <fieldset className="space-y-3">
-              <legend className="text-sm">{label(t('sdgs'))}</legend>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                {hint(t('sdgsHelp'))}
-                <span aria-live="polite" className="text-xs text-muted-foreground tabular-nums">
-                  {t('sdgCount', { n: form.sdgs.length })}
-                </span>
-              </div>
-              <div className="grid gap-1 sm:grid-cols-2">
-                {props.sdgOptions.map((o) => {
-                  const on = form.sdgs.some((x) => x.sdgId === o.id);
-                  return (
-                    <label
-                      key={o.id}
-                      className="flex min-h-9 items-center gap-2.5 rounded-control px-2 text-sm hover:bg-accent/60 has-disabled:opacity-50"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={on}
-                        disabled={!on && form.sdgs.length >= 5}
-                        onChange={() =>
-                          set(
-                            'sdgs',
-                            on
-                              ? form.sdgs.filter((x) => x.sdgId !== o.id)
-                              : [...form.sdgs, { sdgId: o.id, rationale: null }],
-                          )
-                        }
-                      />
-                      {o.label}
-                    </label>
-                  );
-                })}
-              </div>
-              {form.sdgs.map((x) => (
-                <label key={x.sdgId} className="block space-y-1.5 text-sm">
-                  <span>
-                    {t('sdgRationale', {
-                      sdg: props.sdgOptions.find((o) => o.id === x.sdgId)?.label ?? x.sdgId,
-                    })}
-                  </span>
-                  <textarea
-                    className="field h-auto w-full py-2"
-                    value={x.rationale ?? ''}
-                    onChange={(e) =>
-                      set(
-                        'sdgs',
-                        form.sdgs.map((y) =>
-                          y.sdgId === x.sdgId ? { ...y, rationale: e.target.value || null } : y,
-                        ),
-                      )
-                    }
-                    maxLength={1000}
-                    rows={2}
-                  />
-                </label>
-              ))}
-            </fieldset>
             <label className="block space-y-1.5 text-sm">
               {label(t('dpgIntent'))}
               {hint(t('dpgIntentHelp'))}
@@ -408,6 +352,66 @@ export function Wizard(props: {
                 <option value="no">{t('dpgNo')}</option>
               </select>
             </label>
+            {form.dpgIntent && (
+              <fieldset className="space-y-3">
+                <legend className="text-sm">{label(t('sdgs'), true)}</legend>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  {hint(t('sdgsHelp'))}
+                  <span aria-live="polite" className="text-xs text-muted-foreground tabular-nums">
+                    {t('sdgCount', { n: form.sdgs.length })}
+                  </span>
+                </div>
+                <div className="grid gap-1 sm:grid-cols-2">
+                  {props.sdgOptions.map((o) => {
+                    const on = form.sdgs.some((x) => x.sdgId === o.id);
+                    return (
+                      <label
+                        key={o.id}
+                        className="flex min-h-9 items-center gap-2.5 rounded-control px-2 text-sm hover:bg-accent/60 has-disabled:opacity-50"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={on}
+                          disabled={!on && form.sdgs.length >= 5}
+                          onChange={() =>
+                            set(
+                              'sdgs',
+                              on
+                                ? form.sdgs.filter((x) => x.sdgId !== o.id)
+                                : [...form.sdgs, { sdgId: o.id, rationale: null }],
+                            )
+                          }
+                        />
+                        {o.label}
+                      </label>
+                    );
+                  })}
+                </div>
+                {form.sdgs.map((x) => (
+                  <label key={x.sdgId} className="block space-y-1.5 text-sm">
+                    <span>
+                      {t('sdgRationale', {
+                        sdg: props.sdgOptions.find((o) => o.id === x.sdgId)?.label ?? x.sdgId,
+                      })}
+                    </span>
+                    <textarea
+                      className="field h-auto w-full py-2"
+                      value={x.rationale ?? ''}
+                      onChange={(e) =>
+                        set(
+                          'sdgs',
+                          form.sdgs.map((y) =>
+                            y.sdgId === x.sdgId ? { ...y, rationale: e.target.value || null } : y,
+                          ),
+                        )
+                      }
+                      maxLength={1000}
+                      rows={2}
+                    />
+                  </label>
+                ))}
+              </fieldset>
+            )}
           </div>
         )}
 
