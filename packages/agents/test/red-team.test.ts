@@ -33,6 +33,14 @@ describe('untrusted content', () => {
   });
 });
 
+describe('eligibility prompt', () => {
+  it("tells the screener the owner's DPG answer (#244)", () => {
+    expect(buildEligibilityPrompt({ ...input('x'), dpgIntent: true })).toContain('digital public good: yes');
+    expect(buildEligibilityPrompt({ ...input('x'), dpgIntent: false })).toContain('digital public good: no');
+    expect(buildEligibilityPrompt(input('x'))).toContain('digital public good: not decided');
+  });
+});
+
 const REPORT_ITEM = { finding: 'ok', evidenceRefs: ['form:summary'], confidence: 'low', missingEvidence: [] };
 const REPORT = {
   publicPurpose: REPORT_ITEM,
