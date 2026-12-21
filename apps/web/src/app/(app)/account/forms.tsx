@@ -36,8 +36,12 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           id="acct-tz"
           name="timezone"
           defaultValue={profile?.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone}
+          aria-describedby="acct-tz-help"
           className="field w-full max-w-sm"
         />
+        <p id="acct-tz-help" className="text-sm text-muted-foreground">
+          {t('timezoneHelp')}
+        </p>
       </div>
       <FormError code={error} />
       <div className="flex items-center gap-3">
