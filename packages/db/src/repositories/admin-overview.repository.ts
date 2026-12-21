@@ -237,11 +237,20 @@ export function createAdminOverviewRepository(db: DbClient) {
     /** Display names for audit actors and project targets (names only). */
     names: async (userIds: string[], projectIds: string[]) => {
       const [users, projects] = await Promise.all([
-        db.user.findMany({ where: { id: { in: userIds } }, select: { id: true, name: true } }),
+        db.user.findMany({
+          where: { id: { in: userIds } },
+          select: { id: true, name: true, contributorProfile: { select: { handle: true } } },
+        }),
         db.project.findMany({ where: { id: { in: projectIds } }, select: { id: true, name: true } }),
       ]);
       return {
-        users: new Map(users.map((u) => [u.id, u.name])),
+        // No name set: the public handle, so a person never reads as "System" (#252).
+        users: new Map(
+          users.map((u) => [
+            u.id,
+            u.name ?? (u.contributorProfile ? `@${u.contributorProfile.handle}` : null),
+          ]),
+        ),
         projects: new Map(projects.map((p) => [p.id, p.name])),
       };
     },

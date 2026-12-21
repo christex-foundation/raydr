@@ -35,7 +35,7 @@ export function Members({
         {team.members.map((m) => (
           <li key={m.userId} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
             <span>
-              {m.name} <span className="text-muted-foreground">{m.email}</span>
+              {m.name} {m.email !== m.name && <span className="text-muted-foreground">{m.email}</span>}
             </span>
             {owner && m.role !== 'OWNER' ? (
               <span className="flex gap-2">
