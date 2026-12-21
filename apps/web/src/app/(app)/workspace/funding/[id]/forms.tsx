@@ -4,6 +4,7 @@ import { CURRENCIES, fromMinor, toMinor, type Currency } from '@pipeline/contrac
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { FormError } from '@/components/form-error';
+import { SaveBar, useLeaveWarning } from '@/components/save-bar';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
@@ -46,6 +47,11 @@ export function Editor({
       public: !!m.public,
     })) ?? [{ title: '', amount: '', deliverables: '', criteria: '', public: false }],
   );
+  const snapshot = JSON.stringify([terms, total, currency, rows]);
+  const [baseline, setBaseline] = useState(snapshot);
+  const [saved, setSaved] = useState(false);
+  const dirty = snapshot !== baseline;
+  useLeaveWarning(dirty);
   const totalMinor = toMinor(total, currency);
   const allocated = rows.reduce<bigint | null>((acc, r) => {
     const m = toMinor(r.amount, currency);
@@ -100,8 +106,9 @@ export function Editor({
       onSubmit={(e) => {
         e.preventDefault();
         if (!balanced || !totalMinor) return setError('funding.allocations_mismatch');
-        void run(() =>
-          api(`/api/v1/funding/${id}/${mode}`, {
+        setSaved(false);
+        void run(async () => {
+          await api(`/api/v1/funding/${id}/${mode}`, {
             method: 'POST',
             body: {
               terms,
@@ -115,8 +122,10 @@ export function Editor({
                 public: r.public,
               })),
             },
-          }),
-        );
+          });
+          setBaseline(snapshot);
+          setSaved(true);
+        });
       }}
     >
       <div className="space-y-1">
@@ -237,7 +246,11 @@ export function Editor({
           {t('addMilestone')}
         </Button>
       </fieldset>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
+      {/* The form grows with every milestone, so the total check and Save ride along at the bottom of the screen. */}
+      <SaveBar className="-mx-5 -mb-5 rounded-b-card px-5 sm:-mx-7 sm:-mb-7 sm:px-7">
+        <Button type="submit" size="lg" disabled={busy || !balanced}>
+          {t(mode === 'propose' ? 'propose' : 'saveVersion')}
+        </Button>
         <p aria-live="polite" className={`text-sm ${balanced ? 'text-success' : 'text-destructive'}`}>
           {allocated === null || totalMinor === null
             ? t('badAmount')
@@ -246,12 +259,14 @@ export function Editor({
                 total: fromMinor(totalMinor, currency),
                 currency,
               })}
+          {/* Said in words too: colour alone does not tell everyone the sums are off. */}
+          {allocated !== null && totalMinor !== null && !balanced && ` ${t('unbalanced')}`}
         </p>
-        <Button type="submit" size="lg" className="sm:order-first" disabled={busy || !balanced}>
-          {t(mode === 'propose' ? 'propose' : 'saveVersion')}
-        </Button>
-      </div>
-      <FormError code={error} />
+        <span role="status" className="text-sm text-muted-foreground">
+          {saved && !dirty ? t('saved') : dirty ? t('unsaved') : ''}
+        </span>
+        <FormError code={error} />
+      </SaveBar>
     </form>
   );
 }

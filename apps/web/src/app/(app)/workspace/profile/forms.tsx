@@ -4,7 +4,9 @@ import { Check } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
+import { SaveBar, useLeaveWarning } from '@/components/save-bar';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
@@ -75,6 +77,7 @@ export function ProfileForm({
   );
   const [baseline, setBaseline] = useState(() => JSON.stringify([p, name, bio]));
   const dirty = JSON.stringify([p, name, bio]) !== baseline;
+  useLeaveWarning(dirty);
   const [allSkills, setAllSkills] = useState(false);
   const toggle = <K extends 'skills' | 'publicFields'>(k: K, v: string) =>
     setP({ ...p, [k]: p[k].includes(v) ? p[k].filter((x) => x !== v) : [...p[k], v] });
@@ -460,20 +463,19 @@ export function ProfileForm({
         </div>
       </aside>
 
-      {/* Below lg the form is one long column: Save stays on screen at the bottom while you edit. */}
-      <div className="sticky bottom-0 z-20 -mx-5 flex flex-wrap items-center gap-3 border-t border-border bg-background/95 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8 lg:static lg:col-start-1 lg:mx-0 lg:bg-transparent lg:px-0 lg:pt-6 lg:pb-0 lg:backdrop-blur-none">
-        <FormError code={error} />
+      {/* Save stays on screen at every width: the form is far taller than the window. */}
+      <SaveBar className="-mx-5 px-5 sm:-mx-8 sm:px-8 lg:col-start-1 lg:mx-0 lg:px-0">
         <Button type="submit" size="lg" disabled={busy}>
           {t('save')}
         </Button>
-        {saved && !dirty ? (
-          <span role="status" className="text-sm text-success">
-            {t('saved')}
-          </span>
-        ) : (
-          dirty && <span className="text-sm text-muted-foreground">{t('previewUnsaved')}</span>
-        )}
-      </div>
+        <span
+          role="status"
+          className={`text-sm ${saved && !dirty ? 'text-success' : 'text-muted-foreground'}`}
+        >
+          {saved && !dirty ? t('saved') : dirty ? t('previewUnsaved') : ''}
+        </span>
+        <FormError code={error} />
+      </SaveBar>
     </form>
   );
 }
@@ -664,14 +666,19 @@ export function MyWork({ assignments }: { assignments: Assignment[] }) {
                 {a.status === 'APPROVED' && ACTIVE.includes(a.taskState) && !a.asked && (
                   <MoreTime id={a.id} />
                 )}
-                <Button
-                  variant="ghost"
-                  className="ml-auto"
-                  disabled={busy}
-                  onClick={() => run(() => api(`/api/v1/assignments/${a.id}/withdraw`, { method: 'POST' }))}
-                >
-                  {t('withdraw')}
-                </Button>
+                <span className="ml-auto">
+                  <ConfirmButton
+                    variant="ghost"
+                    disabled={busy}
+                    question={t('withdrawConfirm')}
+                    yes={t('withdraw')}
+                    onConfirm={() =>
+                      run(() => api(`/api/v1/assignments/${a.id}/withdraw`, { method: 'POST' }))
+                    }
+                  >
+                    {t('withdraw')}
+                  </ConfirmButton>
+                </span>
               </div>
             </li>
           ))}

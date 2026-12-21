@@ -35,6 +35,7 @@ export function ExternalStatus({
 }) {
   const t = useTranslations('Application');
   const { run, busy, error } = useAction();
+  const [saved, setSaved] = useState(false);
   const [state, setState] = useState<Status['state'] | ''>(status?.state ?? '');
   const [submittedOn, setSubmittedOn] = useState(status?.submittedOn.slice(0, 10) ?? '');
   const [registryUrl, setRegistryUrl] = useState(status?.registryUrl ?? '');
@@ -67,8 +68,9 @@ export function ExternalStatus({
           className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
-            void run(() =>
-              api(`/api/v1/projects/${projectId}/application/status`, {
+            setSaved(false);
+            void run(async () => {
+              await api(`/api/v1/projects/${projectId}/application/status`, {
                 method: 'PUT',
                 body: {
                   state,
@@ -76,8 +78,9 @@ export function ExternalStatus({
                   registryUrl: recognized ? registryUrl : undefined,
                   note: note || undefined,
                 },
-              }),
-            );
+              });
+              setSaved(true);
+            });
           }}
         >
           <label className="block font-medium">
@@ -119,9 +122,19 @@ export function ExternalStatus({
             {t('note')}
             <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} className={input} />
           </label>
-          <Button type="submit" disabled={busy || !state || !submittedOn || (recognized && !registryUrl)}>
-            {t('saveStatus')}
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" disabled={busy || !state || !submittedOn || (recognized && !registryUrl)}>
+              {t('saveStatus')}
+            </Button>
+            {/* A greyed-out button with no reason reads as broken: say what it is waiting for. */}
+            <span role="status" className="font-normal text-muted-foreground">
+              {saved
+                ? t('statusSaved')
+                : !state || !submittedOn || (recognized && !registryUrl)
+                  ? t('statusNeeds')
+                  : ''}
+            </span>
+          </div>
           <FormError code={error} />
         </form>
       )}

@@ -785,7 +785,10 @@
     "tokenNone": "No tokens yet.",
     "tokenLastUsed": "Last used {date}",
     "tokenNeverUsed": "Never used",
-    "tokenHowTo": "How to connect an AI tool"
+    "tokenHowTo": "How to connect an AI tool",
+    "revokeOthersConfirm": "Sign out on every other device?",
+    "revokeOthersYes": "Sign them out",
+    "tokenRevokeConfirm": "Revoke {name}? Anything using it stops working."
   },
   "TourControls": {
     "close": "Close tour",
@@ -1114,7 +1117,8 @@
     "publicTitle": "Your company page is public",
     "publicBody": "Share it with funders and contributors. It shows only what’s public; drafts and private evidence stay here.",
     "publicView": "View public page",
-    "updates": "Updates"
+    "updates": "Updates",
+    "removeConfirm": "Remove {name} from this company?"
   },
   "Wizard": {
     "title": "Set up your company",
@@ -1386,7 +1390,11 @@
     "membersHelp": "People who act for this organization.",
     "settingsHelp": "How the organization appears to companies and funders.",
     "pendingInvites": "Waiting to accept",
-    "you": "You"
+    "you": "You",
+    "transferConfirm": "Make {name} the owner? You stop being the owner.",
+    "leaveConfirm": "Leave this organization?",
+    "removeConfirm": "Remove {name} from this organization?",
+    "saved": "Saved"
   },
   "Invitation": {
     "accept": "Accept invitation",
@@ -1768,7 +1776,8 @@
       "seeAll": "See all open tasks",
       "toWorkspace": "Go to your workspace",
       "editLater": "You can change your skills and interests any time on <link>your profile</link>."
-    }
+    },
+    "withdrawConfirm": "Withdraw from this task? Someone else can then take it."
   },
   "Inbox": {
     "title": "Inbox ({n} unread)",
@@ -2115,7 +2124,10 @@
     "earlier": "{n, plural, one {# earlier version} other {# earlier versions}}",
     "waitingFor": "Waiting for {party} to approve version {v}.",
     "nothingYet": "No agreement yet. The funder proposes the first version.",
-    "endTitle": "Cancel this funding"
+    "endTitle": "Cancel this funding",
+    "unbalanced": "The milestones must add up to the total.",
+    "saved": "Saved",
+    "unsaved": "Unsaved changes"
   },
   "Milestones": {
     "title": "Milestones",
@@ -2273,7 +2285,9 @@
     "confirmFor": "Confirm answer: {question}",
     "saveFor": "Save draft: {question}",
     "copyFor": "Copy answer: {question}",
-    "unsaved": "Unsaved changes"
+    "unsaved": "Unsaved changes",
+    "statusSaved": "Saved",
+    "statusNeeds": "Choose a status and the date you submitted first."
   },
   "Recognition": {
     "queue": "{n, plural, =0 {No recognition claims to check} one {# recognition claim to check} other {# recognition claims to check}}",
@@ -3593,5 +3607,8 @@
     "save": "Save",
     "saved": "Saved.",
     "savedOff": "Saved. You're no longer asking for help."
+  },
+  "Common": {
+    "cancel": "Cancel"
   }
 }

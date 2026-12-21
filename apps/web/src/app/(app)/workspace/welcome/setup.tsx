@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { FormError } from '@/components/form-error';
+import { SaveBar } from '@/components/save-bar';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
@@ -166,8 +167,7 @@ export function Setup({
         />
       </div>
 
-      <FormError code={error} />
-      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-6">
+      <SaveBar>
         <Button type="submit" size="lg" disabled={busy}>
           {t('setup.save')}
         </Button>
@@ -188,7 +188,8 @@ export function Setup({
         >
           {t('setup.skip')}
         </Button>
-      </div>
+        <FormError code={error} />
+      </SaveBar>
     </form>
   );
 }

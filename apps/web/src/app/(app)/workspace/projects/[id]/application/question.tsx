@@ -56,7 +56,12 @@ function Editor({ q, value, onChange }: { q: Q; value: unknown; onChange: (v: un
   if (q.answerType === 'boolean')
     return (
       <label className="flex items-center gap-2">
-        <input type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} />{' '}
+        <input
+          type="checkbox"
+          aria-label={`${label}: ${t('yes')}`}
+          checked={value === true}
+          onChange={(e) => onChange(e.target.checked)}
+        />{' '}
         {t('yes')}
       </label>
     );

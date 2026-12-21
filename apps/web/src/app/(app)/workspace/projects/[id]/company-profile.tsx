@@ -132,7 +132,7 @@ export function CompanyProfileForm({
                 {canEdit && (
                   <button
                     type="button"
-                    className="grid size-5 place-items-center rounded-full hover:bg-accent"
+                    className="grid size-5 place-items-center rounded-full hover:bg-accent pointer-coarse:size-9"
                     aria-label={t('removeCountry', { country: countryName(code) })}
                     onClick={() =>
                       set(

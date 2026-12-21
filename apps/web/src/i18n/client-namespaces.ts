@@ -8,6 +8,7 @@ export const CLIENT_NAMESPACES = [
   'Appeal',
   'Application',
   'Assistant',
+  'Common',
   'Dashboard',
   'Demo',
   'Errors',

@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
@@ -38,7 +39,7 @@ export function Members({
               {m.name} {m.email !== m.name && <span className="text-muted-foreground">{m.email}</span>}
             </span>
             {owner && m.role !== 'OWNER' ? (
-              <span className="flex gap-2">
+              <span className="flex flex-wrap items-center gap-2">
                 <select
                   aria-label={t('roleFor', { name: m.name ?? '' })}
                   value={m.role}
@@ -51,7 +52,7 @@ export function Members({
                       }),
                     )
                   }
-                  className="field h-8 py-0"
+                  className="field h-8 py-0 pointer-coarse:h-11"
                 >
                   {['OWNER', 'MAINTAINER', 'COLLABORATOR'].map((r) => (
                     <option key={r} value={r}>
@@ -59,16 +60,18 @@ export function Members({
                     </option>
                   ))}
                 </select>
-                <Button
+                <ConfirmButton
                   size="sm"
                   variant="outline"
                   disabled={busy}
-                  onClick={() =>
+                  question={t('removeConfirm', { name: m.name ?? m.email ?? '' })}
+                  yes={t('remove')}
+                  onConfirm={() =>
                     run(() => api(`/api/v1/projects/${projectId}/members/${m.userId}`, { method: 'DELETE' }))
                   }
                 >
                   {t('remove')}
-                </Button>
+                </ConfirmButton>
               </span>
             ) : (
               <span className="text-muted-foreground">{t(`roles.${m.role}`)}</span>
