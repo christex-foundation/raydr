@@ -277,8 +277,8 @@ importers:
         specifier: 0.0.1
         version: 0.0.1
       shadcn:
-        specifier: 4.24.0
-        version: 4.24.0
+        specifier: 4.24.1
+        version: 4.24.1
       tw-animate-css:
         specifier: 1.4.0
         version: 1.4.0
@@ -355,10 +355,10 @@ importers:
         version: 4.0.40
       '@mastra/core':
         specifier: 1.87.0
-        version: 1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
+        version: 1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(express@5.3.0)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@mastra/pg':
         specifier: 1.39.0
-        version: 1.39.0(@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))
+        version: 1.39.0(@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(express@5.3.0)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))
       '@pipeline/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -2108,8 +2108,8 @@ packages:
   '@sec-ant/readable-stream@0.4.1':
     resolution: {integrity: sha512-831qok9r2t8AlxLko40y2ebgSDhenenCatLVeW/uBtnHPyhHOvG0C7TvfgecV+wHzIm5KUICgzmVpWS+IMEAeg==}
 
-  '@shadcn/registry@0.3.0':
-    resolution: {integrity: sha512-FijhshH+UK7XyKzxNxooJfpBFKfug9XO59z5oiyqu7b7MnguP7XJ0nVSR3uIC8LMjyMowANTUGuEcqpa424eEA==}
+  '@shadcn/registry@0.3.1':
+    resolution: {integrity: sha512-qxnhhXyx96qmxOmfyTThT26Cpk9HbHZPwpwKDPKG5NFVXXyTKmr07xNT42UYl2oRQa6eLNIo0978zyjAAY36rw==}
     engines: {node: '>=20.18.1'}
 
   '@sindresorhus/merge-streams@4.0.0':
@@ -4875,8 +4875,8 @@ packages:
   setprototypeof@1.2.0:
     resolution: {integrity: sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==}
 
-  shadcn@4.24.0:
-    resolution: {integrity: sha512-NzN1jNzE3pWtUm4OouCihBIldmzNWKLmueObGXg19MNS5c/UoN9jlTFb7mP2D2OgtBrWrP87XDViaydqSjXMRA==}
+  shadcn@4.24.1:
+    resolution: {integrity: sha512-5IRU24q2tnvgbdSq8ETiubSkOUci+HmcnRSWrOa1e1pXeiFdSbYbHNMF6/6/lgJeX6EK5matRuWUSv2LwqIFcA==}
     engines: {node: '>=20.18.1'}
     hasBin: true
 
@@ -5448,18 +5448,20 @@ packages:
 
 snapshots:
 
-  '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)':
+  '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)(express@5.3.0)':
     dependencies:
       uuid: 11.1.1
     optionalDependencies:
       '@grpc/grpc-js': 1.14.7
+      express: 5.3.0
 
-  '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)':
+  '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)(express@5.3.0)':
     dependencies:
       jose: 6.2.19
       uuid: 11.1.1
     optionalDependencies:
       '@grpc/grpc-js': 1.14.7
+      express: 5.3.0
 
   '@ai-sdk/anthropic@4.0.114(zod@4.6.7)':
     dependencies:
@@ -6350,10 +6352,10 @@ snapshots:
     dependencies:
       '@lukeed/csprng': 1.1.0
 
-  '@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
+  '@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(express@5.3.0)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)':
     dependencies:
-      '@a2a-js/sdk-v0_3': '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)'
-      '@a2a-js/sdk-v1': '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)'
+      '@a2a-js/sdk-v0_3': '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)(express@5.3.0)'
+      '@a2a-js/sdk-v1': '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)(express@5.3.0)'
       '@ai-sdk/provider-utils-v6': '@ai-sdk/provider-utils@4.0.66(zod@4.6.7)'
       '@ai-sdk/provider-utils-v7': '@ai-sdk/provider-utils@5.0.81(zod@4.6.7)'
       '@ai-sdk/provider-v5': '@ai-sdk/provider@2.0.5'
@@ -6369,7 +6371,7 @@ snapshots:
       execa: 9.6.1
       fastq: 1.20.3
       hono: 4.13.23
-      hono-openapi: 1.6.0(effect@3.22.6)(hono@4.13.23)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
+      hono-openapi: 1.6.0(effect@3.22.6)(hono@4.13.23)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       ignore: 7.0.17
       jpeg-js: 0.4.4
       json-schema: 0.4.0
@@ -6404,9 +6406,9 @@ snapshots:
       - zod-openapi
       - zod-to-json-schema
 
-  '@mastra/pg@1.39.0(@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))':
+  '@mastra/pg@1.39.0(@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(express@5.3.0)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))':
     dependencies:
-      '@mastra/core': 1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
+      '@mastra/core': 1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(express@5.3.0)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       async-mutex: 0.5.0
       pg: 8.23.1
       pg-connection-string: 2.14.1
@@ -7025,7 +7027,7 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
-  '@shadcn/registry@0.3.0':
+  '@shadcn/registry@0.3.1':
     dependencies:
       '@babel/core': 7.29.17
       '@babel/parser': 7.29.17
@@ -7088,7 +7090,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
+  '@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@types/json-schema': 7.0.15
@@ -7097,10 +7099,11 @@ snapshots:
       effect: 3.22.6
       valibot: 1.4.2(typescript@6.0.3)
       zod: 4.6.7
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
 
-  '@standard-community/standard-openapi@0.2.12(@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))(@standard-schema/spec@1.1.0)(effect@3.22.6)(openapi-types@12.1.3)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
+  '@standard-community/standard-openapi@0.2.12(@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))(@standard-schema/spec@1.1.0)(effect@3.22.6)(openapi-types@12.1.3)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
-      '@standard-community/standard-json': 0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
+      '@standard-community/standard-json': 0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@standard-schema/spec': 1.1.0
       openapi-types: 12.1.3
     optionalDependencies:
@@ -8571,11 +8574,11 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono-openapi@1.6.0(effect@3.22.6)(hono@4.13.23)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7):
+  hono-openapi@1.6.0(effect@3.22.6)(hono@4.13.23)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
       '@hono/standard-validator': 0.4.1(@standard-schema/spec@1.1.0)(hono@4.13.23)
-      '@standard-community/standard-json': 0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
-      '@standard-community/standard-openapi': 0.2.12(@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))(@standard-schema/spec@1.1.0)(effect@3.22.6)(openapi-types@12.1.3)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
+      '@standard-community/standard-json': 0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
+      '@standard-community/standard-openapi': 0.2.12(@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7))(@standard-schema/spec@1.1.0)(effect@3.22.6)(openapi-types@12.1.3)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
       '@standard-schema/spec': 1.1.0
       '@types/json-schema': 7.0.15
       hono: 4.13.23
@@ -9891,7 +9894,7 @@ snapshots:
 
   setprototypeof@1.2.0: {}
 
-  shadcn@4.24.0:
+  shadcn@4.24.1:
     dependencies:
       '@babel/core': 7.29.17
       '@babel/parser': 7.29.17
@@ -9899,7 +9902,7 @@ snapshots:
       '@babel/preset-typescript': 7.29.17(@babel/core@7.29.17)
       '@dotenvx/dotenvx': 1.75.1
       '@modelcontextprotocol/server': 2.4.0
-      '@shadcn/registry': 0.3.0
+      '@shadcn/registry': 0.3.1
       '@types/validate-npm-package-name': 4.0.2
       browserslist: 4.29.6
       cn: 0.2.6
