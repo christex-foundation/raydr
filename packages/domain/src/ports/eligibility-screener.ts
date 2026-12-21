@@ -9,6 +9,8 @@ export type EligibilityInput = {
   maturity: string | null;
   license: string | null;
   sdgs: { sdgId: number; rationale: string | null }[];
+  /** The owner's answer to "Do you plan to apply to be a digital public good?"; null when not decided (#244). */
+  dpgIntent?: boolean | null;
   /** Repository inventory summary and README excerpts, when a repository is connected (P1.6). */
   repository?: { fullName: string; files: string[]; readmeExcerpt?: string };
 };

@@ -140,6 +140,7 @@ export function createAdmissionService({ uow, clock, screener }: Deps) {
             maturity: project.maturity,
             license: project.license,
             sdgs: project.sdgs,
+            dpgIntent: project.dpgIntent,
             repository: await repositoryEvidence(projectId),
           },
           { correlationId: opts.correlationId },
