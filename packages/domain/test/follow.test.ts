@@ -127,11 +127,18 @@ describe('following a project (#109)', () => {
     const t = await tasks.create(owner, projectId, { title: 'Draw the logo' });
     await people.follow(fan, 'followed', true);
     await people.saveTask(fan, t.id, true);
+    const openTasks = await h.prisma.task.count({
+      where: { projectId, state: 'OPEN', isPrivate: false, duplicateOfId: null },
+    });
     expect(await people.following(fan)).toMatchObject({
-      projects: [{ slug: 'followed', name: 'Followed' }],
+      projects: [{ slug: 'followed', name: 'Followed', openTasks }],
       tasks: [{ id: t.id, title: 'Draw the logo', project: { slug: 'followed' } }],
     });
     expect(await people.following(owner)).toMatchObject({ tasks: [] });
+    // A task sent back to Proposed drops off too: its page is no longer public.
+    await h.prisma.task.update({ where: { id: t.id }, data: { state: 'PROPOSED' } });
+    expect(await people.following(fan)).toMatchObject({ tasks: [] });
+    await h.prisma.task.update({ where: { id: t.id }, data: { state: 'OPEN' } });
     // A company that stops being public drops off the lists, and so do its tasks.
     await h.prisma.project.update({ where: { id: projectId }, data: { visibility: 'UNLISTED' } });
     expect(await people.following(fan)).toEqual({ projects: [], tasks: [] });
