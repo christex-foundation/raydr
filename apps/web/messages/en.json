@@ -3269,6 +3269,9 @@
       "helpBody": "Tasks under a milestone that isn’t marked Private are listed on Raydr’s open tasks, where contributors can offer to do them.",
       "optional": "Optional",
       "go": "Open the roadmap",
+      "listed": "Your public tasks are now listed for contributors.",
+      "listedLink": "See open tasks",
+      "gotIt": "Got it",
       "done": "done"
     }
   },

@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { FirstStepsDone } from './first-steps-done';
 
 type Milestone = {
   id: string;
@@ -11,7 +12,7 @@ type Milestone = {
 
 /**
  * The owner's first screen after approval (#124): the stage and what it is for, then accept a
- * milestone, add a task, and optionally let outsiders help. Gone once the first two are done.
+ * milestone, add a task, and optionally let outsiders help. Stays until the owner closes it after the first two.
  */
 export async function FirstSteps({
   projectId,
@@ -93,6 +94,19 @@ export async function FirstSteps({
           </li>
         ))}
       </ol>
+      {steps[1]!.done && (
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-sm">
+          {steps[2]!.done && (
+            <p className="text-muted-foreground">
+              {t('listed')}{' '}
+              <Link href="/tasks" className="text-foreground underline underline-offset-4">
+                {t('listedLink')}
+              </Link>
+            </p>
+          )}
+          <FirstStepsDone projectId={projectId} label={t('gotIt')} />
+        </div>
+      )}
     </section>
   );
 }
