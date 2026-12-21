@@ -396,7 +396,18 @@
     "reached": "Milestones reached",
     "reachedVerified": "Verified {date}",
     "reachedSelf": "Self-reported",
-    "reachedNote": "Verified means Raydr checked the evidence for that milestone. It does not mean Raydr certifies the company."
+    "reachedNote": "Verified means Raydr checked the evidence for that milestone. It does not mean Raydr certifies the company.",
+    "supportAsked": "Help the team is asking for: {kinds}.",
+    "supportCard": "Needs help: {kinds}",
+    "supportFilter": "Needs help",
+    "supportAnyKind": "With anything",
+    "supportKinds": {
+      "FUNDING": "Funding",
+      "MAINTAINERS": "People to help run it",
+      "DESIGN": "Design",
+      "TRANSLATION": "Translation",
+      "OTHER": "Something else"
+    }
   },
   "Explore": {
     "sortBy": "Sort by",

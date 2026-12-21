@@ -26,6 +26,8 @@ type Card = {
   showcase?: { count: number; cover: { id: string; kind: string } | null };
   /** Discussion size; the conversation itself lives on the project page. */
   comments?: number;
+  /** What help the owner asked for (#95); empty when not asking. */
+  supportNeeds?: string[];
 };
 
 /** Momentum lines, worded by the page (Explore) so their messages stay on the server. */
@@ -147,6 +149,11 @@ export function ProjectCard({
           </p>
         )}
         {p.summary && <p className="mt-3 line-clamp-2 text-sm text-ink-2">{p.summary}</p>}
+        {!!p.supportNeeds?.length && (
+          <p className="mt-3 text-sm font-medium text-foreground">
+            {t('supportCard', { kinds: p.supportNeeds.map((k) => t(`supportKinds.${k}`)).join(', ') })}
+          </p>
+        )}
         <div className="mt-auto pt-5">
           {!p.dpg ? null : p.assessment ? (
             <Readiness compact {...p.assessment} />
