@@ -6,6 +6,7 @@
   "engines": {
     "node": ">=26"
   },
+  "author": "Christex Engineering Team | Saidu Bundu-Kamara",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
