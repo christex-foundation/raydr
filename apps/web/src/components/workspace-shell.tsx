@@ -17,6 +17,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Wordmark } from '@/components/brand/wordmark';
 import { PageTransition } from '@/components/page-transition';
+import { Toaster } from '@/components/ui/sonner';
 import { MenuDisclosure } from '@/components/menu-disclosure';
 import { SideNav, SideNavCurrent } from '@/components/side-nav';
 import { projectHref } from '@/lib/project-href';
@@ -214,6 +215,7 @@ export async function WorkspaceShell({
           <PageTransition>{children}</PageTransition>
         </div>
       </div>
+      <Toaster />
     </div>
   );
 }

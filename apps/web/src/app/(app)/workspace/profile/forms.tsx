@@ -8,6 +8,7 @@ import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { SaveBar, useLeaveWarning } from '@/components/save-bar';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/sonner';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 import { Avatar } from '@/components/avatar';
@@ -56,7 +57,6 @@ export function ProfileForm({
 }) {
   const t = useTranslations('Profile');
   const { run, busy, error } = useAction();
-  const [saved, setSaved] = useState(false);
   // What's typed, kept as-is: rebuilding it from the parsed list would eat a trailing comma or space mid-word.
   const [topics, setTopics] = useState((profile?.interests ?? []).join(', '));
   const [name, setName] = useState(identity.displayName);
@@ -110,7 +110,6 @@ export function ProfileForm({
       className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]"
       onSubmit={(e) => {
         e.preventDefault();
-        setSaved(false);
         void run(async () => {
           await api('/api/v1/me', {
             method: 'PATCH',
@@ -120,7 +119,7 @@ export function ProfileForm({
             method: 'PUT',
             body: { ...p, headline: p.headline || null },
           });
-          setSaved(true);
+          toast.success(t('saved'));
           setBaseline(JSON.stringify([p, name, bio]));
         });
       }}
@@ -468,11 +467,8 @@ export function ProfileForm({
         <Button type="submit" size="lg" disabled={busy}>
           {t('save')}
         </Button>
-        <span
-          role="status"
-          className={`text-sm ${saved && !dirty ? 'text-success' : 'text-muted-foreground'}`}
-        >
-          {saved && !dirty ? t('saved') : dirty ? t('previewUnsaved') : ''}
+        <span role="status" className="text-sm text-muted-foreground">
+          {dirty ? t('previewUnsaved') : ''}
         </span>
         <FormError code={error} />
       </SaveBar>
@@ -673,7 +669,10 @@ export function MyWork({ assignments }: { assignments: Assignment[] }) {
                     question={t('withdrawConfirm')}
                     yes={t('withdraw')}
                     onConfirm={() =>
-                      run(() => api(`/api/v1/assignments/${a.id}/withdraw`, { method: 'POST' }))
+                      run(async () => {
+                        await api(`/api/v1/assignments/${a.id}/withdraw`, { method: 'POST' });
+                        toast.success(t('withdrawn'));
+                      })
                     }
                   >
                     {t('withdraw')}

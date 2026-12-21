@@ -77,7 +77,6 @@ export function EntryForm({
   const t = messageReader(messages);
   const router = useRouter();
   const { run, busy, error, stepUp } = useAdminAction();
-  const [saved, setSaved] = useState(false);
   const [f, setF] = useState({
     ...initial,
     countries: initial.countries.join(', '),
@@ -90,7 +89,6 @@ export function EntryForm({
   const [dirty, setDirty] = useState(false);
   useLeaveWarning(dirty);
   const set = (k: keyof typeof f, v: unknown) => {
-    setSaved(false);
     setDirty(true);
     setF((x) => ({ ...x, [k]: v }));
   };
@@ -193,7 +191,7 @@ export function EntryForm({
           void run(async () => {
             if (id) {
               await api(`/api/v1/admin/playbook/${id}`, { method: 'PATCH', body });
-              setSaved(true);
+
               setDirty(false);
             } else {
               const made = await api<{ id: string }>('/api/v1/admin/playbook', {
@@ -291,7 +289,7 @@ export function EntryForm({
             {id ? t('save') : t('create')}
           </Button>
           <span role="status" className="text-sm text-muted-foreground">
-            {saved ? t('saved') : dirty ? t('unsaved') : ''}
+            {dirty ? t('unsaved') : ''}
           </span>
           <FormError code={error} />
         </SaveBar>

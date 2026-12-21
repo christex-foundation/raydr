@@ -3,17 +3,13 @@
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { toast } from '@/components/ui/sonner';
 import { ApiError } from '@/lib/api';
 import { StepUp } from './step-up';
 
-/** Says an action worked in the console's status line (layout.tsx), and keeps keyboard focus on the page. */
+/** Says an action worked, and keeps keyboard focus on the page. */
 function announce(message: string) {
-  const line = document.getElementById('admin-status');
-  if (!line) return;
-  line.textContent = message;
-  setTimeout(() => {
-    if (line.textContent === message) line.textContent = '';
-  }, 5000);
+  toast.success(message);
   // The row that was acted on usually leaves the list and takes focus with it: put focus back at the page top.
   setTimeout(() => {
     if (document.activeElement === document.body) document.getElementById('main')?.focus();

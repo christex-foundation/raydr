@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/sonner';
 import { API_TOKEN_SCOPES } from '@pipeline/contracts';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
@@ -112,7 +113,12 @@ export function SessionList({
             disabled={busy}
             question={t('revokeOthersConfirm')}
             yes={t('revokeOthersYes')}
-            onConfirm={() => run(() => api('/api/v1/me/sessions/revoke', { method: 'POST' }))}
+            onConfirm={() =>
+              run(async () => {
+                await api('/api/v1/me/sessions/revoke', { method: 'POST' });
+                toast.success(t('othersSignedOut'));
+              })
+            }
           >
             {t('revokeOthers')}
           </ConfirmButton>
@@ -166,7 +172,12 @@ export function ApiTokens({ tokens }: { tokens: ApiTokenRow[] }) {
                 disabled={busy}
                 question={t('tokenRevokeConfirm', { name: k.name })}
                 yes={t('tokenRevoke')}
-                onConfirm={() => run(() => api(`/api/v1/me/api-tokens/${k.id}`, { method: 'DELETE' }))}
+                onConfirm={() =>
+                  run(async () => {
+                    await api(`/api/v1/me/api-tokens/${k.id}`, { method: 'DELETE' });
+                    toast.success(t('tokenRevoked'));
+                  })
+                }
               >
                 {t('tokenRevoke')}
               </ConfirmButton>

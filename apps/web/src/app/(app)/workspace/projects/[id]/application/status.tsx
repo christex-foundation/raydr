@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/sonner';
 import { api } from '@/lib/api';
 import { useAction } from '@/lib/use-action';
 
@@ -35,7 +36,6 @@ export function ExternalStatus({
 }) {
   const t = useTranslations('Application');
   const { run, busy, error } = useAction();
-  const [saved, setSaved] = useState(false);
   const [state, setState] = useState<Status['state'] | ''>(status?.state ?? '');
   const [submittedOn, setSubmittedOn] = useState(status?.submittedOn.slice(0, 10) ?? '');
   const [registryUrl, setRegistryUrl] = useState(status?.registryUrl ?? '');
@@ -68,7 +68,6 @@ export function ExternalStatus({
           className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
-            setSaved(false);
             void run(async () => {
               await api(`/api/v1/projects/${projectId}/application/status`, {
                 method: 'PUT',
@@ -79,7 +78,7 @@ export function ExternalStatus({
                   note: note || undefined,
                 },
               });
-              setSaved(true);
+              toast.success(t('statusSaved'));
             });
           }}
         >
@@ -128,11 +127,7 @@ export function ExternalStatus({
             </Button>
             {/* A greyed-out button with no reason reads as broken: say what it is waiting for. */}
             <span role="status" className="font-normal text-muted-foreground">
-              {saved
-                ? t('statusSaved')
-                : !state || !submittedOn || (recognized && !registryUrl)
-                  ? t('statusNeeds')
-                  : ''}
+              {!state || !submittedOn || (recognized && !registryUrl) ? t('statusNeeds') : ''}
             </span>
           </div>
           <FormError code={error} />

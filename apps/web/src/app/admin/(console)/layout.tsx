@@ -20,6 +20,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Wordmark } from '@/components/brand/wordmark';
 import { PageTransition } from '@/components/page-transition';
+import { Toaster } from '@/components/ui/sonner';
 import { ADMIN_NAMESPACES, pickClientMessages } from '@/i18n/client-namespaces';
 import { currentActor } from '@/server/actor';
 import { signOut } from '@/server/auth';
@@ -184,12 +185,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
               <PageTransition>{children}</PageTransition>
             </div>
           </div>
-          {/* useAdminAction writes here after a decision: the row it acted on usually leaves the page. */}
-          <p
-            id="admin-status"
-            role="status"
-            className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-control border border-border bg-card px-4 py-2 text-sm empty:hidden"
-          />
+          <Toaster />
         </div>
       </div>
     </NextIntlClientProvider>
