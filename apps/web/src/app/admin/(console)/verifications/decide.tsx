@@ -5,12 +5,12 @@ import { useState } from 'react';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
-import { useAction } from '@/lib/use-action';
+import { useAdminAction } from '../use-admin-action';
 import { area, label } from '../classes';
 
 export function Decide({ id, canVerify }: { id: string; canVerify: boolean }) {
   const t = useTranslations('OrgVerification');
-  const { run, busy, error } = useAction();
+  const { run, busy, error, stepUp } = useAdminAction();
   const [reason, setReason] = useState('');
   const send = (decision: string) =>
     run(() =>
@@ -21,6 +21,7 @@ export function Decide({ id, canVerify }: { id: string; canVerify: boolean }) {
     <div className="space-y-3">
       <label className={label}>
         {t('reason')}
+        <span className="block text-sm font-normal text-muted-foreground">{t('reasonMin')}</span>
         <textarea
           value={reason}
           onChange={(e) => setReason(e.target.value)}
@@ -28,6 +29,7 @@ export function Decide({ id, canVerify }: { id: string; canVerify: boolean }) {
           className={`${area} mt-2 font-normal`}
         />
       </label>
+      {!canVerify && <p className="text-sm text-muted-foreground">{t('verifyLocked')}</p>}
       <FormError code={error} />
       <div className="flex flex-wrap gap-2">
         <Button disabled={off || !canVerify} onClick={() => send('VERIFIED')}>
@@ -40,6 +42,7 @@ export function Decide({ id, canVerify }: { id: string; canVerify: boolean }) {
           {t('reject')}
         </Button>
       </div>
+      {stepUp}
     </div>
   );
 }

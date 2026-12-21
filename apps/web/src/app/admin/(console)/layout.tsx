@@ -179,11 +179,17 @@ export default async function AdminLayout({ children }: { children: ReactNode })
               />
             </div>
           </header>
-          <div id="main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div id="main" tabIndex={-1} className="flex-1 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8">
             <div className="mx-auto max-w-[84rem]">
               <PageTransition>{children}</PageTransition>
             </div>
           </div>
+          {/* useAdminAction writes here after a decision: the row it acted on usually leaves the page. */}
+          <p
+            id="admin-status"
+            role="status"
+            className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-control border border-border bg-card px-4 py-2 text-sm empty:hidden"
+          />
         </div>
       </div>
     </NextIntlClientProvider>

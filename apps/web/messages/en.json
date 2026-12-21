@@ -236,7 +236,7 @@
     "reinstate": "Reinstate",
     "archive": "Archive",
     "actionFailed": "That did not work ({code}).",
-    "stepUpPrompt": "This action needs a fresh check. Enter the 6-digit code from your authenticator app.",
+    "stepUpPrompt": "This action needs a fresh check. Enter the 6-digit code from your authenticator app and it carries on by itself. The check lasts 10 minutes.",
     "stepUpCode": "Authenticator code",
     "stepUpSubmit": "Verify",
     "stepUpFailed": "Verification failed ({code}).",
@@ -275,7 +275,17 @@
       "noHarm": "No harmful-use concern",
       "note": "Both are advisory and run on the submission as it is now. The owner sees the full assessment only after acceptance."
     },
-    "stage": "Stage"
+    "stage": "Stage",
+    "done": "Done. This page is up to date.",
+    "suspendConfirm": "Suspend this company? The owner sees your reason.",
+    "archiveConfirm": "Archive this company? The owner sees your reason.",
+    "reasonMin": "At least 10 characters. The buttons unlock once the reason is long enough.",
+    "overrideStatuses": {
+      "MET": "Met",
+      "PARTIAL": "Partly met",
+      "NOT_MET": "Not met",
+      "HUMAN_VERIFICATION_REQUIRED": "Needs a person to check"
+    }
   },
   "Nav": {
     "main": "Main",
@@ -704,7 +714,8 @@
     "roadmap_evidence_required": "Add a link or a note first.",
     "roadmap_verification_in_progress": "This milestone is already with a reviewer or verified.",
     "roadmap_verification_not_waiting": "This milestone is no longer waiting. The founder may have changed it.",
-    "roadmap_verification_reason_required": "Give a reason so the founder knows what to add."
+    "roadmap_verification_reason_required": "Give a reason so the founder knows what to add.",
+    "auth_step_up_required": "Your admin check has expired. Reload the page and enter a new code."
   },
   "Account": {
     "title": "Settings",
@@ -1947,7 +1958,9 @@
       "hide_profile": "Profile hidden",
       "hide_comment": "Comment hidden",
       "hide_task": "Task hidden"
-    }
+    },
+    "sure": "Go ahead? The person sees your reason.",
+    "whyMin": "At least 10 characters."
   },
   "Appeal": {
     "title": "Moderation decision",
@@ -2020,7 +2033,10 @@
     "project": "Company",
     "runs": "Agent runs",
     "tokensIn": "Input tokens",
-    "tokensOut": "Output tokens"
+    "tokensOut": "Output tokens",
+    "retryNamed": "Retry {name}",
+    "discardNamed": "Discard {name}",
+    "discardConfirm": "Discard this job? It will not run again."
   },
   "OrgVerification": {
     "title": "Organization verification",
@@ -2056,7 +2072,9 @@
     "reason": "Reason (shown to the organization)",
     "verify": "Verify",
     "askInfo": "Ask for more information",
-    "reject": "Reject"
+    "reject": "Reject",
+    "reasonMin": "At least 10 characters.",
+    "verifyLocked": "Verify unlocks once the organization confirms its official email."
   },
   "Funding": {
     "notPayment": "Funding commitment, not a payment. Raydr never moves money.",
@@ -2315,7 +2333,8 @@
     "start": "Start",
     "complete": "Mark done",
     "completeDeletion": "Delete and anonymize",
-    "reject": "Decline"
+    "reject": "Decline",
+    "deletionConfirm": "I have checked this is the right account. Deleting it cannot be undone."
   },
   "Footer": {
     "blurb": "An accelerator that takes your idea to market, built in Freetown.",
@@ -2994,7 +3013,8 @@
     "decideNow": "Needs a decision",
     "decideNowClear": "Nothing is waiting for a decision.",
     "showAll": "Show all {n}",
-    "showFewer": "Show fewer"
+    "showFewer": "Show fewer",
+    "toDecisions": "Skip to the decision"
   },
   "AdminAgents": {
     "lede": "Every call Raydr makes to an AI model: which agent ran, for which company, how long it took and whether it worked. Agents only advise; people decide.",
@@ -3528,7 +3548,9 @@
       "MONTHLY": "Monthly",
       "QUARTERLY": "Every 3 months",
       "YEARLY": "Yearly"
-    }
+    },
+    "retireConfirm": "Retire this entry? It is no longer suggested. Roadmaps that already use it keep it.",
+    "unsaved": "Unsaved changes"
   },
   "AdminMilestones": {
     "lede": "Finished milestones whose founders asked for a check. Open the evidence and compare it with what the milestone asks for. Verifying says Raydr saw this evidence, nothing more.",

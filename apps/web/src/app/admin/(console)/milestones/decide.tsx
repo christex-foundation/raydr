@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
-import { useAction } from '@/lib/use-action';
+import { useAdminAction } from '../use-admin-action';
 import { area, label } from '../classes';
 
 /** Labels come from the server page: this namespace isn't shipped to the browser. */
@@ -15,7 +15,7 @@ export function Decide({
   id: string;
   labels: { reason: string; verify: string; askMore: string };
 }) {
-  const { run, busy, error } = useAction();
+  const { run, busy, error, stepUp } = useAdminAction();
   const [reason, setReason] = useState('');
   const send = (decision: string) =>
     run(() =>
@@ -49,6 +49,7 @@ export function Decide({
           {labels.askMore}
         </Button>
       </div>
+      {stepUp}
     </div>
   );
 }

@@ -5,12 +5,12 @@ import { useState } from 'react';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
-import { useAction } from '@/lib/use-action';
+import { useAdminAction } from '../use-admin-action';
 import { area, label } from '../classes';
 
 export function HandleRequest({ id, type, status }: { id: string; type: string; status: string }) {
   const t = useTranslations('PrivacyQueue');
-  const { run, busy, error } = useAction();
+  const { run, busy, error, stepUp } = useAdminAction();
   const [resolution, setResolution] = useState('');
   const send = (to: 'IN_PROGRESS' | 'COMPLETED' | 'REJECTED') =>
     run(() =>
@@ -20,6 +20,7 @@ export function HandleRequest({ id, type, status }: { id: string; type: string; 
       }),
     );
   const ok = resolution.trim().length >= 10;
+  const [sure, setSure] = useState(false);
   return (
     <div className="space-y-3">
       {type === 'DELETION' && (
@@ -36,6 +37,17 @@ export function HandleRequest({ id, type, status }: { id: string; type: string; 
           className={`${area} mt-2 font-normal`}
         />
       </label>
+      {type === 'DELETION' && (
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-4 accent-[var(--color-signal)]"
+            checked={sure}
+            onChange={(e) => setSure(e.target.checked)}
+          />
+          {t('deletionConfirm')}
+        </label>
+      )}
       <FormError code={error} />
       <div className="flex flex-wrap gap-2">
         {status === 'OPEN' && (
@@ -45,7 +57,7 @@ export function HandleRequest({ id, type, status }: { id: string; type: string; 
         )}
         <Button
           variant={type === 'DELETION' ? 'destructive' : 'default'}
-          disabled={busy || !ok}
+          disabled={busy || !ok || (type === 'DELETION' && !sure)}
           onClick={() => send('COMPLETED')}
         >
           {t(type === 'DELETION' ? 'completeDeletion' : 'complete')}
@@ -54,6 +66,7 @@ export function HandleRequest({ id, type, status }: { id: string; type: string; 
           {t('reject')}
         </Button>
       </div>
+      {stepUp}
     </div>
   );
 }

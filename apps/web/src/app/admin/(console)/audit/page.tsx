@@ -39,11 +39,21 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
             <table className={`${tbl.table} min-w-[64rem]`}>
               <thead className={tbl.head}>
                 <tr className={tbl.headRow}>
-                  <th className={`${tbl.th} pt-4`}>{t('when')}</th>
-                  <th className={`${tbl.th} pt-4`}>{t('actor')}</th>
-                  <th className={`${tbl.th} pt-4`}>{t('action')}</th>
-                  <th className={`${tbl.th} pt-4`}>{t('target')}</th>
-                  <th className={`${tbl.th} pt-4`}>{t('reason')}</th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('when')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('actor')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('action')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('target')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('reason')}
+                  </th>
                 </tr>
               </thead>
               <tbody className={tbl.body}>

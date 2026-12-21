@@ -58,6 +58,13 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
         </span>
       }
     >
+      {/* On narrower screens the decision panel sits after all the evidence: offer the way down from the top. */}
+      <a
+        href="#decide"
+        className="mb-4 inline-block text-sm underline decoration-signal decoration-2 underline-offset-4 hover:decoration-current xl:hidden"
+      >
+        {tp('toDecisions')}
+      </a>
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="min-w-0 space-y-6">
           {inReview && (
@@ -281,8 +288,9 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
         </div>
 
         <aside
+          id="decide"
           aria-label={tp('decisions')}
-          className="space-y-4 xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto"
+          className="scroll-mt-20 space-y-4 xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto"
         >
           {project.state === 'UNDER_REVIEW' && <DecisionForm projectId={project.id} />}
           {(live || (project.state === 'ARCHIVED' && project.archivedByAdmin)) && (
