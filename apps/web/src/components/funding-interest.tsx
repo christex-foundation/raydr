@@ -16,10 +16,11 @@ export function FundingInterest({ slug, orgs }: { slug: string; orgs: { id: stri
   const [org, setOrg] = useState(orgs[0]!.id);
   const [notes, setNotes] = useState('');
   return (
-    <details className="rounded-md border p-3 text-sm">
-      <summary className="cursor-pointer font-medium">{t('interest')}</summary>
+    <details className="rounded-card border border-border bg-card p-5 text-sm">
+      <summary className="flex min-h-11 cursor-pointer items-center font-medium">{t('interest')}</summary>
+      <p className="text-muted-foreground">{t('interestHelp')}</p>
       <form
-        className="mt-2 space-y-2"
+        className="mt-3 space-y-3"
         onSubmit={async (e) => {
           e.preventDefault();
           const r = await run(
@@ -38,11 +39,7 @@ export function FundingInterest({ slug, orgs }: { slug: string; orgs: { id: stri
         {orgs.length > 1 && (
           <label className="block">
             {t('asOrg')}
-            <select
-              value={org}
-              onChange={(e) => setOrg(e.target.value)}
-              className="ml-2 rounded-md border bg-background px-1"
-            >
+            <select value={org} onChange={(e) => setOrg(e.target.value)} className="field mt-1 w-full">
               {orgs.map((o) => (
                 <option key={o.id} value={o.id}>
                   {o.name}
@@ -58,12 +55,12 @@ export function FundingInterest({ slug, orgs }: { slug: string; orgs: { id: stri
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
             maxLength={4000}
-            className="mt-1 w-full rounded-md border bg-background p-1"
+            className="field mt-1 h-auto w-full py-2"
           />
         </label>
         <p className="text-xs text-muted-foreground">{t('notPayment')}</p>
         <FormError code={error} />
-        <Button size="sm" type="submit" disabled={busy}>
+        <Button type="submit" disabled={busy}>
           {t('sendInterest')}
         </Button>
       </form>

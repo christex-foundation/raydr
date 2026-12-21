@@ -180,9 +180,9 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
               })}
             </ul>
           </nav>
-          <p className="font-display text-sm" aria-live="polite">
+          <h2 id="results-h" className="font-display text-sm font-normal">
             {t('results', { count: res.total })}
-          </p>
+          </h2>
         </div>
         {res.items.length === 0 ? (
           <EmptyState
@@ -191,9 +191,14 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
             mood="concerned"
             title={t('emptyTitle')}
             body={t('emptyBody')}
+            action={
+              <Link href="/explore" className={buttonVariants({ variant: 'outline' })}>
+                {t('clearFilters')}
+              </Link>
+            }
           />
         ) : (
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul aria-labelledby="results-h" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {res.items.map((p, i) => (
               <Reveal as="li" key={p.slug} delay={(i % 3) * 0.05}>
                 <ProjectCard p={p} contributors={people[p.slug]} pulse={pulse(p)} />

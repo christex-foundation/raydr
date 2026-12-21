@@ -22,14 +22,19 @@ export function Report({
   const [reason, setReason] = useState<(typeof REASONS)[number]>('spam');
   const [details, setDetails] = useState('');
   const [done, setDone] = useState(false);
-  if (done) return <p className="text-xs text-muted-foreground">{t('thanks')}</p>;
+  if (done)
+    return (
+      <p role="status" className="text-sm text-muted-foreground">
+        {t('thanks')}
+      </p>
+    );
   return (
-    <details className="text-xs">
+    <details className="text-sm">
       <summary className="inline-flex min-h-11 cursor-pointer items-center text-muted-foreground hover:underline">
         {t('open')}
       </summary>
       <form
-        className="mt-2 max-w-sm space-y-2"
+        className="mt-2 max-w-sm space-y-3"
         onSubmit={async (e) => {
           e.preventDefault();
           const ok = await run(
@@ -46,7 +51,7 @@ export function Report({
           <select
             value={reason}
             onChange={(e) => setReason(e.target.value as typeof reason)}
-            className="ml-2 rounded-md border bg-background px-1 py-0.5"
+            className="field mt-1 w-full"
           >
             {REASONS.map((r) => (
               <option key={r} value={r}>
@@ -62,11 +67,11 @@ export function Report({
             onChange={(e) => setDetails(e.target.value)}
             maxLength={2000}
             rows={3}
-            className="mt-1 w-full rounded-md border bg-background p-1"
+            className="field mt-1 h-auto w-full py-2"
           />
         </label>
         <FormError code={error} />
-        <Button size="xs" type="submit" disabled={busy}>
+        <Button type="submit" disabled={busy}>
           {t('send')}
         </Button>
       </form>

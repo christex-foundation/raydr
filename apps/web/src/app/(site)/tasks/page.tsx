@@ -71,7 +71,9 @@ function TaskRow({ task, signedIn, t }: { task: Card; signedIn: boolean; t: T })
         {task.complexity && <TaskSize n={task.complexity} label={t('size', { n: task.complexity })} />}
         <span className="text-xs text-muted-foreground">{t(`detail.priority.${task.priority}`)}</span>
       </div>
-      <div className="relative lg:justify-self-end">{signedIn && <RequestTask taskId={task.id} />}</div>
+      <div className="relative lg:justify-self-end">
+        {signedIn && <RequestTask taskId={task.id} title={task.title} />}
+      </div>
     </article>
   );
 }
@@ -218,7 +220,7 @@ export default async function TasksPage({
                   )}
                 </div>
                 <div className="flex flex-col items-start gap-1 sm:col-start-2 lg:col-start-3 lg:items-end lg:justify-self-end">
-                  <RequestTask taskId={m.task.id} />
+                  <RequestTask taskId={m.task.id} title={m.task.title} />
                   <NotForMe taskId={m.task.id} />
                   <Report targetType="TASK" targetId={m.task.id} />
                 </div>
@@ -259,12 +261,14 @@ export default async function TasksPage({
             className="mt-8"
             seed={5}
             mood="concerned"
-            title={t('empty')}
-            body={t('emptyBody')}
+            title={t(filtered ? 'empty' : 'emptyNone')}
+            body={t(filtered ? 'emptyBody' : 'emptyNoneBody')}
             action={
-              <Link href="/tasks" className={buttonVariants({ variant: 'outline' })}>
-                {t('clearFilters')}
-              </Link>
+              filtered && (
+                <Link href="/tasks" className={buttonVariants({ variant: 'outline' })}>
+                  {t('clearFilters')}
+                </Link>
+              )
             }
           />
         ) : (
