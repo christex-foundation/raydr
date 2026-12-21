@@ -125,6 +125,21 @@ describe('admission', () => {
     await expect(admission().submit(owner, p.id)).rejects.toThrow('project.attestation_required');
   });
 
+  it('needs at least one SDG only when the company plans to apply as a digital public good', async () => {
+    const owner = await h.user('a-dpg-sdg@example.org');
+    const p = await projects().createDraft(owner, { name: 'DPG hopeful' });
+    const d = await projects().updateDraft(owner, p.id, p.revision, {
+      summary: 's',
+      problem: 'p',
+      category: 'OPEN_DATA',
+      dpgIntent: true,
+    });
+    await projects().attest(owner, p.id, OWNER_ATTESTATION.version);
+    await expect(admission().submit(owner, p.id)).rejects.toThrow('project.incomplete');
+    await projects().updateDraft(owner, p.id, d.revision, { sdgs: [{ sdgId: 4 }] });
+    await expect(admission().submit(owner, p.id)).resolves.toEqual({ state: 'SUBMITTED' });
+  });
+
   it('accepts an idea with no SDGs and nothing built, and shows reviewers its stage (#180)', async () => {
     const owner = await h.user('a-idea@example.org');
     const admin = await h.user('a-idea-admin@example.org', ['ADMIN']);
