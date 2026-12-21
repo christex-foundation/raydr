@@ -58,6 +58,10 @@ export const OpenTasksQuery = z.object({
     .regex(/^(\d|9[abc])$/)
     .optional(),
   project: z.string().max(80).optional(),
+  /** Task size bands over complexity 1–5: small 1–2, medium 3, large 4–5. */
+  size: z.enum(['small', 'medium', 'large']).optional(),
+  /** Contribution type: a skill category, e.g. engineering, documentation, design. */
+  type: Slug.optional(),
 });
 export const AssignmentRequestBody = z.object({ message: z.string().trim().max(1000).optional() });
 export const AssignmentDecisionBody = z.object({ approve: z.boolean() });
