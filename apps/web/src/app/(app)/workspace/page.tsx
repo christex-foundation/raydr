@@ -11,17 +11,19 @@ import { getContainer } from '@/server/container';
 import { EmptyState } from '@/components/empty-state';
 import { projectHref } from '@/lib/project-href';
 import { WorkspaceTour } from './workspace-tour';
+import { SkipSetup } from './skip-setup';
 
 export default async function Workspace({ searchParams }: { searchParams: Promise<{ joined?: string }> }) {
   const actor = await requireUser('/workspace');
   const { joined: joinedId } = await searchParams;
   const t = await getTranslations('Workspace');
   const s = getContainer().services;
-  const [projects, orgs, nudge, offerTour] = await Promise.all([
+  const [projects, orgs, nudge, offerTour, setup] = await Promise.all([
     s.projects.listMine(actor),
     s.organizations.listMine(actor),
     s.owners.profileNudge(actor),
     s.identity.hasPendingWorkspaceTour(actor),
+    s.contributors.needsSetup(actor),
   ]);
   // Readiness for the live projects this person can manage; anything else (or a failed read) shows no signal.
   const readiness = new Map(
@@ -82,6 +84,27 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
               <ArrowRight aria-hidden />
             </Link>
           )}
+        </aside>
+      )}
+      {setup && !nudge && (
+        <aside
+          aria-labelledby="setup-h"
+          className="flex flex-col gap-5 rounded-card border border-primary/25 bg-primary/[0.04] p-5 sm:flex-row sm:items-center sm:p-6"
+        >
+          <Dit mood="happy" className="size-14 shrink-0" />
+          <div className="min-w-0 flex-1 space-y-1">
+            <h2 id="setup-h" className="font-medium text-balance">
+              {t('setupTitle')}
+            </h2>
+            <p className="text-sm text-muted-foreground">{t('setupBody')}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <SkipSetup label={t('setupSkip')} />
+            <Link href="/workspace/welcome" className={buttonVariants({ size: 'lg' })}>
+              {t('setupAction')}
+              <ArrowRight aria-hidden />
+            </Link>
+          </div>
         </aside>
       )}
       {nudge && (

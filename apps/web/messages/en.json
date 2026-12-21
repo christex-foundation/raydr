@@ -868,6 +868,10 @@
     },
     "noProjectsTitle": "No companies yet",
     "noProjectsBody": "Tell us what you’re building, even if it’s only an idea. We’ll review it, then give you a roadmap for your stage.",
+    "setupTitle": "Want to help companies? Find tasks that fit you",
+    "setupBody": "Pick your skills and interests, and we'll show open tasks that match. It takes a minute.",
+    "setupAction": "Find my tasks",
+    "setupSkip": "Not now",
     "shareCreateTitle": "{count, plural, one {Your company is live. Give it a profile you can share} other {Your # companies are live. Give them a profile you can share}}",
     "shareCreateBody": "A public Raydr profile is one link that shows the companies you run. You pick what it shows, and your email never appears.",
     "shareCreateAction": "Set up profile",
@@ -1723,7 +1727,24 @@
     "previewEmpty": "Nothing is public yet. Tick what to show.",
     "previewUnsaved": "Save to publish these changes.",
     "levelNone": "Not set",
-    "allSkills": "Show all {n} skills"
+    "allSkills": "Show all {n} skills",
+    "setup": {
+      "title": "Find tasks that fit you",
+      "lede": "Tell us a little about what you do and care about. Every part is optional, and you can change it later on your profile.",
+      "skillsHelp": "Pick the ones you'd be happy to work with.",
+      "sdgs": "Goals you care about",
+      "sdgsHelp": "The UN Sustainable Development Goals companies on Raydr work toward. Optional.",
+      "handle": "Your page address",
+      "handleHelp": "Lowercase letters, numbers and dashes. Your profile stays private until you choose what to show.",
+      "save": "Show my matches",
+      "skip": "Skip for now",
+      "matchesTitle": "Tasks that match you",
+      "matchesLede": "A few open tasks picked from your skills and interests, with why each one fits.",
+      "matchesEmpty": "No open task matches you yet. Browse all open tasks, or add more skills to your profile.",
+      "seeAll": "See all open tasks",
+      "toWorkspace": "Go to your workspace",
+      "editLater": "You can change your skills and interests any time on <link>your profile</link>."
+    }
   },
   "Inbox": {
     "title": "Inbox ({n} unread)",
