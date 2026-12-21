@@ -1551,6 +1551,9 @@
     "skill": "Skill",
     "sdg": "SDG",
     "indicatorFilter": "Indicator",
+    "notForMe": "Not for me",
+    "dismissed": "We won't suggest this task to you again.",
+    "undo": "Undo",
     "typeFilter": "Type of work",
     "types": {
       "engineering": "Code",
@@ -1905,7 +1908,8 @@
     "target": {
       "PROJECT": "company",
       "CONTRIBUTOR": "contributor",
-      "COMMENT": "comment"
+      "COMMENT": "comment",
+      "TASK": "task"
     },
     "reasons": {
       "spam": "Spam",
@@ -1918,7 +1922,8 @@
     "act": {
       "PROJECT": "Suspend company",
       "CONTRIBUTOR": "Hide profile",
-      "COMMENT": "Hide comment"
+      "COMMENT": "Hide comment",
+      "TASK": "Hide task"
     },
     "dismiss": "Dismiss",
     "reverse": "Reverse",
@@ -1926,7 +1931,8 @@
     "action": {
       "suspend_project": "Company suspended",
       "hide_profile": "Profile hidden",
-      "hide_comment": "Comment hidden"
+      "hide_comment": "Comment hidden",
+      "hide_task": "Task hidden"
     }
   },
   "Appeal": {
@@ -1934,7 +1940,8 @@
     "action": {
       "suspend_project": "A moderator suspended your company.",
       "hide_profile": "A moderator hid your public contributor profile.",
-      "hide_comment": "A moderator hid a comment you wrote on a company page."
+      "hide_comment": "A moderator hid a comment you wrote on a company page.",
+      "hide_task": "A moderator took one of your company's tasks off the public task list. Your team can still see it."
     },
     "reason": "Reason",
     "reversed": "This decision was reversed.",

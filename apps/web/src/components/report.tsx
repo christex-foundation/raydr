@@ -14,7 +14,7 @@ export function Report({
   targetType,
   targetId,
 }: {
-  targetType: 'PROJECT' | 'CONTRIBUTOR' | 'COMMENT';
+  targetType: 'PROJECT' | 'CONTRIBUTOR' | 'COMMENT' | 'TASK';
   targetId: string;
 }) {
   const t = useTranslations('Report');
