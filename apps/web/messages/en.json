@@ -1316,6 +1316,7 @@
     "checkedOn": "Checked {date}",
     "qualityRun": "Product quality check",
     "askIntent": "Planning to apply to be a digital public good? <link>Turn on the DPG checks</link>",
+    "downloadReport": "Download the full report",
     "areas": {
       "2": "Licences",
       "4": "Building blocks",
