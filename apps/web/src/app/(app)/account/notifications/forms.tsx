@@ -61,7 +61,7 @@ export function Preferences({ types }: { types: Pref[] }) {
                 <td className="px-2 py-3 text-center align-middle">
                   <input
                     type="checkbox"
-                    className="size-4 accent-[var(--color-signal)]"
+                    className="size-4 accent-[var(--color-signal)] pointer-coarse:size-6"
                     aria-label={t('inAppFor', { type: name(p) })}
                     checked={p.inApp}
                     disabled={p.essential || busy}

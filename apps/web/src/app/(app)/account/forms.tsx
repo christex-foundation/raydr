@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { API_TOKEN_SCOPES } from '@pipeline/contracts';
@@ -102,13 +103,15 @@ export function SessionList({
           </button>
         )}
         {sessions.length > 1 && (
-          <Button
+          <ConfirmButton
             variant="outline"
             disabled={busy}
-            onClick={() => run(() => api('/api/v1/me/sessions/revoke', { method: 'POST' }))}
+            question={t('revokeOthersConfirm')}
+            yes={t('revokeOthersYes')}
+            onConfirm={() => run(() => api('/api/v1/me/sessions/revoke', { method: 'POST' }))}
           >
             {t('revokeOthers')}
-          </Button>
+          </ConfirmButton>
         )}
       </div>
       <FormError code={error} />
@@ -145,7 +148,7 @@ export function ApiTokens({ tokens }: { tokens: ApiTokenRow[] }) {
       {tokens.length > 0 ? (
         <ul className="divide-y divide-border border-y border-border text-sm">
           {tokens.map((k) => (
-            <li key={k.id} className="flex items-center justify-between gap-3 py-3">
+            <li key={k.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <span className="min-w-0">
                 <span className="block truncate font-medium">{k.name}</span>
                 <span className="text-muted-foreground">
@@ -153,14 +156,16 @@ export function ApiTokens({ tokens }: { tokens: ApiTokenRow[] }) {
                   {k.scopes.map((s) => t(`scope_${s.replace(':', '_')}`)).join(', ')} · {k.meta}
                 </span>
               </span>
-              <Button
+              <ConfirmButton
                 variant="ghost"
                 size="sm"
                 disabled={busy}
-                onClick={() => run(() => api(`/api/v1/me/api-tokens/${k.id}`, { method: 'DELETE' }))}
+                question={t('tokenRevokeConfirm', { name: k.name })}
+                yes={t('tokenRevoke')}
+                onConfirm={() => run(() => api(`/api/v1/me/api-tokens/${k.id}`, { method: 'DELETE' }))}
               >
                 {t('tokenRevoke')}
-              </Button>
+              </ConfirmButton>
             </li>
           ))}
         </ul>

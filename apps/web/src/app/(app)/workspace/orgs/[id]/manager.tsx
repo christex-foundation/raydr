@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
@@ -28,6 +29,7 @@ export function OrgManager(props: {
   const owner = props.myRole === 'OWNER';
   const manage = owner || props.myRole === 'ADMIN';
   const base = `/api/v1/orgs/${props.org.id}`;
+  const [saved, setSaved] = useState(false);
 
   if (props.part === 'settings')
     return manage ? (
@@ -46,8 +48,9 @@ export function OrgManager(props: {
           onSubmit={(e) => {
             e.preventDefault();
             const fd = new FormData(e.currentTarget);
-            void run(() =>
-              api(base, {
+            setSaved(false);
+            void run(async () => {
+              await api(base, {
                 method: 'PATCH',
                 body: {
                   revision: props.org.revision,
@@ -55,8 +58,9 @@ export function OrgManager(props: {
                   website: String(fd.get('website') || '') || null,
                   description: String(fd.get('description') || '') || null,
                 },
-              }),
-            );
+              });
+              setSaved(true);
+            });
           }}
         >
           <div className="space-y-1.5">
@@ -98,10 +102,15 @@ export function OrgManager(props: {
               className="field h-auto w-full py-2"
             />
           </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" disabled={busy}>
+              {t('save')}
+            </Button>
+            <span role="status" className="text-sm text-success">
+              {saved ? t('saved') : ''}
+            </span>
+          </div>
           <FormError code={error} />
-          <Button type="submit" disabled={busy}>
-            {t('save')}
-          </Button>
         </form>
       </section>
     ) : null;
@@ -126,7 +135,7 @@ export function OrgManager(props: {
               </span>
               <span className="block truncate text-muted-foreground">{m.email}</span>
             </span>
-            <span className="flex items-center gap-1">
+            <span className="flex flex-wrap items-center justify-end gap-1">
               {manage && m.userId !== props.myUserId && (m.role !== 'OWNER' || owner) ? (
                 <select
                   aria-label={t('roleFor', { name: m.name ?? '' })}
@@ -152,25 +161,33 @@ export function OrgManager(props: {
                 <span className="mr-2 text-muted-foreground">{t(`roles.${m.role}`)}</span>
               )}
               {owner && m.userId !== props.myUserId && (
-                <Button
+                <ConfirmButton
                   size="sm"
                   variant="ghost"
                   disabled={busy}
-                  onClick={() =>
+                  question={t('transferConfirm', { name: m.name ?? m.email ?? '' })}
+                  yes={t('transfer')}
+                  onConfirm={() =>
                     run(() =>
                       api(`${base}/ownership-transfer`, { method: 'POST', body: { toUserId: m.userId } }),
                     )
                   }
                 >
                   {t('transfer')}
-                </Button>
+                </ConfirmButton>
               )}
               {(manage || m.userId === props.myUserId) && (
-                <Button
+                <ConfirmButton
                   size="sm"
                   variant="ghost"
                   disabled={busy}
-                  onClick={async () => {
+                  question={
+                    m.userId === props.myUserId
+                      ? t('leaveConfirm')
+                      : t('removeConfirm', { name: m.name ?? m.email ?? '' })
+                  }
+                  yes={m.userId === props.myUserId ? t('leave') : t('remove')}
+                  onConfirm={async () => {
                     await run(() => api(`${base}/members/${m.userId}`, { method: 'DELETE' }), {
                       refresh: m.userId !== props.myUserId,
                     });
@@ -178,7 +195,7 @@ export function OrgManager(props: {
                   }}
                 >
                   {m.userId === props.myUserId ? t('leave') : t('remove')}
-                </Button>
+                </ConfirmButton>
               )}
             </span>
           </li>
