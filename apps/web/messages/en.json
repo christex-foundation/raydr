@@ -2814,6 +2814,26 @@
     "stuck": "Stuck work"
   },
   "AdminHome": {
+    "measures": {
+      "companies": "Companies by stage",
+      "milestones": "Milestones reached",
+      "verified": "{n} verified",
+      "withSuggestion": "Companies that accepted a suggested milestone",
+      "stageMoves": "Stages finished, by month",
+      "products": "Open-source products",
+      "productsNote": "Counts the {n} live open-source products only. Closed products and ideas aren’t checked in public.",
+      "ofProducts": "of {total}",
+      "connectedRepo": "Connected GitHub repository that works",
+      "checked": "Finished at least one check",
+      "daysToFirstCheck": "Typical time from sign-up to first check",
+      "days": "{n, plural, one {# day} other {# days}}",
+      "improved": "Score went up at the last check",
+      "rechecks": "Checks run again after a code change",
+      "mergedPrs": "Merged pull requests for tasks",
+      "issueClaims": "GitHub issues taken on by contributors",
+      "dpgReady": "Products meeting all nine indicators for the first time, by month",
+      "comments": "Comments on company pages, by month"
+    },
     "title": "Overview",
     "lede": "What is waiting for a decision, and how live companies score against the DPG Standard.",
     "stats": "Platform figures",
