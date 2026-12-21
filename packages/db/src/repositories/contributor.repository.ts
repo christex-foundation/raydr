@@ -241,7 +241,19 @@ export function createContributorRepository(db: DbClient) {
     myFollows: (userId: string) =>
       db.projectFollow.findMany({
         where: { userId, project: PUBLIC_PROJECT },
-        select: { project: { select: { slug: true, name: true, summary: true } } },
+        select: {
+          project: {
+            select: {
+              slug: true,
+              name: true,
+              summary: true,
+              // What a follower can pick up now.
+              _count: {
+                select: { tasks: { where: { state: 'OPEN', isPrivate: false, duplicateOfId: null } } },
+              },
+            },
+          },
+        },
         orderBy: { createdAt: 'desc' },
         take: 200,
       }),
@@ -249,7 +261,13 @@ export function createContributorRepository(db: DbClient) {
       db.savedTask.findMany({
         where: {
           userId,
-          task: { isPrivate: false, duplicateOfId: null, project: PUBLIC_PROJECT },
+          // Same rule as a public task page (publicTask), so every row links somewhere and Undo can save it again.
+          task: {
+            state: { notIn: ['PROPOSED', 'DEFERRED'] },
+            isPrivate: false,
+            duplicateOfId: null,
+            project: PUBLIC_PROJECT,
+          },
         },
         select: {
           task: {

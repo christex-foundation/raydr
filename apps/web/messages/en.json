@@ -3440,7 +3440,7 @@
   },
   "Following": {
     "title": "Following and saved",
-    "help": "Companies you follow and tasks you saved for later. You hear about new tasks and milestones from the companies you follow.",
+    "help": "Tasks you saved for later and the companies you follow. You hear about their new tasks and milestones in your inbox.",
     "saved": "Saved tasks",
     "noSaved": "No saved tasks yet. On a task’s page, choose Save for later.",
     "findTasks": "Find open tasks",
@@ -3448,6 +3448,11 @@
     "companies": "Companies you follow",
     "noCompanies": "You don’t follow any company yet. Choose Follow on a company’s page.",
     "explore": "Explore companies",
-    "unfollow": "Unfollow"
+    "unfollow": "Unfollow",
+    "openTasks": "{count, plural, =0 {No open tasks right now} one {# open task} other {# open tasks}}",
+    "removed": "Removed",
+    "undo": "Undo",
+    "emptyTitle": "Nothing saved or followed yet",
+    "emptyBody": "Save a task to come back to it, or follow a company to hear when it adds tasks or reaches a milestone."
   }
 }

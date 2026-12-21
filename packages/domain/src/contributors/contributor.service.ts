@@ -75,7 +75,11 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
         uow.read.contributors.myFollows(by),
         uow.read.contributors.mySaved(by),
       ]);
-      return { projects: follows.map((f) => f.project), tasks: saved.map((x) => x.task) };
+      return {
+        projects: follows.map(({ project: { _count, ...p } }) => ({ ...p, openTasks: _count.tasks })),
+        // Tasks still open to pick up come first; the sort is stable, so newest-saved order holds within each.
+        tasks: saved.map((x) => x.task).sort((a, b) => +(b.state === 'OPEN') - +(a.state === 'OPEN')),
+      };
     },
     async isSaved(actor: Actor, taskId: string) {
       return actor.kind === 'user' && uow.read.contributors.isSaved(actor.userId, taskId);
