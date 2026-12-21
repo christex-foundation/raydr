@@ -80,12 +80,12 @@ export async function Discussion({ slug }: { slug: string }) {
                   </Link>
                   {c.author.name && <span className="text-muted-foreground">@{c.author.handle}</span>}
                   {c.author.team && (
-                    <span className="rounded-full border border-field bg-paper-3 px-1.5 text-[11px] leading-4 text-ink-2">
+                    <span className="rounded-full border border-field bg-paper-3 px-1.5 text-xs leading-4 text-ink-2">
                       {t('team')}
                     </span>
                   )}
                   {c.mine && (
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-1.5 text-[11px] leading-4 text-signal-text">
+                    <span className="rounded-full border border-primary/30 bg-primary/10 px-1.5 text-xs leading-4 text-signal-text">
                       {t('you')}
                     </span>
                   )}

@@ -20,7 +20,7 @@ export default async function OwnersPage({ searchParams }: { searchParams: Promi
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <form
           role="search"
-          className="flex w-full max-w-md items-center gap-2 rounded-control border border-field bg-card px-3 focus-within:border-primary"
+          className="flex w-full max-w-md items-center gap-2 rounded-control border border-field bg-card px-3 focus-within:border-primary has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring"
         >
           <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
           <label htmlFor="owners-q" className="sr-only">

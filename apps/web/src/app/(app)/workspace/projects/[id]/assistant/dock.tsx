@@ -313,7 +313,7 @@ function Thread({
           void send(text);
         }}
       >
-        <div className="flex items-end gap-2 rounded-card border border-line bg-background p-1.5 pl-3.5 transition-colors focus-within:border-primary/60">
+        <div className="flex items-end gap-2 rounded-card border border-line bg-background p-1.5 pl-3.5 transition-colors focus-within:border-primary/60 has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-ring">
           <label htmlFor={`${hint}-q`} className="sr-only">
             {t('ask')}
           </label>
@@ -345,7 +345,7 @@ function Thread({
             <ArrowUp aria-hidden className="size-4" />
           </Button>
         </div>
-        <div className="flex items-center justify-between gap-3 px-1 pt-2 text-[0.6875rem] text-muted-foreground">
+        <div className="flex items-center justify-between gap-3 px-1 pt-2 text-xs text-muted-foreground">
           <p id={hint}>{pending ? t('waitHint') : t('disclaimerShort')}</p>
           {text.length > MAX - 200 && (
             <span className="tabular-nums" aria-live="polite">
@@ -401,7 +401,7 @@ function AnswerView({ projectId, messageId, a }: { projectId: string; messageId:
                   f.refs.map((r) => (
                     <span
                       key={r}
-                      className="rounded-md border border-border px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted-foreground"
+                      className="rounded-md border border-border px-1.5 py-0.5 font-mono text-xs text-muted-foreground"
                     >
                       {r}
                     </span>

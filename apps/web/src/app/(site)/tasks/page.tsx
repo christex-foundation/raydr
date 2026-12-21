@@ -204,7 +204,7 @@ export default async function TasksPage({
                   </Link>
                   {m.aiExplanation && (
                     <p className="mt-2 max-w-[65ch] text-sm">
-                      <span className="mr-1.5 inline-flex items-center gap-1 rounded-control border border-field px-1.5 py-px text-[11px] font-medium text-ink-2">
+                      <span className="mr-1.5 inline-flex items-center gap-1 rounded-control border border-field px-1.5 py-px text-xs font-medium text-ink-2">
                         <Sparkles aria-hidden className="size-3" />
                         {t('aiLabel')}
                       </span>
