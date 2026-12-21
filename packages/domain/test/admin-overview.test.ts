@@ -58,6 +58,31 @@ describe('admin overview', () => {
     expect(JSON.stringify(o)).not.toContain('@example.org');
   });
 
+  it('names a person without a display name by their handle, never as the system (#252)', async () => {
+    const dev = await h.user('unnamed@example.org');
+    await h.prisma.contributorProfile.create({ data: { userId: dev.userId, handle: 'kofi-builder' } });
+    const quiet = await h.user('quiet@example.org');
+    for (const actorUserId of [dev.userId, quiet.userId])
+      await h.prisma.auditEvent.create({
+        data: {
+          actorKind: 'USER',
+          actorUserId,
+          action: 'task.request',
+          targetType: 'task',
+          targetId: actorUserId,
+        },
+      });
+    const admin = await h.user('admin2@example.org', ['ADMIN']);
+    const o = await createAdminOverviewService({ uow: h.uow, clock: h.clock }).overview({
+      ...admin,
+      elevatedUntil: new Date(h.clock.now().getTime() + 600_000),
+    });
+    const byTarget = (id: string) => o.recent.find((r) => r.targetId === id);
+    expect(byTarget(dev.userId)).toMatchObject({ actor: '@kofi-builder', actorKind: 'USER' });
+    // No name and no profile: null, which the page shows as "A member" because the actor is a USER.
+    expect(byTarget(quiet.userId)).toMatchObject({ actor: null, actorKind: 'USER' });
+  });
+
   it('measures stages, milestones and open-source products only, with monthly trends (#99)', async () => {
     const owner = await h.user('m-owner@example.org');
     const now = h.clock.now();
