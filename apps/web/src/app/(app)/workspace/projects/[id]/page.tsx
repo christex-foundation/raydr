@@ -1,5 +1,6 @@
 import { ANONYMOUS, DomainError } from '@pipeline/domain';
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { buttonVariants } from '@/components/ui/button';
@@ -81,7 +82,11 @@ export default async function ProjectPage({
             </Link>
           </section>
         )}
-        {stageNow && project.state === 'APPROVED' && canEdit && !onRoadmap.some((m) => m.tasks.length) ? (
+        {/* Stays until the owner closes it once their first task exists, so they see every step done (#253). */}
+        {stageNow &&
+        project.state === 'APPROVED' &&
+        canEdit &&
+        (!onRoadmap.some((m) => m.tasks.length) || !(await cookies()).has(`first-steps-${id}`)) ? (
           <FirstSteps projectId={id} stage={stageNow.stage} milestones={stageNow.milestones} />
         ) : (
           stageNow && (
