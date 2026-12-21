@@ -1,44 +1,12 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { api, ApiError } from '@/lib/api';
+import { ConfirmButton } from '@/components/confirm-button';
+import { api } from '@/lib/api';
 import { area } from '../../classes';
-import { StepUp } from '../../step-up';
-
-/** Runs an admin action; if the session needs step-up, asks for the code and retries once. */
-export function useAdminAction() {
-  const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState<(() => Promise<void>) | null>(null);
-  const [busy, setBusy] = useState(false);
-  async function run(action: () => Promise<unknown>) {
-    setBusy(true);
-    setError(null);
-    try {
-      await action();
-      router.refresh();
-    } catch (e) {
-      const code = e instanceof ApiError ? e.code : 'request.failed';
-      if (code === 'auth.step_up_required') setPending(() => () => run(action));
-      else setError(code);
-    } finally {
-      setBusy(false);
-    }
-  }
-  const stepUp = pending && (
-    <StepUp
-      onDone={() => {
-        const retry = pending;
-        setPending(null);
-        void retry();
-      }}
-    />
-  );
-  return { run, error, busy, stepUp };
-}
+import { useAdminAction } from '../../use-admin-action';
 
 const DECISIONS = ['APPROVE', 'REQUEST_CHANGES', 'REJECT', 'ESCALATE'] as const;
 
@@ -143,7 +111,11 @@ export function ModerationForm({
         maxLength={2000}
         rows={3}
         className={area}
+        aria-describedby={`${id}-min`}
       />
+      <p id={`${id}-min`} className="text-sm text-muted-foreground">
+        {t('reasonMin')}
+      </p>
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {t('actionFailed', { code: error })}
@@ -151,18 +123,30 @@ export function ModerationForm({
       )}
       <div className="flex flex-wrap gap-2">
         {state === 'APPROVED' ? (
-          <Button variant="destructive" disabled={!ok} onClick={() => void act('SUSPENDED')}>
+          <ConfirmButton
+            variant="destructive"
+            disabled={!ok}
+            question={t('suspendConfirm')}
+            yes={t('suspend')}
+            onConfirm={() => void act('SUSPENDED')}
+          >
             {t('suspend')}
-          </Button>
+          </ConfirmButton>
         ) : (
           <Button disabled={!ok} onClick={() => void act('APPROVED')}>
             {t('reinstate')}
           </Button>
         )}
         {state !== 'ARCHIVED' && (
-          <Button variant="outline" disabled={!ok} onClick={() => void act('ARCHIVED')}>
+          <ConfirmButton
+            variant="outline"
+            disabled={!ok}
+            question={t('archiveConfirm')}
+            yes={t('archive')}
+            onConfirm={() => void act('ARCHIVED')}
+          >
             {t('archive')}
-          </Button>
+          </ConfirmButton>
         )}
       </div>
       {stepUp}
@@ -191,7 +175,11 @@ export function SponsorshipForm({ projectId, enabled }: { projectId: string; ena
         maxLength={2000}
         rows={2}
         className={area}
+        aria-describedby={`${id}-min`}
       />
+      <p id={`${id}-min`} className="text-sm text-muted-foreground">
+        {t('reasonMin')}
+      </p>
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {t('actionFailed', { code: error })}
@@ -266,69 +254,75 @@ export function OverrideRule({
       </Button>
     );
   return (
-    <form
-      className="mt-3 space-y-3 rounded-card border border-line bg-background/40 p-4"
-      onSubmit={(e) => {
-        e.preventDefault();
-        void run(() =>
-          api(`/api/v1/admin/rule-results/${ruleResultId}/override`, {
-            method: 'POST',
-            body: { status, rationale, evidenceIds: picked },
-          }),
-        );
-      }}
-    >
-      <label className="flex flex-wrap items-center gap-2 text-sm">
-        {t('overrideStatus')}
-        <select
-          value={status}
-          onChange={(e) => setStatus(e.target.value as typeof status)}
-          className="field h-9"
-        >
-          {OVERRIDE_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
+    <>
+      <form
+        className="mt-3 space-y-3 rounded-card border border-line bg-background/40 p-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void run(() =>
+            api(`/api/v1/admin/rule-results/${ruleResultId}/override`, {
+              method: 'POST',
+              body: { status, rationale, evidenceIds: picked },
+            }),
+          );
+        }}
+      >
+        <label className="flex flex-wrap items-center gap-2 text-sm">
+          {t('overrideStatus')}
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value as typeof status)}
+            className="field h-9"
+          >
+            {OVERRIDE_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {t(`overrideStatuses.${s}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <fieldset className="space-y-2 text-sm">
+          <legend className="mb-2">{t('overrideEvidence')}</legend>
+          {evidence.length === 0 && <p className="text-muted-foreground">{t('noEvidence')}</p>}
+          {evidence.map((ev) => (
+            <label key={ev.id} className="mr-4 inline-flex items-center gap-1.5">
+              <input
+                type="checkbox"
+                checked={picked.includes(ev.id)}
+                onChange={(e) =>
+                  setPicked(e.target.checked ? [...picked, ev.id] : picked.filter((x) => x !== ev.id))
+                }
+              />
+              {ev.ref}
+            </label>
           ))}
-        </select>
-      </label>
-      <fieldset className="space-y-2 text-sm">
-        <legend className="mb-2">{t('overrideEvidence')}</legend>
-        {evidence.length === 0 && <p className="text-muted-foreground">{t('noEvidence')}</p>}
-        {evidence.map((ev) => (
-          <label key={ev.id} className="mr-4 inline-flex items-center gap-1.5">
-            <input
-              type="checkbox"
-              checked={picked.includes(ev.id)}
-              onChange={(e) =>
-                setPicked(e.target.checked ? [...picked, ev.id] : picked.filter((x) => x !== ev.id))
-              }
-            />
-            {ev.ref}
-          </label>
-        ))}
-      </fieldset>
-      <label htmlFor={`${id}-r`} className="block text-sm font-medium">
-        {t('rationaleRequired')}
-      </label>
-      <textarea
-        id={`${id}-r`}
-        value={rationale}
-        onChange={(e) => setRationale(e.target.value)}
-        minLength={10}
-        required
-        rows={2}
-        className={area}
-      />
-      {error && (
-        <p role="alert" className="text-xs text-destructive">
-          {t('actionFailed', { code: error })}
-        </p>
-      )}
-      <Button size="sm" type="submit" disabled={busy || picked.length === 0 || rationale.trim().length < 10}>
-        {t('applyOverride')}
-      </Button>
+        </fieldset>
+        <label htmlFor={`${id}-r`} className="block text-sm font-medium">
+          {t('rationaleRequired')}
+        </label>
+        <textarea
+          id={`${id}-r`}
+          value={rationale}
+          onChange={(e) => setRationale(e.target.value)}
+          minLength={10}
+          required
+          rows={2}
+          className={area}
+        />
+        {error && (
+          <p role="alert" className="text-xs text-destructive">
+            {t('actionFailed', { code: error })}
+          </p>
+        )}
+        <Button
+          size="sm"
+          type="submit"
+          disabled={busy || picked.length === 0 || rationale.trim().length < 10}
+        >
+          {t('applyOverride')}
+        </Button>
+      </form>
       {stepUp}
-    </form>
+    </>
   );
 }

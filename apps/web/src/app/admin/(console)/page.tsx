@@ -103,10 +103,18 @@ export default async function AdminHome() {
               <table className={`${tbl.table} min-w-[36rem]`}>
                 <thead className={tbl.head}>
                   <tr className={`${tbl.headRow} border-t`}>
-                    <th className={tbl.th}>{t('colProject')}</th>
-                    <th className={tbl.th}>{t('colOrg')}</th>
-                    <th className={tbl.th}>{t('colSubmitted')}</th>
-                    <th className={tbl.th}>{t('colState')}</th>
+                    <th scope="col" className={tbl.th}>
+                      {t('colProject')}
+                    </th>
+                    <th scope="col" className={tbl.th}>
+                      {t('colOrg')}
+                    </th>
+                    <th scope="col" className={tbl.th}>
+                      {t('colSubmitted')}
+                    </th>
+                    <th scope="col" className={tbl.th}>
+                      {t('colState')}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className={tbl.body}>

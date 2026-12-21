@@ -51,11 +51,19 @@ export default async function AdmissionsPage({ searchParams }: { searchParams: P
             <table className={`${tbl.table} min-w-[40rem]`}>
               <thead className={tbl.head}>
                 <tr className={tbl.headRow}>
-                  <th className={`${tbl.th} pt-4`}>{t('colProject')}</th>
-                  <th className={`${tbl.th} pt-4`}>{t('colState')}</th>
-                  <th className={`${tbl.th} pt-4`}>{t('colScreening')}</th>
-                  <th className={`${tbl.th} pt-4`}>{t('colSubmitted')}</th>
-                  <th className={`${tbl.th} pt-4`}>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('colProject')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('colState')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('colScreening')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {t('colSubmitted')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
                     <span className="sr-only">{tp('review')}</span>
                   </th>
                 </tr>

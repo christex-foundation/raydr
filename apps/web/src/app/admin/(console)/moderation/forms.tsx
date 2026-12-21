@@ -2,15 +2,16 @@
 
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { ConfirmButton } from '@/components/confirm-button';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
-import { useAction } from '@/lib/use-action';
+import { useAdminAction } from '../use-admin-action';
 import { area, label } from '../classes';
 
 function Decide({ url, field, yes, no }: { url: string; field: 'act' | 'reverse'; yes: string; no: string }) {
   const t = useTranslations('Moderation');
-  const { run, busy, error } = useAction();
+  const { run, busy, error, stepUp } = useAdminAction();
   const [text, setText] = useState('');
   const send = (v: boolean) =>
     run(() =>
@@ -20,6 +21,7 @@ function Decide({ url, field, yes, no }: { url: string; field: 'act' | 'reverse'
     <div className="space-y-3">
       <label className={label}>
         {t('why')}
+        <span className="block text-sm font-normal text-muted-foreground">{t('whyMin')}</span>
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -30,13 +32,20 @@ function Decide({ url, field, yes, no }: { url: string; field: 'act' | 'reverse'
       </label>
       <FormError code={error} />
       <div className="flex flex-wrap gap-2">
-        <Button variant="destructive" disabled={busy || text.trim().length < 10} onClick={() => send(true)}>
+        <ConfirmButton
+          variant="destructive"
+          disabled={busy || text.trim().length < 10}
+          question={t('sure')}
+          yes={yes}
+          onConfirm={() => send(true)}
+        >
           {yes}
-        </Button>
+        </ConfirmButton>
         <Button variant="outline" disabled={busy || text.trim().length < 10} onClick={() => send(false)}>
           {no}
         </Button>
       </div>
+      {stepUp}
     </div>
   );
 }

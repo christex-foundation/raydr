@@ -41,7 +41,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                     </p>
                     <p className="text-xs break-words text-destructive">{j.error}</p>
                   </div>
-                  <JobActions id={j.id} />
+                  <JobActions id={j.id} name={j.name} />
                 </li>
               ))}
             </ul>
@@ -61,9 +61,15 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
             <table className={tbl.table}>
               <thead className={tbl.head}>
                 <tr className={`${tbl.headRow} border-t`}>
-                  <th className={tbl.th}>{t('type')}</th>
-                  <th className={`${tbl.th} text-right`}>{t('count')}</th>
-                  <th className={`${tbl.th} text-right`}>{t('oldest')}</th>
+                  <th scope="col" className={tbl.th}>
+                    {t('type')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} text-right`}>
+                    {t('count')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} text-right`}>
+                    {t('oldest')}
+                  </th>
                 </tr>
               </thead>
               <tbody className={tbl.body}>
@@ -96,10 +102,18 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
               <table className={`${tbl.table} min-w-[28rem]`}>
                 <thead className={tbl.head}>
                   <tr className={`${tbl.headRow} border-t`}>
-                    <th className={tbl.th}>{t('project')}</th>
-                    <th className={`${tbl.th} text-right`}>{t('runs')}</th>
-                    <th className={`${tbl.th} text-right`}>{t('tokensIn')}</th>
-                    <th className={`${tbl.th} text-right`}>{t('tokensOut')}</th>
+                    <th scope="col" className={tbl.th}>
+                      {t('project')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} text-right`}>
+                      {t('runs')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} text-right`}>
+                      {t('tokensIn')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} text-right`}>
+                      {t('tokensOut')}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className={tbl.body}>

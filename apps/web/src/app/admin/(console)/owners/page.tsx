@@ -47,10 +47,14 @@ export default async function OwnersPage({ searchParams }: { searchParams: Promi
             <table className={`${tbl.table} min-w-[48rem]`}>
               <thead className={tbl.head}>
                 <tr className={tbl.headRow}>
-                  <th className={`${tbl.th} pt-4`}>{col('owner')}</th>
-                  <th className={`${tbl.th} pt-4`}>{col('projects')}</th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {col('owner')}
+                  </th>
+                  <th scope="col" className={`${tbl.th} pt-4`}>
+                    {col('projects')}
+                  </th>
                   {(['live', 'review', 'draft', 'other'] as const).map((k) => (
-                    <th key={k} className={`${tbl.th} pt-4 text-right`}>
+                    <th key={k} scope="col" className={`${tbl.th} pt-4 text-right`}>
                       {col(k)}
                     </th>
                   ))}

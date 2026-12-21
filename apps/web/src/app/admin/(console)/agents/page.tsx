@@ -56,12 +56,24 @@ export default async function AgentsPage({
           <table className={`${tbl.table} min-w-[52rem]`}>
             <thead className={tbl.head}>
               <tr className={`${tbl.headRow} border-t`}>
-                <th className={tbl.th}>{t('agentCol')}</th>
-                <th className={`${tbl.th} text-right`}>{t('runs')}</th>
-                <th className={`${tbl.th} text-right`}>{t('failed')}</th>
-                <th className={`${tbl.th} text-right`}>{t('tokens')}</th>
-                <th className={`${tbl.th} text-right`}>{t('avgTime')}</th>
-                <th className={`${tbl.th} text-right`}>{t('lastRun')}</th>
+                <th scope="col" className={tbl.th}>
+                  {t('agentCol')}
+                </th>
+                <th scope="col" className={`${tbl.th} text-right`}>
+                  {t('runs')}
+                </th>
+                <th scope="col" className={`${tbl.th} text-right`}>
+                  {t('failed')}
+                </th>
+                <th scope="col" className={`${tbl.th} text-right`}>
+                  {t('tokens')}
+                </th>
+                <th scope="col" className={`${tbl.th} text-right`}>
+                  {t('avgTime')}
+                </th>
+                <th scope="col" className={`${tbl.th} text-right`}>
+                  {t('lastRun')}
+                </th>
               </tr>
             </thead>
             <tbody className={tbl.body}>
@@ -155,13 +167,27 @@ export default async function AgentsPage({
               <table className={`${tbl.table} min-w-[64rem]`}>
                 <thead className={tbl.head}>
                   <tr className={tbl.headRow}>
-                    <th className={`${tbl.th} pt-4`}>{t('when')}</th>
-                    <th className={`${tbl.th} pt-4`}>{t('agentCol')}</th>
-                    <th className={`${tbl.th} pt-4`}>{t('project')}</th>
-                    <th className={`${tbl.th} pt-4`}>{t('status')}</th>
-                    <th className={`${tbl.th} pt-4`}>{t('model')}</th>
-                    <th className={`${tbl.th} pt-4 text-right`}>{t('tokens')}</th>
-                    <th className={`${tbl.th} pt-4 text-right`}>{t('time')}</th>
+                    <th scope="col" className={`${tbl.th} pt-4`}>
+                      {t('when')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} pt-4`}>
+                      {t('agentCol')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} pt-4`}>
+                      {t('project')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} pt-4`}>
+                      {t('status')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} pt-4`}>
+                      {t('model')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} pt-4 text-right`}>
+                      {t('tokens')}
+                    </th>
+                    <th scope="col" className={`${tbl.th} pt-4 text-right`}>
+                      {t('time')}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className={tbl.body}>
