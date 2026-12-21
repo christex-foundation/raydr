@@ -195,7 +195,7 @@ export default async function Home() {
             {(
               [
                 ['contributors', '/tasks'],
-                ['funders', '/explore?ready=50'],
+                ['funders', '/explore?support=FUNDING'],
               ] as const
             ).map(([k, href]) => (
               <div key={k} className="py-8">

@@ -29,9 +29,15 @@ export function AppealForm({ actionId }: { actionId: string }) {
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={5}
+        minLength={20}
         maxLength={4000}
+        required
+        aria-describedby="appeal-help"
         className="field h-auto w-full py-2"
       />
+      <p id="appeal-help" className="text-sm text-muted-foreground">
+        {t('explainHelp')}
+      </p>
       <FormError code={error} />
       <Button type="submit" size="lg" disabled={busy || text.trim().length < 20}>
         {t('send')}

@@ -417,7 +417,10 @@
       "DESIGN": "Design",
       "TRANSLATION": "Translation",
       "OTHER": "Something else"
-    }
+    },
+    "fundingHow": "Funding on Raydr comes from verified organizations.",
+    "fundingHowLink": "Add your organization",
+    "clearFilters": "Clear filters"
   },
   "Explore": {
     "sortBy": "Sort by",
@@ -518,7 +521,8 @@
     "or": "or",
     "sentTitle": "Check your email",
     "another": "Use a different email",
-    "privacy": "Your email is never shown on public pages. <privacy>Privacy</privacy>"
+    "privacy": "Your email is never shown on public pages. <privacy>Privacy</privacy>",
+    "working": "One moment…"
   },
   "Errors": {
     "generic": "Something went wrong ({code}).",
@@ -1639,7 +1643,12 @@
       "referenceLink": "Read the requirement in the DPG Standard"
     },
     "emptyBody": "Try fewer filters. New tasks appear as companies build their roadmaps.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "requestNamed": "I’d like to work on this: {title}",
+    "requestNext": "The team reads your request and answers in your inbox.",
+    "cancelRequest": "Cancel",
+    "emptyNone": "No open tasks right now",
+    "emptyNoneBody": "New tasks appear as companies build their roadmaps."
   },
   "Contributor": {
     "skills": "Skills: {list}",
@@ -1874,7 +1883,8 @@
     "invalid": "This link is invalid.",
     "manage": "Manage notification settings",
     "doneTitle": "You are unsubscribed",
-    "invalidTitle": "This link does not work"
+    "invalidTitle": "This link does not work",
+    "working": "One moment…"
   },
   "Assistant": {
     "title": "Assistant",
@@ -1979,7 +1989,8 @@
     },
     "explain": "Explain why the decision should be reversed",
     "send": "Send appeal",
-    "policy": "Community guidelines"
+    "policy": "Community guidelines",
+    "explainHelp": "Write at least 20 characters. Say what was wrong with the decision."
   },
   "Activity": {
     "title": "Activity",
@@ -2145,7 +2156,8 @@
     "endTitle": "Cancel this funding",
     "unbalanced": "The milestones must add up to the total.",
     "saved": "Saved",
-    "unsaved": "Unsaved changes"
+    "unsaved": "Unsaved changes",
+    "interestHelp": "Tells the team your organization may fund them. Nothing is agreed until both sides approve the terms."
   },
   "Milestones": {
     "title": "Milestones",

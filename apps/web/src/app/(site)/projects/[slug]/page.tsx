@@ -316,6 +316,19 @@ export default async function ProjectProfile({ params }: { params: Promise<{ slu
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+          {funderOrgs.length > 0 ? (
+            <FundingInterest slug={p.slug} orgs={funderOrgs} />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {t('fundingHow')}{' '}
+              <Link
+                href="/workspace/orgs/new"
+                className="text-foreground underline decoration-signal decoration-2 underline-offset-4 hover:decoration-current"
+              >
+                {t('fundingHowLink')}
+              </Link>
+            </p>
+          )}
           {recognition && (
             <p role="status" className="rounded-card border border-border bg-card p-5 text-sm">
               {t('recognized')}{' '}
@@ -408,7 +421,6 @@ export default async function ProjectProfile({ params }: { params: Promise<{ slu
             </section>
           )}
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            {funderOrgs.length > 0 && <FundingInterest slug={p.slug} orgs={funderOrgs} />}
             <Report targetType="PROJECT" targetId={p.slug} />
           </div>
         </aside>
