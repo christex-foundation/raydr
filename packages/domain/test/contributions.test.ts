@@ -90,7 +90,11 @@ describe('assignments and verified contributions (P2.5)', () => {
       title: 'Translate the guide to French',
       skills: ['translation'],
     });
+    expect(await contributors.myRequest(dev, t.id)).toBeNull();
     const a = await contributions.requestAssignment(dev, t.id, 'I am a translator');
+    // The task page tells the requester where they stand (#251).
+    expect(await contributors.myRequest(dev, t.id)).toBe('REQUESTED');
+    expect(await contributors.myRequest(owner, t.id)).toBeNull();
     await expect(contributions.requestAssignment(dev, t.id, undefined)).rejects.toMatchObject({
       code: 'assignment.already_requested',
     });
@@ -98,6 +102,7 @@ describe('assignments and verified contributions (P2.5)', () => {
       code: 'task.not_found',
     });
     await contributions.decideAssignment(owner, a.id, true);
+    expect(await contributors.myRequest(dev, t.id)).toBe('APPROVED');
     await contributions.start(dev, t.id);
     await expect(contributions.submit(dev, t.id, {})).rejects.toMatchObject({
       code: 'task.submission_evidence_required',

@@ -94,6 +94,13 @@ export function createContributorService({ uow, clock }: { uow: UnitOfWork; cloc
       return actor.kind === 'user' && uow.read.contributors.isSaved(actor.userId, taskId);
     },
 
+    /** The signed-in person's open request or claim on a task, so its page can say "yours" (#251). */
+    async myRequest(actor: Actor, taskId: string) {
+      if (actor.kind !== 'user') return null;
+      const a = (await uow.read.contributors.myAssignments(actor.userId)).find((x) => x.taskId === taskId);
+      return a ? (a.status as 'REQUESTED' | 'APPROVED') : null;
+    },
+
     async getMine(actor: Actor) {
       const id = userId(actor);
       const [profile, skills, githubUserId, contributions, assignments] = await Promise.all([

@@ -42,7 +42,10 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
     currentActor(),
     getFormatter(),
   ]);
-  const saved = await getContainer().services.contributors.isSaved(actor, task.id);
+  const [saved, mine] = await Promise.all([
+    getContainer().services.contributors.isSaved(actor, task.id),
+    getContainer().services.contributors.myRequest(actor, task.id),
+  ]);
   const g = task.guidance;
   const name = (id: string) => CURRENT_STANDARD.indicators.find((i) => i.id === id)?.name ?? id;
   const chip = 'rounded-control bg-secondary px-1.5 py-0.5 text-xs text-ink-2';
@@ -109,7 +112,19 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
                 {td('help')}
               </h2>
               <div className="mt-4">
-                {!task.open ? (
+                {mine === 'APPROVED' ? (
+                  <p className="text-sm">
+                    {td('yours')}{' '}
+                    <Link
+                      href="/workspace/profile"
+                      className="font-medium underline decoration-signal decoration-2 underline-offset-4 hover:decoration-current"
+                    >
+                      {td('yoursLink')}
+                    </Link>
+                  </p>
+                ) : mine === 'REQUESTED' ? (
+                  <p className="text-sm text-muted-foreground">{t('requested')}</p>
+                ) : !task.open ? (
                   <p className="text-sm text-muted-foreground">{td('notOpen')}</p>
                 ) : actor.kind === 'user' ? (
                   <RequestTask taskId={task.id} />
