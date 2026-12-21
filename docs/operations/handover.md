@@ -295,6 +295,55 @@ Every grant and revoke is written to the audit log. This is a deliberate, human 
 3. Redeploy: Vercel → Deployments → ⋯ → **Redeploy**; Railway → **Deploy** on the banner.
 4. Add it to `.env.example` with a comment if it is new, and to the table in section 3.
 
+### Change the site's domain
+
+The code never hard-codes the address: it comes from `APP_URL` (and `ADMIN_HOST`, `EXTRA_HOSTS`). Everything else on
+this list lives outside the repository and must be changed by hand. Do it in one sitting, in this order, because the
+app stops answering on the old address (421) as soon as `APP_URL` changes.
+
+**Before the switch**
+
+1. **DNS.** Point the new name (and the admin host, if you use one) at Vercel, as Vercel's Domains page shows.
+2. **Vercel → Settings → Domains.** Add the new domain and the admin host. Wait until both show as valid, with
+   certificates.
+
+**The switch**
+
+3. **Vercel variables.** Set `APP_URL` to the new address. Change `ADMIN_HOST` if the admin host moves. To keep the
+   old address working for a while (old emails and bookmarks), add it to `EXTRA_HOSTS`. Redeploy.
+4. **Railway variables.** Set the same `APP_URL` on the worker and redeploy. Otherwise every email it sends links to
+   the old address.
+5. **GitHub OAuth app** (sign in with GitHub): Homepage URL and Authorization callback URL
+   `<new>/api/auth/callback/github`.
+6. **Google OAuth client** (sign in with Google): add `<new>` to Authorized JavaScript origins and
+   `<new>/api/auth/callback/google` to Authorized redirect URIs. On the consent screen (Branding), update the home,
+   privacy and terms links, and the authorized domain if the parent domain changed. A changed consent screen may need
+   Google's review again.
+7. **GitHub App** (repository access): Homepage URL, Callback URL `<new>/github/setup`, and Webhook URL
+   `<new>/api/webhooks/github`. The webhook secret stays the same.
+8. **Resend.** Change the webhook endpoint to `<new>/api/webhooks/email`. If the sending address in `EMAIL_FROM`
+   moves to a new domain, verify that domain in Resend (its DNS records) **before** changing `EMAIL_FROM`, or emails
+   stop sending.
+
+**After the switch, check**
+
+9. Sign in by email link, with GitHub and with Google on the new address. On the admin host, sign in to the console.
+10. Connect a repository (GitHub App) and see it show up; GitHub → the App → Advanced shows recent webhook deliveries
+    and whether they succeeded.
+11. Trigger an email (for example a sign-in link) and check its links point at the new address.
+
+**Also update**
+
+- The repository's website link: `gh repo edit christex-foundation/raydr --homepage <new>`.
+- This page (section 1) and anything else naming the old address.
+- Search Console and any public links (social profiles, partner pages).
+- People using AI tools with Raydr: their tools point at `<old>/api/mcp`. Their tokens still work, but they must
+  change the address.
+
+**What users notice.** Everyone is signed out: sessions belong to the old address. Sign-in links sent before the
+switch stop working. Unsubscribe links in old emails keep working only while the old address is in `EXTRA_HOSTS`.
+Admins' authenticator apps keep working; they do not depend on the domain.
+
 ### Roll back
 
 - **Web:** Vercel → Deployments → pick the last good one → **Promote to Production**.
@@ -379,7 +428,8 @@ Railway's Redis template uses that setting by default.
 3. Add the domain under the project's Settings → Domains and point its DNS at Vercel. Add the admin host too if you use
    one.
 4. Set `APP_URL` to the address on Vercel **and** Railway and redeploy both. The app answers only on that host (and
-   `ADMIN_HOST`), so the plain `*.vercel.app` address stops working; that is expected.
+   `ADMIN_HOST`), so the plain `*.vercel.app` address stops working; that is expected. Moving to another domain
+   later: section 8, "Change the site's domain".
 
 ### 9.4 Sign in with GitHub (OAuth app)
 
@@ -413,9 +463,9 @@ Section 8, "Make someone an admin".
 
 - **A migration can "succeed" against the wrong database** (section 7). After a merge with a migration, always load
   a page that uses it.
-- **The move to `build.christex.foundation`.** 👤 Confirm that the GitHub OAuth app's callback, the GitHub App's
-  three addresses and the Resend webhook all use the new address. Any left on the old Vercel address fail quietly:
-  that address now answers 421.
+- **The move to `build.christex.foundation`.** 👤 Go through the checklist in section 8 ("Change the site's domain")
+  and confirm each outside service uses the new address. Any left on the old Vercel address fail quietly: that address
+  now answers 421.
 - **Hosted secrets have one offline copy**, on one laptop (section 3).
 - **Exceptions in `osv-scanner.toml` expire.** `dependency audit + SBOM` turns red on `main` on the expiry date
   even when no code changed. Upgrade the dependency or review and re-date the exception.
