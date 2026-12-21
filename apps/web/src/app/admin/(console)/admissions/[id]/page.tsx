@@ -31,6 +31,11 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
   if (detail === STEP_UP) return <StepUpPage title={tp('back')} />;
   const { project, screening, reviews, attestation, stage } = detail;
   const tc = await getTranslations('Company');
+  const tw = await getTranslations('Wizard');
+  // Owner-typed URLs: only http(s) become links (#246).
+  const links = Object.entries((project.links ?? {}) as Record<string, unknown>).filter(
+    (e): e is [string, string] => typeof e[1] === 'string' && /^https?:\/\//i.test(e[1]),
+  );
   const live = project.state === 'APPROVED' || project.state === 'SUSPENDED';
   const inReview = project.state === 'UNDER_REVIEW';
   // In review this is the preliminary check, run after screening so the decision has a score behind it.
@@ -107,12 +112,34 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
               <Facts
                 items={[
                   [t('summary'), project.summary],
-                  [t('category'), project.category],
+                  [t('category'), project.category && tw(`categories.${project.category}`)],
                   [t('problem'), project.problem],
                   [t('intendedUsers'), project.intendedUsers],
                   [t('stage'), stage && tc(`stages.${stage.stage}`)],
-                  [t('maturity'), project.maturity],
+                  [t('maturity'), project.maturity && tw(`maturities.${project.maturity}`)],
                   [t('license'), project.license],
+                  [
+                    tw('links'),
+                    links.length > 0 && (
+                      <ul className="space-y-1">
+                        {links.map(([k, url]) => (
+                          <li key={k}>
+                            <span className="text-muted-foreground">
+                              {tw.has(`linkLabels.${k}`) ? tw(`linkLabels.${k}`) : k}:{' '}
+                            </span>
+                            <a
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="underline"
+                            >
+                              {url}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ),
+                  ],
                   [
                     t('sdgs'),
                     project.sdgs
