@@ -10,6 +10,7 @@ import { Lifecycle } from './lifecycle';
 import { Repositories } from './repositories';
 import { Wizard } from './wizard';
 import { ProjectActivity } from './activity';
+import { FirstSteps } from './first-steps';
 import { FundingList } from '@/components/funding-list';
 
 export default async function ProjectPage({
@@ -80,22 +81,26 @@ export default async function ProjectPage({
             </Link>
           </section>
         )}
-        {stageNow && (
-          <Link
-            href={`/workspace/projects/${id}/roadmap`}
-            className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-card border border-border bg-card p-5 hover:bg-accent/50"
-          >
-            <span>
-              <span className="block text-xs text-muted-foreground">{tc('stageNow')}</span>
-              <span className="text-lg font-medium">{tc(`stages.${stageNow.stage}`)}</span>
-            </span>
-            <span className="text-sm text-muted-foreground">
-              {tc('milestonesDone', {
-                done: onRoadmap.filter((m) => m.state === 'DONE').length,
-                total: onRoadmap.length,
-              })}
-            </span>
-          </Link>
+        {stageNow && project.state === 'APPROVED' && canEdit && !onRoadmap.some((m) => m.tasks.length) ? (
+          <FirstSteps projectId={id} stage={stageNow.stage} milestones={stageNow.milestones} />
+        ) : (
+          stageNow && (
+            <Link
+              href={`/workspace/projects/${id}/roadmap`}
+              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-card border border-border bg-card p-5 hover:bg-accent/50"
+            >
+              <span>
+                <span className="block text-xs text-muted-foreground">{tc('stageNow')}</span>
+                <span className="text-lg font-medium">{tc(`stages.${stageNow.stage}`)}</span>
+              </span>
+              <span className="text-sm text-muted-foreground">
+                {tc('milestonesDone', {
+                  done: onRoadmap.filter((m) => m.state === 'DONE').length,
+                  total: onRoadmap.length,
+                })}
+              </span>
+            </Link>
+          )
         )}
         {project.state === 'ARCHIVED' && me === 'OWNER' && (
           <Lifecycle

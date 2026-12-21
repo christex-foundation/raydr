@@ -3212,7 +3212,21 @@
       "SALES": "Grow from sales"
     },
     "stageNow": "Your stage",
-    "milestonesDone": "{done} of {total} milestones done"
+    "milestonesDone": "{done} of {total} milestones done",
+    "firstSteps": {
+      "title": "Start here",
+      "acceptTitle": "Accept a milestone",
+      "acceptBody": "We suggested some for this stage. The first is “{title}”.",
+      "acceptNone": "Add a milestone for this stage on your roadmap.",
+      "taskTitle": "Add one task to it",
+      "taskBody": "A task is one step toward “{title}”.",
+      "taskBodyLater": "Once you have a milestone, add the first step toward it.",
+      "helpTitle": "Get help from outside your team",
+      "helpBody": "Tasks under a milestone that isn’t marked Private are listed on Raydr’s open tasks, where contributors can offer to do them.",
+      "optional": "Optional",
+      "go": "Open the roadmap",
+      "done": "done"
+    }
   },
   "RoadmapPlan": {
     "pathLabel": "Your path",
