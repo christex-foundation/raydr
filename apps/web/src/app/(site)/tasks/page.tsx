@@ -93,7 +93,11 @@ export default async function TasksPage({
     s.discovery.requestExplanations(actor),
   ]);
   const signedIn = actor.kind === 'user';
-  const filtered = Boolean(q.skill || q.sdg || q.indicator || q.project);
+  const filtered = Boolean(q.skill || q.sdg || q.indicator || q.project || q.size || q.type);
+  const types = [...new Set(skills.map((k) => k.category).filter((c): c is string => !!c))].filter(
+    // An admin-added category without a label is left out rather than shown as a raw key.
+    (c) => t.has(`types.${c}`),
+  );
   // The board reads project by project, in the order the server ranked them.
   const groups = new Map<string, { project: Card['project']; tasks: Card[] }>();
   for (const task of tasks) {
@@ -117,7 +121,14 @@ export default async function TasksPage({
           {q.project && <input type="hidden" name="project" value={q.project} />}
           {(
             [
+              ['type', t('typeFilter'), q.type, types.map((c) => [c, t(`types.${c}`)])],
               ['skill', t('skill'), q.skill, skills.map((k) => [k.slug, k.name])],
+              [
+                'size',
+                t('sizeFilter'),
+                q.size,
+                (['small', 'medium', 'large'] as const).map((z) => [z, t(`sizes.${z}`)]),
+              ],
               ['sdg', t('sdg'), q.sdg, sdgs.map((g) => [g.id, `${g.id}. ${g.title}`])],
               [
                 'indicator',

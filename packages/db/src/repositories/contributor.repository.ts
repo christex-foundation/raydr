@@ -13,7 +13,19 @@ export type ProfileInput = {
   publicFields?: string[];
   publicAttribution?: boolean;
 };
-export type OpenTaskFilter = { skill?: string; sdg?: number; indicator?: string; projectSlug?: string };
+export type OpenTaskFilter = {
+  skill?: string;
+  sdg?: number;
+  indicator?: string;
+  projectSlug?: string;
+  size?: 'small' | 'medium' | 'large';
+  /** A skill category: tasks needing any skill in it. */
+  type?: string;
+};
+
+const SIZE = { small: { gte: 1, lte: 2 }, medium: { equals: 3 }, large: { gte: 4, lte: 5 } } as const;
+/** Open tasks untouched this long drop out of the feed and matches (#122). */
+const STALE_DAYS = 90;
 
 const PUBLIC_PROJECT = { state: 'APPROVED', visibility: 'PUBLIC' } satisfies Prisma.ProjectWhereInput;
 
@@ -394,13 +406,23 @@ export function createContributorRepository(db: DbClient) {
       }),
 
     // ── public task discovery (P2.6)
-    openTasks: (f: OpenTaskFilter = {}) =>
-      db.task.findMany({
+    openTasks: async (f: OpenTaskFilter = {}) => {
+      const typeSkills = f.type
+        ? (await db.skill.findMany({ where: { category: f.type }, select: { slug: true } })).map(
+            (s) => s.slug,
+          )
+        : null;
+      return db.task.findMany({
         where: {
           state: 'OPEN',
           duplicateOfId: null,
           isPrivate: false,
-          skills: f.skill ? { has: f.skill } : undefined,
+          updatedAt: { gte: new Date(Date.now() - STALE_DAYS * 86400_000) },
+          complexity: f.size ? SIZE[f.size] : undefined,
+          AND: [
+            f.skill ? { skills: { has: f.skill } } : {},
+            typeSkills ? { skills: { hasSome: typeSkills } } : {},
+          ],
           indicators: f.indicator ? { some: { indicator: f.indicator } } : undefined,
           project: {
             ...PUBLIC_PROJECT,
@@ -422,7 +444,8 @@ export function createContributorRepository(db: DbClient) {
         },
         orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
         take: 300,
-      }),
+      });
+    },
 
     /** One published task of a public project, for its public page. `repo` only when the issue's repository is public. */
     publicTask: async (id: string) => {

@@ -1551,6 +1551,22 @@
     "skill": "Skill",
     "sdg": "SDG",
     "indicatorFilter": "Indicator",
+    "typeFilter": "Type of work",
+    "types": {
+      "engineering": "Code",
+      "data": "Data",
+      "design": "Design",
+      "documentation": "Writing and translation",
+      "community": "Community",
+      "research": "Research",
+      "governance": "Policy and governance"
+    },
+    "sizeFilter": "Size",
+    "sizes": {
+      "small": "Small (1 to 2 of 5)",
+      "medium": "Medium (3 of 5)",
+      "large": "Large (4 to 5 of 5)"
+    },
     "any": "Any",
     "apply": "Filter",
     "all": "All open tasks ({n})",
