@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createProjectService, type Actor } from '../src';
+import { createProjectService, createPublicDiscoveryService, type Actor } from '../src';
 import { startHarness, type Harness } from './harness';
 
 /** Owners and maintainers say what help their project needs (#93). */
@@ -9,6 +9,8 @@ let maintainer: Actor & { kind: 'user' };
 let stranger: Actor & { kind: 'user' };
 let projectId: string;
 const projects = () => createProjectService({ ...h, appUrl: 'http://app.test' });
+const discovery = () => createPublicDiscoveryService({ uow: h.uow, clock: h.clock });
+const listed = async (support?: string) => (await discovery().list({ support })).items.map((p) => p.slug);
 const row = () =>
   h.prisma.project.findUniqueOrThrow({
     where: { id: projectId },
@@ -57,8 +59,23 @@ describe('asking for support', () => {
     });
   });
 
+  it('shows on the public page and Explore can find it (#94, #95)', async () => {
+    await projects().setSupport(owner, projectId, { kinds: ['DESIGN', 'FUNDING'], note: 'A logo' });
+    expect(await discovery().getBySlug('needs-help')).toMatchObject({
+      supportNeeds: ['DESIGN', 'FUNDING'],
+      supportNote: 'A logo',
+    });
+    expect((await discovery().list({})).items.find((p) => p.slug === 'needs-help')).toMatchObject({
+      supportNeeds: ['DESIGN', 'FUNDING'],
+    });
+    expect(await listed('ANY')).toContain('needs-help');
+    expect(await listed('DESIGN')).toContain('needs-help');
+    expect(await listed('TRANSLATION')).not.toContain('needs-help');
+  });
+
   it('no kinds turns the ask off and drops the note', async () => {
     await projects().setSupport(owner, projectId, { kinds: [], note: 'left over' });
     expect(await row()).toEqual({ supportNeeds: [], supportNote: null });
+    expect(await listed('ANY')).not.toContain('needs-help');
   });
 });

@@ -92,6 +92,8 @@ describe('public discovery (leak tests)', () => {
       'showcase',
       'slug',
       'summary',
+      'supportNeeds',
+      'supportNote',
     ]);
     const card = (await createPublicDiscoveryService(h).list({})).items[0]!;
     expect(Object.keys(card).sort()).toEqual([
@@ -107,6 +109,7 @@ describe('public discovery (leak tests)', () => {
       'showcase',
       'slug',
       'summary',
+      'supportNeeds',
     ]);
   });
 });

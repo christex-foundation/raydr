@@ -24,6 +24,8 @@ const publicCard = {
   category: true,
   dpgIntent: true,
   maturity: true,
+  // What help the owner asked for (#94, #95); empty when not asking.
+  supportNeeds: true,
   approvedAt: true,
   sdgs: { select: { sdgId: true, sdg: { select: { code: true, title: true } } }, orderBy: { sdgId: 'asc' } },
   assessmentRuns: { ...currentRun, select: { readiness: true, metCount: true, completedAt: true } },
@@ -48,6 +50,7 @@ const publicProfile = {
   intendedUsers: true,
   license: true,
   links: true,
+  supportNote: true,
   ownerOrg: { select: { name: true, slug: true } },
   assessmentRuns: {
     ...currentRun,
@@ -85,6 +88,8 @@ export type PublicFilters = {
   category?: string;
   readinessMin?: number;
   readinessMax?: number;
+  /** Projects asking for help: any kind, or one kind. */
+  support?: string;
   q?: string;
   /** A profile's or organization's own projects. */
   ownerUserId?: string;
@@ -122,6 +127,9 @@ export function createPublicProjectRepository(db: DbClient) {
         ...(f.ownerUserId ? { ownerUserId: f.ownerUserId, ownerOrgId: null } : {}),
         ...(f.ownerOrgId ? { ownerOrgId: f.ownerOrgId } : {}),
         ...(f.sdgId ? { sdgs: { some: { sdgId: f.sdgId } } } : {}),
+        ...(f.support
+          ? { supportNeeds: f.support === 'ANY' ? { isEmpty: false } : { has: f.support as never } }
+          : {}),
         ...(readiness
           ? {
               dpgIntent: true,

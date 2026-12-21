@@ -122,6 +122,8 @@ export const PublicProjectsQuery = z.object({
   readinessMin: z.coerce.number().int().min(0).max(100).optional(),
   readinessMax: z.coerce.number().int().min(0).max(100).optional(),
   sort: z.enum(['recent', 'readiness', 'active']).optional(),
+  /** Asking for help (#95): any kind, or one kind. */
+  support: z.union([z.literal('ANY'), SupportKindEnum]).optional(),
   page: z.coerce.number().int().min(1).max(500).optional(),
 });
 export const SlugParams = z.object({ slug: z.string().regex(/^[a-z0-9-]{1,140}$/) });
