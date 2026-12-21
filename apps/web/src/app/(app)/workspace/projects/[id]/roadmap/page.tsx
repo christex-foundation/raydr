@@ -203,7 +203,7 @@ export default async function RoadmapPage({
   const taskRow = (task: (typeof tasks)[number]) => {
     const g = (task.guidance ?? {}) as Guidance;
     return (
-      <li key={task.id} className="py-3 text-sm">
+      <li key={task.id} id={`t-${task.id}`} className="scroll-mt-24 py-3 text-sm">
         <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
           <div className="flex min-w-0 flex-1 basis-64 items-start gap-2.5">
             {stateMark(task.state)}
@@ -425,6 +425,8 @@ export default async function RoadmapPage({
         <details
           className={`group/m ${css.fold} ${onLine(m.state) ? 'rounded-card border border-border bg-card transition-colors hover:border-line' : ''}`}
           open={m.id === firstPlanned?.id || own.some((x) => x.state === 'IN_REVIEW' || byTask.has(x.id))}
+          // The browser unfolds it before hydration when a notice links to a task inside (#255).
+          suppressHydrationWarning
         >
           <summary
             className={`flex cursor-pointer list-none items-start gap-3 rounded-card py-4 transition-colors hover:bg-accent/50 [&::-webkit-details-marker]:hidden ${onLine(m.state) ? 'px-4 sm:px-5' : '-mx-2 px-2'}`}
@@ -795,6 +797,8 @@ export default async function RoadmapPage({
       <details
         data-project-tour="roadmap-tasks"
         open={otherOpen}
+        // The browser unfolds it before hydration when a notice links to a task inside (#255).
+        suppressHydrationWarning
         className="group border-t border-border pt-6"
       >
         <summary className="cursor-pointer list-none space-y-1 [&::-webkit-details-marker]:hidden">
