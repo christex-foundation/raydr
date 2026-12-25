@@ -351,14 +351,14 @@ importers:
   packages/agents:
     dependencies:
       '@ai-sdk/provider':
-        specifier: 4.0.40
-        version: 4.0.40
+        specifier: 4.0.43
+        version: 4.0.43
       '@mastra/core':
-        specifier: 1.87.0
-        version: 1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
+        specifier: 1.91.0
+        version: 1.91.0(@grpc/grpc-js@1.14.7)(ai@7.1.17(zod@4.6.7))(express@5.3.0)(zod@4.6.7)
       '@mastra/pg':
-        specifier: 1.39.0
-        version: 1.39.0(@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))
+        specifier: 1.41.1
+        version: 1.41.1(@mastra/core@1.91.0(@grpc/grpc-js@1.14.7)(ai@7.1.17(zod@4.6.7))(express@5.3.0)(zod@4.6.7))
       '@pipeline/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -366,8 +366,8 @@ importers:
         specifier: workspace:*
         version: link:../domain
       ai:
-        specifier: 7.1.0
-        version: 7.1.0(zod@4.6.7)
+        specifier: 7.1.17
+        version: 7.1.17(zod@4.6.7)
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -475,14 +475,14 @@ importers:
   packages/integrations:
     dependencies:
       '@ai-sdk/anthropic':
-        specifier: 4.0.114
-        version: 4.0.114(zod@4.6.7)
+        specifier: 4.0.127
+        version: 4.0.127(zod@4.6.7)
       '@ai-sdk/openai-compatible':
-        specifier: 3.0.99
-        version: 3.0.99(zod@4.6.7)
+        specifier: 3.0.111
+        version: 3.0.111(zod@4.6.7)
       '@ai-sdk/provider':
-        specifier: 4.0.40
-        version: 4.0.40
+        specifier: 4.0.43
+        version: 4.0.43
       '@aws-sdk/client-s3':
         specifier: 3.1184.0
         version: 3.1184.0
@@ -493,8 +493,8 @@ importers:
         specifier: workspace:*
         version: link:../domain
       ai:
-        specifier: 7.1.0
-        version: 7.1.0(zod@4.6.7)
+        specifier: 7.1.17
+        version: 7.1.17(zod@4.6.7)
       bullmq:
         specifier: 6.7.12
         version: 6.7.12(ioredis@6.1.1)(pg@8.23.1)
@@ -559,38 +559,38 @@ packages:
       express:
         optional: true
 
-  '@ai-sdk/anthropic@4.0.114':
-    resolution: {integrity: sha512-wf71DEEAthS4dtg8uKZZtBeTHNEhy7F1OpsLvYqnKU8dSDiYZDenODDorGCek+Vz6SZNU7XnqNKhCbhzPERWAA==}
+  '@ai-sdk/anthropic@4.0.127':
+    resolution: {integrity: sha512-xo74LjBLk4HirzCS8GmQSqngZv8+CXQ9MEsYVFlfAFew2y8PQhFnmNdmtSDC+ehcxWWMBj2l41c5lsy+c5GSdg==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/gateway@4.0.162':
-    resolution: {integrity: sha512-sc3uGTL44wH06gV2MmfyAS0C6XCx1zQVSNsRXNkkbkztGf5exIdazxhAW0qmZLgEoDz0KP+n3PM+1O1jCCCCdA==}
+  '@ai-sdk/gateway@4.0.178':
+    resolution: {integrity: sha512-vswGthV9Yi+uTmKbtbJkNUqkcBG/aCAQfvZc1dz9roMldNLKuwDLRq/AA1Ud4g8pjVl06HhcPGhK9/pjNXaqHQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/openai-compatible@3.0.99':
-    resolution: {integrity: sha512-oDXVjjKyWNyQ400uUg3UAKQ/tnVx1KhZIuq1egfK7VEJ68avWc+9VVneQWofyzCEb/8GyB2M6rrCxsltyGQawQ==}
+  '@ai-sdk/openai-compatible@3.0.111':
+    resolution: {integrity: sha512-5VyBdjLO/aXru/p0n9HOFM8l8n9dbAQeLkL+9a2XDDbBLu+WF3AAmasakmuKcrbE6CJEsE16pG3AXC//B/WNLw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@4.0.66':
-    resolution: {integrity: sha512-tITCIYBJlxD4PmDIAI2VXb67yEbWRepvJBJrv2pIY5vMRUta51AFRxLlxm0IexRGdIBGuQ10+ClClZMXtawkbA==}
+  '@ai-sdk/provider-utils@4.0.69':
+    resolution: {integrity: sha512-j4coUNodGSDug1pGqmBOdRJKSoJ+QwbVs+gsfufLUx6YPuO87b3Q5ryUfsk1G5xL7IvGLFH+SNih26Oh8Ucv2Q==}
     engines: {node: '>=18.17'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@5.0.81':
-    resolution: {integrity: sha512-pfvvdQ3d1WxdBuug/mnGEP6E48cPokwD8dMBnsFeeAUp0/rb/H2aj0f3mwOiY62gu/Cu5GO44e+SE5nDHyBWMA==}
+  '@ai-sdk/provider-utils@5.0.92':
+    resolution: {integrity: sha512-Eg94P7wF2/iaVn5hYcpbfCbvy+6PO9e7srTQS9+6sx/rXyzcP00iOrTz4inRjfsV5m+csThYt5jg6WR04GLY/g==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@5.0.88':
-    resolution: {integrity: sha512-uo+8dBXdAMFSszHEKz29N3iY8WtK5fQQytcw4DDXPAfxq8vCfmVfq7bOJiAJpRCfBTihQKWVQd2Pc/2UTuctEg==}
+  '@ai-sdk/provider-utils@5.0.98':
+    resolution: {integrity: sha512-p2vDkPKt9n/8OuP7LNnZWuNHKADkmEvkCZC0mZStFFduf4wdiAzKjBEogJfzYRzHQeLnmJVM5sV8Gn7ln/O1dw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -603,12 +603,12 @@ packages:
     resolution: {integrity: sha512-5lWq7zSfRaU5ylDESn3sDQjgGl2AI1vjZKO/6JY3aFW70ct4zcP1kN+ZUYOuTXr28fVsYbyu2YFhddLdIgQFZQ==}
     engines: {node: '>=18'}
 
-  '@ai-sdk/provider@4.0.38':
-    resolution: {integrity: sha512-GElz70UUCuDFFyD6m6aQJFgRY0HEABQzB5otzgkrisYaF5mnss7o0upAmbBTSD6KWiM9h7lZm1ls2c7xzHR8CA==}
-    engines: {node: '>=22'}
-
   '@ai-sdk/provider@4.0.40':
     resolution: {integrity: sha512-NtOF+ZFG6L1LIADoPAWy3yKMJgUOMlnB26eF/Qo9G5rMT6QkorqjJ03jX+i0t0Qm8fpC6ZkL7cInn92r6cmngA==}
+    engines: {node: '>=22'}
+
+  '@ai-sdk/provider@4.0.43':
+    resolution: {integrity: sha512-DjOYOdZ3dzi5aexmgNpea2TXVOCFqgnfpMmOovSzo8QOXwVLHI4PiG6Xm6YPL283bcPzJ/lfv1QTtdD0HnzTmg==}
     engines: {node: '>=22'}
 
   '@alloc/quick-lru@5.3.0':
@@ -1175,12 +1175,6 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
-  '@hono/standard-validator@0.4.1':
-    resolution: {integrity: sha512-Q0+1dgMKAXEvsmJ5FNoamwnfrf/I5JNnKn7WzfynH8nJlNe1lNOW1+vlKpEQZbrBLEgmxIeys6HjRotDvZzq+A==}
-    peerDependencies:
-      '@standard-schema/spec': ^1.0.0
-      hono: '>=4.11.2'
-
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
     engines: {node: '>=18.18.0'}
@@ -1412,8 +1406,8 @@ packages:
     resolution: {integrity: sha512-qC72D4+CDdjGqJvkFMMEAtancHUQ7/d/tAiHf64z8MopFDmcrtbcJuerDtFceuAfQJ2pDSfCKCtbqoGBNnwg0w==}
     engines: {node: '>=8'}
 
-  '@mastra/core@1.87.0':
-    resolution: {integrity: sha512-r2Lrwyvsd/nXeXNY1MKrTadkw9Wqnl/HVdTABHSixxs3utw/bAzUOJCidqCd1lAAwNDvyqm+FA/KmGOqeHRkcw==}
+  '@mastra/core@1.91.0':
+    resolution: {integrity: sha512-QOd+2zBZNM9xu2QwuwXCe+SD4TEABl8rkoPSv7JeuovxfsMtZOoU5/Sc9MTUyC3eUGOdIj+gvuSaJ17ZPsgmDw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       '@json-render/chat': ^0.22.0
@@ -1422,14 +1416,14 @@ packages:
       '@json-render/chat':
         optional: true
 
-  '@mastra/pg@1.39.0':
-    resolution: {integrity: sha512-q0nlE76ZsXxbCpwCItEA6+2FB1P1YnVDGOB98J7Pla4GTCCQR5XzlbX4cuwz9+w9g2fV/W5D96aHtTw+gm4TsA==}
+  '@mastra/pg@1.41.1':
+    resolution: {integrity: sha512-JsiRQmQrYV00v2FjZbfHUUdkhAKqwRA1DeBFhQxKiT5LGpG9FQEY6ZkY2vuZaWvsxjBQU8osQ8M7XXlDBS6Ouw==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
-      '@mastra/core': '>=1.87.0-0 <2.0.0-0'
+      '@mastra/core': '>=1.90.0-alpha.15 <2.0.0-0'
 
-  '@mastra/schema-compat@1.4.2':
-    resolution: {integrity: sha512-rlT079lP4T0UJR7HzIaslN2essAsTCa3AsizN1ZU6bI6AKZ6Z5fJikMIrA1mx2z4H8GVpQFxv41Go5cd2AXAOQ==}
+  '@mastra/schema-compat@1.4.4':
+    resolution: {integrity: sha512-ueLaTZeA5xqGDPHkFWrKKLMxaqT9vtkAzDRsA4YRHBZPbwvHTboCyMabbYQ7kBiYW8h3BIBWhAhq6gy99EqyKA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
@@ -2140,66 +2134,6 @@ packages:
     resolution: {integrity: sha512-lCA6QG22dPk9ecHbv91jDQZsmtPUjdS1aE2Il6NNPqe7DrYc0dZQi6DhcESk2KYXH2sp5xbAcGdYMZDFnuzA2A==}
     engines: {node: '>=18.0.0'}
 
-  '@standard-community/standard-json@0.4.1':
-    resolution: {integrity: sha512-WU3elfzw8C8oTEAGcMhY9Fl86jI+0At/oLRjruQaUBPqX1JYRUwtrxzNGu5fIpUvFHXl7jze7HhuxxOf36h3Wg==}
-    peerDependencies:
-      '@standard-schema/spec': ^1.0.0
-      '@types/json-schema': ^7.0.15
-      '@valibot/to-json-schema': ^1.3.0
-      arktype: ^2.1.20
-      effect: ^3.22.1
-      sury: ^10.0.0 || ^11.0.0
-      typebox: ^1.0.17
-      valibot: ^1.4.2
-      zod: ^3.25.0 || ^4.0.0
-      zod-to-json-schema: ^3.24.5
-    peerDependenciesMeta:
-      '@valibot/to-json-schema':
-        optional: true
-      arktype:
-        optional: true
-      effect:
-        optional: true
-      sury:
-        optional: true
-      typebox:
-        optional: true
-      valibot:
-        optional: true
-      zod:
-        optional: true
-      zod-to-json-schema:
-        optional: true
-
-  '@standard-community/standard-openapi@0.2.12':
-    resolution: {integrity: sha512-8yz8lRRSovh4RgRx3kUAB3Y3hyaEKposhaNeEyQPlLFAniP1QLVVvhSomBW1twdOjaXCH45f8BqAHKCWTdTYCQ==}
-    peerDependencies:
-      '@standard-community/standard-json': ^0.4.1
-      '@standard-schema/spec': ^1.0.0
-      arktype: ^2.1.20
-      effect: ^3.22.1
-      openapi-types: ^12.1.3
-      sury: ^10.0.0
-      typebox: ^1.0.0
-      valibot: ^1.4.2
-      zod: ^3.25.0 || ^4.0.0
-      zod-openapi: ^4
-    peerDependenciesMeta:
-      arktype:
-        optional: true
-      effect:
-        optional: true
-      sury:
-        optional: true
-      typebox:
-        optional: true
-      valibot:
-        optional: true
-      zod:
-        optional: true
-      zod-openapi:
-        optional: true
-
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
@@ -2590,9 +2524,16 @@ packages:
     resolution: {integrity: sha512-XSZmOtMUbWCBIM+2BK134FyMFxmll1mW2mPLk/PSwYQYzGIPMgJAqL929U4qXVizLv7Xq5b7r41/o7Ombuwk0g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@vercel/oidc@3.2.0':
-    resolution: {integrity: sha512-UycprH3T6n3jH0k44NHMa7pnFHGu/N05MjojYr+Mc6I7obkoLIJujSWwin1pCvdy/eOxrI/l3uDLQsmcrOb4ug==}
-    engines: {node: '>= 20'}
+  '@vercel/cli-config@0.6.1':
+    resolution: {integrity: sha512-2hW9CjHi0Ry+94F6BKIqVJg3s5X9Pe80AOHns3lNHaM3R/GLh5xVsOi0sY2uo97Vd6F50OmKaYKYt12BdMF5Ww==}
+
+  '@vercel/cli-exec@2.0.2':
+    resolution: {integrity: sha512-aHF6cO0yruJlX3qAQ3PvPMmOE089gIeWCMFmfqSXOpFPtBaHkh8Tdf2+k7dFDW8qzjWNpG9i7vFNrsYO2m8ywA==}
+    engines: {node: '>= 22'}
+
+  '@vercel/oidc@6.0.4':
+    resolution: {integrity: sha512-hB5/ECra9GkJ4hVlw4aAglLe5B6HTMBcRAJqGUmWD3SoEuSksrKwjajAmnWguNPxMMioMuXN2H6rFlahV4AcaQ==}
+    engines: {node: '>= 22'}
 
   '@visx/curve@4.0.1-alpha.0':
     resolution: {integrity: sha512-jRu61Uz274pV1zyioXmboyrLutYbnKsgjj4njSGCnhdXj5GkZvZbg+ThDb6oOzoAnJOBRLz4rzPlWvNJOzuVMg==}
@@ -2667,8 +2608,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  ai@7.1.0:
-    resolution: {integrity: sha512-eOTxGkv0zsvqbuBLIcK7kLSuVGo/adt2mLvI+H/TJD6kp0yGpKEeoK3X+Nx5CJZ149VXJ9eUO8kxgbOQsJrhGQ==}
+  ai@7.1.17:
+    resolution: {integrity: sha512-tGMZeaK50RtHaPkBnIdps2TqA7wHp6TmFT7fppwlxpXz/6MO6b/LBRLUdfpCjFtuLCH5JKmdLNUSZkS3mkBvnw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -3648,11 +3589,6 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono-openapi@1.6.0:
-    resolution: {integrity: sha512-KeJlG8IcpLk0jDFFbHUBrTs4v4fom1dCYpD5O3gPwJ1Sga63e6NOtT5Gmm0oVfNOLtwwHXcHBpk91MksLm0qZw==}
-    peerDependencies:
-      hono: ^4.11.2
-
   hono@4.13.23:
     resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
@@ -4422,6 +4358,10 @@ packages:
     resolution: {integrity: sha512-weP+BZ8MVNnlCm8c0Qdc1WSWq4Qn7I+9CJGm7Qali6g44e/PUzbjNqJX5NJ9ljlNMosfJvg1fKEGILklK9cwnw==}
     engines: {node: '>=18'}
 
+  os-paths@4.4.0:
+    resolution: {integrity: sha512-wrAwOeXp1RRMFfQY8Sy7VaGVmPocaLwSFOYCGKSyo8qmJ+/yaafCl5BCA1IQZWqFSRBrKDYFeR9d/VyQzfH/jg==}
+    engines: {node: '>= 6.0'}
+
   p-limit@2.3.0:
     resolution: {integrity: sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w==}
     engines: {node: '>=6'}
@@ -4708,9 +4648,6 @@ packages:
   qs@6.17.2:
     resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
-
-  quansync@0.2.11:
-    resolution: {integrity: sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA==}
 
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
@@ -5386,6 +5323,14 @@ packages:
     resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
     engines: {node: '>=20'}
 
+  xdg-app-paths@5.1.0:
+    resolution: {integrity: sha512-RAQ3WkPf4KTU1A8RtFx3gWywzVKe00tfOPFfl2NDGqbIFENQO4kqAJp7mhQjNj/33W5x5hiWWUdyfPq/5SU3QA==}
+    engines: {node: '>=6'}
+
+  xdg-portable@7.3.0:
+    resolution: {integrity: sha512-sqMMuL1rc0FmMBOzCpd0yuy9trqF2yTTVe+E9ogwCSWQCdDEtQUwrZPT6AxqtsFGRNxycgncbP/xmOOSPw5ZUw==}
+    engines: {node: '>= 6.0'}
+
   xtend@4.0.2:
     resolution: {integrity: sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ==}
     engines: {node: '>=0.4'}
@@ -5448,39 +5393,41 @@ packages:
 
 snapshots:
 
-  '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)':
+  '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)(express@5.3.0)':
     dependencies:
       uuid: 11.1.1
     optionalDependencies:
       '@grpc/grpc-js': 1.14.7
+      express: 5.3.0
 
-  '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)':
+  '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)(express@5.3.0)':
     dependencies:
       jose: 6.2.19
       uuid: 11.1.1
     optionalDependencies:
       '@grpc/grpc-js': 1.14.7
+      express: 5.3.0
 
-  '@ai-sdk/anthropic@4.0.114(zod@4.6.7)':
+  '@ai-sdk/anthropic@4.0.127(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.40
-      '@ai-sdk/provider-utils': 5.0.88(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.98(zod@4.6.7)
       zod: 4.6.7
 
-  '@ai-sdk/gateway@4.0.162(zod@4.6.7)':
+  '@ai-sdk/gateway@4.0.178(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.40
-      '@ai-sdk/provider-utils': 5.0.88(zod@4.6.7)
-      '@vercel/oidc': 3.2.0
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.98(zod@4.6.7)
+      '@vercel/oidc': 6.0.4
       zod: 4.6.7
 
-  '@ai-sdk/openai-compatible@3.0.99(zod@4.6.7)':
+  '@ai-sdk/openai-compatible@3.0.111(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.40
-      '@ai-sdk/provider-utils': 5.0.88(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.98(zod@4.6.7)
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@4.0.66(zod@4.6.7)':
+  '@ai-sdk/provider-utils@4.0.69(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.19
       '@standard-schema/spec': 1.1.0
@@ -5488,17 +5435,17 @@ snapshots:
       undici: 6.29.1
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@5.0.81(zod@4.6.7)':
+  '@ai-sdk/provider-utils@5.0.92(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.38
+      '@ai-sdk/provider': 4.0.40
       '@standard-schema/spec': 1.1.0
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.1
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@5.0.88(zod@4.6.7)':
+  '@ai-sdk/provider-utils@5.0.98(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.40
+      '@ai-sdk/provider': 4.0.43
       '@standard-schema/spec': 1.1.0
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.1
@@ -5512,11 +5459,11 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/provider@4.0.38':
+  '@ai-sdk/provider@4.0.40':
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/provider@4.0.40':
+  '@ai-sdk/provider@4.0.43':
     dependencies:
       json-schema: 0.4.0
 
@@ -6176,11 +6123,6 @@ snapshots:
     dependencies:
       hono: 4.13.23
 
-  '@hono/standard-validator@0.4.1(@standard-schema/spec@1.1.0)(hono@4.13.23)':
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      hono: 4.13.23
-
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -6350,30 +6292,31 @@ snapshots:
     dependencies:
       '@lukeed/csprng': 1.1.0
 
-  '@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
+  '@mastra/core@1.91.0(@grpc/grpc-js@1.14.7)(ai@7.1.17(zod@4.6.7))(express@5.3.0)(zod@4.6.7)':
     dependencies:
-      '@a2a-js/sdk-v0_3': '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)'
-      '@a2a-js/sdk-v1': '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)'
-      '@ai-sdk/provider-utils-v6': '@ai-sdk/provider-utils@4.0.66(zod@4.6.7)'
-      '@ai-sdk/provider-utils-v7': '@ai-sdk/provider-utils@5.0.81(zod@4.6.7)'
+      '@a2a-js/sdk-v0_3': '@a2a-js/sdk@0.3.14(@grpc/grpc-js@1.14.7)(express@5.3.0)'
+      '@a2a-js/sdk-v1': '@a2a-js/sdk@1.0.1(@grpc/grpc-js@1.14.7)(express@5.3.0)'
+      '@ai-sdk/provider-utils-v6': '@ai-sdk/provider-utils@4.0.69(zod@4.6.7)'
+      '@ai-sdk/provider-utils-v7': '@ai-sdk/provider-utils@5.0.92(zod@4.6.7)'
       '@ai-sdk/provider-v5': '@ai-sdk/provider@2.0.5'
       '@ai-sdk/provider-v6': '@ai-sdk/provider@3.0.19'
-      '@ai-sdk/provider-v7': '@ai-sdk/provider@4.0.38'
+      '@ai-sdk/provider-v7': '@ai-sdk/provider@4.0.40'
       '@isaacs/ttlcache': 2.1.5
       '@lukeed/uuid': 2.0.1
-      '@mastra/schema-compat': 1.4.2(zod@4.6.7)
+      '@mastra/schema-compat': 1.4.4(zod@4.6.7)
       '@standard-schema/spec': 1.1.0
-      chat: 4.45.0(ai@7.1.0(zod@4.6.7))(zod@4.6.7)
+      '@types/json-schema': 7.0.15
+      chat: 4.45.0(ai@7.1.17(zod@4.6.7))(zod@4.6.7)
       croner: 10.0.1
       dotenv: 17.4.2
       execa: 9.6.1
       fastq: 1.20.3
       hono: 4.13.23
-      hono-openapi: 1.6.0(effect@3.22.6)(hono@4.13.23)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
       ignore: 7.0.17
       jpeg-js: 0.4.4
       json-schema: 0.4.0
       lru-cache: 11.5.4
+      openapi-types: 12.1.3
       p-map: 7.1.1
       p-retry: 7.1.1
       picomatch: 4.0.7
@@ -6388,25 +6331,17 @@ snapshots:
       - '@grpc/grpc-js'
       - '@opentelemetry/api'
       - '@react-email/render'
-      - '@valibot/to-json-schema'
       - ai
-      - arktype
       - bufferutil
-      - effect
       - express
       - rxjs
       - supports-color
-      - sury
-      - typebox
       - utf-8-validate
-      - valibot
       - workflow
-      - zod-openapi
-      - zod-to-json-schema
 
-  '@mastra/pg@1.39.0(@mastra/core@1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))':
+  '@mastra/pg@1.41.1(@mastra/core@1.91.0(@grpc/grpc-js@1.14.7)(ai@7.1.17(zod@4.6.7))(express@5.3.0)(zod@4.6.7))':
     dependencies:
-      '@mastra/core': 1.87.0(@grpc/grpc-js@1.14.7)(ai@7.1.0(zod@4.6.7))(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
+      '@mastra/core': 1.91.0(@grpc/grpc-js@1.14.7)(ai@7.1.17(zod@4.6.7))(express@5.3.0)(zod@4.6.7)
       async-mutex: 0.5.0
       pg: 8.23.1
       pg-connection-string: 2.14.1
@@ -6414,7 +6349,7 @@ snapshots:
     transitivePeerDependencies:
       - pg-native
 
-  '@mastra/schema-compat@1.4.2(zod@4.6.7)':
+  '@mastra/schema-compat@1.4.4(zod@4.6.7)':
     dependencies:
       json-schema-to-zod: 2.8.1
       zod: 4.6.7
@@ -7088,26 +7023,6 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      '@types/json-schema': 7.0.15
-      quansync: 0.2.11
-    optionalDependencies:
-      effect: 3.22.6
-      valibot: 1.4.2(typescript@6.0.3)
-      zod: 4.6.7
-
-  '@standard-community/standard-openapi@0.2.12(@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))(@standard-schema/spec@1.1.0)(effect@3.22.6)(openapi-types@12.1.3)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)':
-    dependencies:
-      '@standard-community/standard-json': 0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
-      '@standard-schema/spec': 1.1.0
-      openapi-types: 12.1.3
-    optionalDependencies:
-      effect: 3.22.6
-      valibot: 1.4.2(typescript@6.0.3)
-      zod: 4.6.7
-
   '@standard-schema/spec@1.1.0': {}
 
   '@swc/core-darwin-arm64@1.16.22':
@@ -7474,7 +7389,19 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       eslint-visitor-keys: 5.0.1
 
-  '@vercel/oidc@3.2.0': {}
+  '@vercel/cli-config@0.6.1':
+    dependencies:
+      xdg-app-paths: 5.1.0
+      zod: 4.6.7
+
+  '@vercel/cli-exec@2.0.2':
+    dependencies:
+      execa: 5.1.1
+
+  '@vercel/oidc@6.0.4':
+    dependencies:
+      '@vercel/cli-config': 0.6.1
+      '@vercel/cli-exec': 2.0.2
 
   '@visx/curve@4.0.1-alpha.0':
     dependencies:
@@ -7583,11 +7510,11 @@ snapshots:
 
   acorn@8.19.0: {}
 
-  ai@7.1.0(zod@4.6.7):
+  ai@7.1.17(zod@4.6.7):
     dependencies:
-      '@ai-sdk/gateway': 4.0.162(zod@4.6.7)
-      '@ai-sdk/provider': 4.0.40
-      '@ai-sdk/provider-utils': 5.0.88(zod@4.6.7)
+      '@ai-sdk/gateway': 4.0.178(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.98(zod@4.6.7)
       zod: 4.6.7
 
   ajv-formats@2.1.1:
@@ -7847,7 +7774,7 @@ snapshots:
 
   character-entities@2.0.2: {}
 
-  chat@4.45.0(ai@7.1.0(zod@4.6.7))(zod@4.6.7):
+  chat@4.45.0(ai@7.1.17(zod@4.6.7))(zod@4.6.7):
     dependencies:
       '@chat-adapter/catalog': 4.45.0
       '@workflow/serde': 4.1.0-beta.2
@@ -7858,7 +7785,7 @@ snapshots:
       remend: 1.5.1
       unified: 11.0.5
     optionalDependencies:
-      ai: 7.1.0(zod@4.6.7)
+      ai: 7.1.17(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -8570,26 +8497,6 @@ snapshots:
   hasown@2.0.4:
     dependencies:
       function-bind: 1.1.2
-
-  hono-openapi@1.6.0(effect@3.22.6)(hono@4.13.23)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7):
-    dependencies:
-      '@hono/standard-validator': 0.4.1(@standard-schema/spec@1.1.0)(hono@4.13.23)
-      '@standard-community/standard-json': 0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
-      '@standard-community/standard-openapi': 0.2.12(@standard-community/standard-json@0.4.1(@standard-schema/spec@1.1.0)(@types/json-schema@7.0.15)(effect@3.22.6)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7))(@standard-schema/spec@1.1.0)(effect@3.22.6)(openapi-types@12.1.3)(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
-      '@standard-schema/spec': 1.1.0
-      '@types/json-schema': 7.0.15
-      hono: 4.13.23
-      openapi-types: 12.1.3
-    transitivePeerDependencies:
-      - '@valibot/to-json-schema'
-      - arktype
-      - effect
-      - sury
-      - typebox
-      - valibot
-      - zod
-      - zod-openapi
-      - zod-to-json-schema
 
   hono@4.13.23: {}
 
@@ -9425,6 +9332,8 @@ snapshots:
       string-width: 7.2.0
       strip-ansi: 7.2.0
 
+  os-paths@4.4.0: {}
+
   p-limit@2.3.0:
     dependencies:
       p-try: 2.2.0
@@ -9685,8 +9594,6 @@ snapshots:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
-
-  quansync@0.2.11: {}
 
   queue-microtask@1.2.3: {}
 
@@ -10424,6 +10331,14 @@ snapshots:
     dependencies:
       is-wsl: 3.1.1
       powershell-utils: 0.2.1
+
+  xdg-app-paths@5.1.0:
+    dependencies:
+      xdg-portable: 7.3.0
+
+  xdg-portable@7.3.0:
+    dependencies:
+      os-paths: 4.4.0
 
   xtend@4.0.2: {}
 
