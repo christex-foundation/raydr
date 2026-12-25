@@ -12,12 +12,12 @@
     "mastra:migrate": "tsx --env-file-if-exists=../../.env src/migrate.ts"
   },
   "dependencies": {
-    "@ai-sdk/provider": "4.0.40",
-    "@mastra/core": "1.87.0",
-    "@mastra/pg": "1.39.0",
+    "@ai-sdk/provider": "4.0.43",
+    "@mastra/core": "1.91.0",
+    "@mastra/pg": "1.41.1",
     "@pipeline/contracts": "workspace:*",
     "@pipeline/domain": "workspace:*",
-    "ai": "7.1.0",
+    "ai": "7.1.17",
     "zod": "4.6.7"
   },
   "devDependencies": {
