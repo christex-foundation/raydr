@@ -23,7 +23,7 @@
   "devDependencies": {
     "@pipeline/config": "workspace:*",
     "@pipeline/integrations": "workspace:*",
-    "@testcontainers/postgresql": "12.2.2",
+    "@testcontainers/postgresql": "12.2.3",
     "tsx": "4.23.15"
   }
 }

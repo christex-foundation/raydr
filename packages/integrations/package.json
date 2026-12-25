@@ -35,7 +35,7 @@
   "devDependencies": {
     "@pipeline/config": "workspace:*",
     "@types/nodemailer": "8.0.2",
-    "testcontainers": "12.2.2",
+    "testcontainers": "12.2.3",
     "tsx": "4.23.15"
   }
 }

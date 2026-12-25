@@ -29,7 +29,7 @@
   "devDependencies": {
     "@pipeline/config": "workspace:*",
     "@pipeline/dpg-standard": "workspace:*",
-    "@testcontainers/postgresql": "12.2.2",
+    "@testcontainers/postgresql": "12.2.3",
     "dotenv": "18.0.10",
     "prisma": "7.10.1",
     "tsx": "4.23.15"
